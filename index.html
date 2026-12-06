@@ -3107,7 +3107,30 @@
     <div style="background:var(--navy,#0d1b3e);border:4px solid var(--red);padding:22px 18px;text-align:center">
       <p style="font-family:'Alfa Slab One',serif;color:#fff;font-size:26px;letter-spacing:.03em;margin:0 0 6px">POKAZHI CHEKI, DONALD!</p>
       <p style="color:#f6efdb;margin:0 0 16px">Thirty-four counts, ninety-one charges, fifteen hundred pardons, every one of them with a receipt.</p>
-      <audio controls preload="metadata" src="assets/pokazhi-cheki.mp3" style="width:100%;max-width:520px"></audio>
+      <audio id="song-audio" preload="metadata" src="assets/pokazhi-cheki.mp3"></audio>
+      <div style="max-width:520px;margin:0 auto">
+        <button id="song-toggle" class="btn btn-red" type="button" style="font-size:19px;padding:12px 26px">&#9654; READ THE RECEIPTS</button>
+        <div id="song-bar" role="progressbar" aria-label="Song progress" style="height:12px;background:#22325e;border:1px solid #f6efdb;margin:16px 0 6px;cursor:pointer;text-align:left">
+          <div id="song-fill" style="height:100%;width:0%;background:var(--red)"></div>
+        </div>
+        <p id="song-time" style="color:#cbbf9f;font-size:13px;margin:0">0:00 / 2:00</p>
+      </div>
+      <script>
+      (function(){
+        var a=document.getElementById('song-audio'), b=document.getElementById('song-toggle'),
+            bar=document.getElementById('song-bar'), fill=document.getElementById('song-fill'),
+            t=document.getElementById('song-time'), started=false;
+        function fmt(s){ if(!isFinite(s)) s=0; s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+        function label(){ b.innerHTML = a.paused ? (started ? '&#9654; RESUME THE RECORD' : '&#9654; READ THE RECEIPTS') : 'STOP THE COUNT!'; }
+        b.addEventListener('click', function(){ if(a.paused){ a.play(); started=true; } else { a.pause(); } label(); });
+        a.addEventListener('play', label); a.addEventListener('pause', label);
+        a.addEventListener('ended', function(){ started=false; label(); });
+        a.addEventListener('loadedmetadata', function(){ t.textContent='0:00 / '+fmt(a.duration); });
+        a.addEventListener('timeupdate', function(){ if(a.duration){ fill.style.width=(a.currentTime/a.duration*100)+'%'; } t.textContent=fmt(a.currentTime)+' / '+fmt(a.duration); });
+        bar.addEventListener('click', function(e){ if(!a.duration) return; var r=bar.getBoundingClientRect(); a.currentTime=a.duration*((e.clientX-r.left)/r.width); });
+        label();
+      })();
+      </script>
       <p style="margin:18px 0 4px">
         <a class="btn btn-red" href="assets/pokazhi-cheki.mp3" download="Pokazhi-Cheki-Show-Me-The-Receipts.mp3">Download the song</a>
         <a class="btn btn-navy" href="sms:?&amp;body=Pokazhi%20cheki%2C%20Donald!%20The%20Trump%20for%20Prison%202028%20theme%20song%3A%20https%3A%2F%2Ftrumpforprison2028.com%2Fassets%2Fpokazhi-cheki.mp3">Text it to someone</a>
