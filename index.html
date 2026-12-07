@@ -1908,6 +1908,11 @@
   /* FIX PACK XVI: footer reserves the rail corridor like Main does */
   @media (max-width:860px){ footer{padding-right:148px} }
   @media (min-width:861px) and (max-width:1572px){ footer{padding-right:220px} }
+  /* FIX PACK XVII: download button in the bottom bar */
+  #tb-dl{flex:none;display:flex;align-items:center;gap:5px;background:transparent;color:var(--cream);border:2px solid var(--gold);font-family:"Oswald",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 11px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+  #tb-dl:active{transform:translateY(2px);box-shadow:none}
+  @media (max-width:860px){ #tb-dl{font-size:10.5px;padding:7px 8px;letter-spacing:.08em} }
+  @media (max-width:480px){ #termbar .tb-label{display:none} }
 </style>
 </head>
 <body>
@@ -4126,6 +4131,7 @@
 <div id="termbar" role="region" aria-label="Live countdown to the end of the term, January 20, 2029">
   <button id="toTop" type="button" aria-label="Back to the top of the page">TOP ★</button>
   <button id="tb-song" type="button" aria-pressed="false" aria-label="Play the theme song, Pokazhi Cheki"><span class="tb-notes" aria-hidden="true">&#9834;&#9835;</span><span class="tb-song-txt">Theme Song</span></button>
+  <a id="tb-dl" href="assets/pokazhi-cheki.mp3" download="Pokazhi-Cheki-Show-Me-The-Receipts.mp3" aria-label="Download the theme song, Pokazhi Cheki"><span aria-hidden="true">&#8681;</span><span class="tb-dl-txt">MP3</span></a>
   <span class="tb-label"><span class="tb-full">★ The term ends <b>Jan 20, 2029 · Noon ET</b> ★</span><span class="tb-short">Ends <b>Jan 20, 2029</b></span></span>
   <span class="tb-clock" aria-hidden="true">
     <span><b id="tb-d">000</b><i>Days</i></span>
