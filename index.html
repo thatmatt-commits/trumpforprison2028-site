@@ -1842,6 +1842,69 @@
     .rail-foot-name{font-size:8.5px;letter-spacing:.1em}
     .rail-foot b{font-size:19px}
   }
+
+  /* ============ FIX PACK XV: THE BAR IS A BAR (one slim fixed row + MUSIC),
+     meme cards get a lift, the song notes bounce, phones stop wasting space ============
+     Why the bar floated: the TOP chip sat inside the bar as a flex child while the
+     label took width:100% on phones, so the "bar" wrapped to three rows (~120px)
+     against only 88px of body padding, and page-end content slid underneath it.
+     Now: one no-wrap row at every width (chip, song button, short label, clock),
+     safe-area inset in the padding, and the termbar script below measures the bar
+     and sets body padding-bottom to its exact height, so nothing can ever hide
+     behind it. The phone rail parks just above the slim bar instead of 158px up. */
+  #termbar{flex-wrap:nowrap;gap:8px 14px;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));overflow:hidden}
+  #termbar .tb-label{width:auto;text-align:left;white-space:nowrap}
+  #termbar .tb-short{display:none}
+  #toTop{width:44px;height:44px;font-size:10px}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  /* music control in the bar */
+  #tb-song{flex:none;display:flex;align-items:center;gap:7px;background:var(--red);color:#fff;border:2px solid #f2e8d0;font-family:"Oswald",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .15s,background .15s}
+  #tb-song:hover{background:var(--red-bright)}
+  #tb-song:active{transform:translateY(2px);box-shadow:none}
+  #tb-song .tb-notes{font-size:15px;line-height:1;display:inline-block}
+  #tb-song.playing{background:var(--navy-2);border-color:var(--gold)}
+  /* meme cards: same lift the Go Deeper cards already had, plus a press */
+  .meme-card{transition:transform .25s,box-shadow .25s,border-color .25s}
+  @media (hover:hover) and (pointer:fine){.meme-card:hover{transform:translateY(-5px);box-shadow:0 12px 0 -4px rgba(22,38,63,.28);border-color:var(--red)}}
+  .meme-card:active,.ex-card:active{transform:translateY(-1px)}
+  /* bouncing notes, on the song heading and in the bar while the song plays */
+  .song-note{display:inline-block}
+  @media (prefers-reduced-motion: no-preference){
+    #theme-song .song-note{animation:noteBounce 2.6s ease-in-out infinite}
+    #theme-song .song-note.n2{animation-delay:.35s}
+    #tb-song.playing .tb-notes{animation:noteBounce .9s ease-in-out infinite}
+  }
+  @keyframes noteBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(5deg)}}
+  @media (max-width:860px){
+    #termbar{gap:6px 9px;padding:6px 9px calc(6px + env(safe-area-inset-bottom,0px))}
+    #toTop{width:38px;height:38px;font-size:9px}
+    #termbar .tb-full{display:none}
+    #termbar .tb-short{display:inline}
+    #termbar .tb-label{font-size:10px;letter-spacing:.08em}
+    #tb-song{font-size:10.5px;padding:7px 9px;gap:5px;letter-spacing:.08em}
+    #tb-song .tb-notes{font-size:13px}
+    #termbar .tb-clock{gap:7px}
+    #termbar .tb-clock span{min-width:29px}
+    #termbar .tb-clock b{font-size:16px}
+    #termbar .tb-clock i{font-size:8px;letter-spacing:.16em;margin-top:2px}
+    body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+    /* the phone rail parks just above the slim bar now, not 158px up the screen */
+    #inmate{bottom:calc(66px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 70px - var(--stackh,260px));max-height:calc(100dvh - 70px - env(safe-area-inset-bottom,0px) - var(--stackh,260px))}
+    /* less empty space: tighter section rhythm on phones (desktop keeps its air) */
+    section{padding:34px 0 6px}
+    .countdown-sec{margin-top:36px;padding:38px 0 40px}
+    .artband{margin-top:36px}
+    .seal-sec{padding:40px 0 6px}
+    .fineprint{margin-top:40px;padding:32px 0}
+    footer{padding-bottom:28px}
+  }
+  @media (max-width:480px){
+    #termbar{gap:5px 7px;padding-left:6px;padding-right:6px}
+    #toTop{width:34px;height:34px}
+    #tb-song{padding:7px 7px}
+    #termbar .tb-clock{gap:5px}
+    #termbar .tb-clock span{min-width:26px}
+  }
 </style>
 </head>
 <body>
@@ -1941,10 +2004,10 @@
 
   <!-- THE THEME SONG -->
   <section class="wrap" id="theme-song" aria-labelledby="song-h">
-    <div class="section-head"><h2 id="song-h">&#9834; &#9835; The Theme Song &#9835; &#9834;</h2></div>
+    <div class="section-head"><h2 id="song-h"><span class="song-note" aria-hidden="true">&#9834;</span> <span class="song-note n2" aria-hidden="true">&#9835;</span> The Theme Song <span class="song-note n2" aria-hidden="true">&#9835;</span> <span class="song-note" aria-hidden="true">&#9834;</span></h2></div>
     <p class="section-intro"><b>“Pokazhi Cheki (Show Me the Receipts)”</b> · The Meet the Receipts theme. Pokazhi cheki is Russian for “show me the receipts,” which is the whole campaign in two words. Press play, then take it with you.</p>
     <div style="background:var(--navy,#0d1b3e);border:4px solid var(--red);padding:22px 18px;text-align:center">
-      <p style="font-family:'Alfa Slab One',serif;color:#fff;font-size:26px;letter-spacing:.03em;margin:0 0 6px">&#9834; POKAZHI CHEKI, DONALD! &#9834;</p>
+      <p style="font-family:'Alfa Slab One',serif;color:#fff;font-size:26px;letter-spacing:.03em;margin:0 0 6px"><span class="song-note" aria-hidden="true">&#9834;</span> POKAZHI CHEKI, DONALD! <span class="song-note" aria-hidden="true">&#9834;</span></p>
       <p style="color:#f6efdb;margin:0 0 16px">Thirty-four counts, ninety-one charges, fifteen hundred pardons, every one of them with a receipt.</p>
       <audio id="song-audio" preload="metadata" src="assets/pokazhi-cheki.mp3"></audio>
       <div style="max-width:520px;margin:0 auto">
@@ -2847,7 +2910,7 @@
       </article>
       <article class="boast">
         <p class="b-claim">“I didn't lose.” / “I won by like, they say I lost by like, I didn't lose.”</p>
-        <p class="b-when">Joe Rogan interview, October 25, 2024. Source: <a href="https://gmg-kprc-prod.cdn.arcpublishing.com/news/politics/2024/10/26/trump-repeated-election-lies-in-his-interview-with-rogan-here-are-the-facts/" target="_blank" rel="noopener">AP fact-check via syndication, October 26, 2024</a></p>
+        <p class="b-when">Joe Rogan interview, October 25, 2024. Source: AP fact-check via syndication, October 26, 2024</p>
         <p class="b-record"><b>What the record shows</b>AP fact-check in the same article: Trump did lose in 2020 to Biden. His own Attorney General and GOP-run Michigan Senate and Wisconsin audit bureau investigations found no substantial fraud.</p>
       </article>
       <article class="boast">
@@ -2994,7 +3057,7 @@
         <div class="lc-top"><div class="lc-meta"><b>Donald Trump</b> · October 25, 2024 · Joe Rogan interview</div><span class="lc-stamp">False</span></div>
         <p class="lc-claim">“I didn't lose.” / “I won by like, they say I lost by like, I didn't lose.”</p>
         <p class="lc-record"><b>What the record shows</b>AP's fact-check in the same article: Trump did lose in 2020 to Biden. His own Attorney General and GOP-run Michigan Senate and Wisconsin audit bureau investigations found no substantial fraud.</p>
-        <p class="lc-src">Source: <a href="https://gmg-kprc-prod.cdn.arcpublishing.com/news/politics/2024/10/26/trump-repeated-election-lies-in-his-interview-with-rogan-here-are-the-facts/" target="_blank" rel="noopener">AP fact-check via syndication, October 26, 2024</a></p>
+        <p class="lc-src">Source: AP fact-check via syndication, October 26, 2024</p>
       </article>
       <article class="ledger-card poster-card" data-topic="elections">
         <div class="lc-top"><div class="lc-meta"><b>Donald Trump &amp; Sean Spicer</b> · January 21, 2017 · A first-term classic, dated as one</div><span class="lc-stamp">False</span></div>
@@ -4059,7 +4122,8 @@
 
 <div id="termbar" role="region" aria-label="Live countdown to the end of the term, January 20, 2029">
   <button id="toTop" type="button" aria-label="Back to the top of the page">TOP ★</button>
-  <span class="tb-label">★ The term ends <b>Jan 20, 2029 · Noon ET</b> ★</span>
+  <button id="tb-song" type="button" aria-pressed="false" aria-label="Play the theme song, Pokazhi Cheki"><span class="tb-notes" aria-hidden="true">&#9834;&#9835;</span><span class="tb-song-txt">Theme Song</span></button>
+  <span class="tb-label"><span class="tb-full">★ The term ends <b>Jan 20, 2029 · Noon ET</b> ★</span><span class="tb-short">Ends <b>Jan 20, 2029</b></span></span>
   <span class="tb-clock" aria-hidden="true">
     <span><b id="tb-d">000</b><i>Days</i></span>
     <span><b id="tb-h">00</b><i>Hours</i></span>
@@ -4121,6 +4185,45 @@
       document.body.removeChild(ta);
     }
   });
+})();
+</script>
+<script>
+(function(){
+  /* ---------- TERMBAR: exact-fit body padding + the MUSIC button ---------- */
+  var bar = document.getElementById('termbar');
+  function fitBar(){ if(bar) document.body.style.paddingBottom = bar.offsetHeight + 'px'; }
+  fitBar();
+  window.addEventListener('resize', fitBar);
+  window.addEventListener('load', fitBar);
+  if(document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(fitBar);
+
+  var btn = document.getElementById('tb-song');
+  if(!btn) return;
+  var txt = btn.querySelector('.tb-song-txt');
+  var audio = document.getElementById('song-audio');
+  if(!audio){ audio = new Audio('assets/pokazhi-cheki.mp3'); audio.preload = 'metadata'; }
+  var mainBtn = document.getElementById('song-toggle');
+  var started = false;
+  function shortLabel(){ return window.innerWidth <= 860 ? 'Song' : 'Theme Song'; }
+  function sync(){
+    var playing = !audio.paused && !audio.ended;
+    btn.classList.toggle('playing', playing);
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.setAttribute('aria-label', playing ? 'Stop the theme song' : 'Play the theme song, Pokazhi Cheki');
+    if(txt) txt.textContent = playing ? 'Stop the Count!' : shortLabel();
+    /* the big player in the Theme Song section says the same thing, whichever
+       button was pressed (this listener registered last, so its label wins) */
+    if(mainBtn) mainBtn.innerHTML = playing ? 'STOP THE COUNT!' : (started ? '&#9654; RESUME THE RECORD' : '&#9654; READ THE RECEIPTS');
+  }
+  btn.addEventListener('click', function(){
+    if(audio.paused){ var p = audio.play(); if(p && p.catch) p.catch(function(){}); }
+    else audio.pause();
+  });
+  audio.addEventListener('play', function(){ started = true; sync(); });
+  audio.addEventListener('pause', sync);
+  audio.addEventListener('ended', function(){ started = false; sync(); });
+  window.addEventListener('resize', sync);
+  sync();
 })();
 </script>
 <script>
