@@ -295,6 +295,13 @@
       .xlink .k{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.18em;font-size:11.5px;text-transform:uppercase;color:var(--red);margin:0 0 6px}
       .xlink .t{font-family:"Alfa Slab One",serif;font-size:19px;line-height:1.25;color:var(--navy);margin:0 0 6px}
       .xlink .d{font-size:14px;line-height:1.55;margin:0}
+      /* ---------- more of the record (cross-links, added 2026-12-16 evolution audit) ---------- */
+      .morerec{padding:14px 18px 4px}
+      .morerec .k{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.18em;font-size:11.5px;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+      .morerec nav{display:flex;flex-wrap:wrap;gap:8px}
+      .morerec a{font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.06em;font-size:14.5px;text-transform:uppercase;text-decoration:none;color:var(--navy);background:var(--paper);border:2px solid var(--navy);padding:9px 13px}
+      .morerec a:active{transform:translate(2px,2px)}
+
 
       /* ---------- theme song player (persistent furniture) ---------- */
       .song-sec{padding:22px 18px 4px}
@@ -465,10 +472,10 @@
 
         <!-- LEAD PHOTOS: four faces from the ledger -->
         <div class="photo-strip" aria-label="Four of the names in the ledger">
-          <figure><img src="../assets/pardons/tarrio.jpg" alt="Photo of Enrique Tarrio at a rally in a Proud Boys cap and sunglasses" loading="lazy" /><figcaption><strong>Enrique Tarrio</strong>Seditious conspiracy<span>22 years · Full pardon</span></figcaption></figure>
-          <figure><img src="../assets/pardons/ulbricht.jpg" alt="Photo of Ross Ulbricht" loading="lazy" /><figcaption><strong>Ross Ulbricht</strong>Silk Road drug marketplace<span>Life sentence · Full pardon</span></figcaption></figure>
-          <figure><img src="../assets/pardons/santos.jpg" alt="Photo of George Santos" loading="lazy" /><figcaption><strong>George Santos</strong>Wire fraud, identity theft<span>87 months · Commuted</span></figcaption></figure>
-          <figure><img src="../assets/pardons/hernandez.jpg" alt="Photo of Juan Orlando Hernández" loading="lazy" /><figcaption><strong>Juan Orlando Hernández</strong>400 tons of cocaine conspiracy<span>45 years · Full pardon</span></figcaption></figure>
+          <figure><img width="480" height="347" src="../assets/pardons/tarrio.jpg" alt="Photo of Enrique Tarrio at a rally in a Proud Boys cap and sunglasses" loading="lazy" /><figcaption><strong>Enrique Tarrio</strong>Seditious conspiracy<span>22 years · Full pardon</span></figcaption></figure>
+          <figure><img width="480" height="270" src="../assets/pardons/ulbricht.jpg" alt="Photo of Ross Ulbricht" loading="lazy" /><figcaption><strong>Ross Ulbricht</strong>Silk Road drug marketplace<span>Life sentence · Full pardon</span></figcaption></figure>
+          <figure><img width="480" height="252" src="../assets/pardons/santos.jpg" alt="Photo of George Santos" loading="lazy" /><figcaption><strong>George Santos</strong>Wire fraud, identity theft<span>87 months · Commuted</span></figcaption></figure>
+          <figure><img width="480" height="269" src="../assets/pardons/hernandez.jpg" alt="Photo of Juan Orlando Hernández" loading="lazy" /><figcaption><strong>Juan Orlando Hernández</strong>400 tons of cocaine conspiracy<span>45 years · Full pardon</span></figcaption></figure>
         </div>
         <p class="credit"><b>Photos</b>: news and official photographs, the same four faces that lead the Pardon Wall on the homepage. Nobody here is a caricature.</p>
       </div>
@@ -660,8 +667,8 @@
       <!-- SCROLL COLOR-FILL ART -->
       <div class="colorfill">
         <div class="color-stage" role="img" aria-label="Coloring page from THE SECOND COLORING: a giant golden statue above bowing crowds and a boardroom table. Scroll to watch the page fill with color, the statue turning gold.">
-          <img class="cs-line" src="../assets/books/book2-statue-038.jpg" alt="" loading="lazy" />
-          <img class="cs-color" src="../assets/book2-statue-color.webp" alt="" aria-hidden="true" loading="lazy" />
+          <img width="2657" height="3438" class="cs-line" src="../assets/books/book2-statue-038.jpg" alt="" loading="lazy" />
+          <img width="1344" height="1728" class="cs-color" src="../assets/book2-statue-color.webp" alt="" aria-hidden="true" loading="lazy" />
           <span class="cs-tag">★ Keep scrolling: it colors itself in ★</span>
           <span class="cs-pct">0% colored</span>
         </div>
@@ -741,6 +748,17 @@
           <p class="t">The Daily Update</p>
           <p class="d">Today's lead receipt, swapped daily on the homepage, plus This Week in the Record and the countdown to January 20, 2029.</p>
         </a>
+      </div>
+
+      <!-- MORE OF THE RECORD: sibling cross-links (2026-12-16 evolution audit) -->
+      <div class="morerec">
+        <p class="k">More of the Record</p>
+        <nav aria-label="More of the record">
+          <a href="https://trumpforprison2028.com/rap-sheet/">The Rap Sheet</a>
+          <a href="https://trumpforprison2028.com/epstein/">The Epstein Files</a>
+          <a href="https://trumpforprison2028.com/claims/">The Claims Ledger</a>
+          <a href="https://trumpforprison2028.com/books/">The Books</a>
+        </nav>
       </div>
 
       <footer>
