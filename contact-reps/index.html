@@ -521,11 +521,88 @@
     </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CBNJ01X84B"></script>
-  </head>
+  
+<style id="rd-style">
+/* ============================================================
+   THE MORNING EDITION: redesign layer (Stage 2, standalone pages)
+   Design only. Content, hooks and machinery are untouched.
+   Palette per the approved homepage redesign: red #8f161b,
+   navy #14213d, cream #f6efdb.
+   ============================================================ */
+  :root{ --rd-red:#8f161b; --rd-red-bright:#b91c22; --rd-navy:#14213d; --rd-navy-2:#0e1830;
+         --rd-cream:#f6efdb; --rd-cream-2:#efe6c8; --rd-paper:#fbf7e9; --rd-ink:#1a1710;
+         --rd-muted:#6b6350; --rd-gold:#f0b429; }
+
+  /* Chain link scroll progress: navy track, red links, pct readout */
+  #rd-chain-track{position:fixed;top:0;left:0;right:0;height:12px;background:var(--rd-navy-2);
+    z-index:199;overflow:hidden}
+  #rd-chain-fill{position:absolute;left:0;top:0;bottom:0;width:0;
+    background:repeating-linear-gradient(90deg,var(--rd-red-bright) 0 15px, rgba(14,24,48,0) 15px 21px);
+    border-bottom:1px solid rgba(246,239,219,.35)}
+  #rd-chain-pct{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    font-family:"Oswald",sans-serif;font-size:9px;letter-spacing:.14em;font-weight:600;color:var(--rd-cream)}
+
+  /* Topline above the masthead */
+  .rd-topline{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:16px clamp(16px,4vw,44px) 8px;font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--rd-muted)}
+  .rd-topline strong{color:var(--rd-ink)}
+
+  /* Edition bar under the masthead: cities + medallion + edition name */
+  .rd-editionbar{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;
+    gap:14px;flex-wrap:wrap;padding:10px clamp(16px,4vw,44px);border-bottom:4px double var(--rd-ink);
+    font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rd-ink)}
+  .rd-editionbar .rd-ed{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--rd-red);
+    font-size:14px;letter-spacing:.22em}
+  .rd-medallion{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 3px 0 rgba(143,22,27,.18))}
+
+  /* Receipts Wire ticker (items pre-duplicated in markup for the loop) */
+  .rd-ticker{background:var(--rd-red);color:var(--rd-cream);overflow:hidden;display:flex;align-items:stretch;
+    border-top:2px solid #6d0f13;border-bottom:2px solid #6d0f13}
+  .rd-ticker-label{flex:0 0 auto;background:var(--rd-navy);color:#fff;font-family:"Oswald",sans-serif;font-weight:700;
+    letter-spacing:.16em;font-size:12px;text-transform:uppercase;display:flex;align-items:center;padding:10px 14px;gap:8px;z-index:2}
+  .rd-dot{width:8px;height:8px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 4px rgba(255,90,90,.22);animation:rd-pulse 1.6s infinite}
+  @keyframes rd-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  .rd-ticker-track{overflow:hidden;flex:1;display:flex;align-items:center}
+  .rd-ticker-move{display:flex;white-space:nowrap;will-change:transform;animation:rd-ticker 28s linear infinite;
+    font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+  .rd-ticker:hover .rd-ticker-move{animation-play-state:paused}
+  .rd-ticker-move span{padding:0 18px;display:inline-flex;align-items:center;gap:18px}
+  .rd-ticker-move span::after{content:"\2726";font-size:10px;opacity:.85}
+  @keyframes rd-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* Member result cards: stamp-in treatment, purely CSS. The cards are
+     rendered by the page's own script; this layer only styles the class
+     it already assigns. The stamp is an in-flow mark at the card's foot,
+     so it can never cover card text. */
+  .member-card{animation:rd-card-in .38s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes rd-card-in{from{opacity:0;transform:translateY(12px) scale(1.03)}to{opacity:1;transform:none}}
+  .member-card::after{content:"YOUR REP";display:block;width:fit-content;margin:10px 0 0 auto;
+    font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.16em;font-size:11px;color:var(--rd-red);
+    border:2.5px solid var(--rd-red);border-radius:4px;padding:4px 7px;line-height:1.2;
+    background:rgba(143,22,27,.04);pointer-events:none;
+    animation:rd-stamp-in .3s .18s cubic-bezier(.2,2.2,.4,1) both}
+  .member-card.sen::after{content:"YOUR SENATOR";color:var(--rd-navy);border-color:var(--rd-navy)}
+  @keyframes rd-stamp-in{from{opacity:0;transform:rotate(-8deg) scale(2.2)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+
+  @media (max-width:560px){
+    .rd-ticker-label{padding:10px;font-size:11px}
+    .rd-editionbar{justify-content:center;text-align:center}
+    .rd-topline{justify-content:center;text-align:center}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rd-ticker-move{animation:none;flex-wrap:wrap;white-space:normal}
+    .rd-dot{animation:none}
+    .member-card,.member-card::after{animation:none}
+
+  }
+</style>
+</head>
   <body>
     <div class="page">
 
       <!-- MASTHEAD -->
+      <div class="rd-topline"><span>Vol. II &nbsp;·&nbsp; <strong>Est. 2028</strong></span><span>The receipts, printed daily</span><span>Price: <strong>The record</strong></span></div>
       <header class="masthead">
         <div class="mast-stripes" aria-hidden="true"></div>
         <p class="mast-kicker">★ The only campaign that ends with a booking photo ★</p>
@@ -545,6 +622,41 @@
           <a href="#receipts">Receipts</a>
         </nav>
       </header>
+<div class="rd-editionbar"><span>Washington &nbsp;·&nbsp; New York &nbsp;·&nbsp; Atlanta</span><span class="rd-ed"><svg class="rd-medallion" viewBox="0 0 120 120" role="img" aria-label="Medallion mark, a receipt in front of prison bars">
+        <circle cx="60" cy="60" r="56" fill="#f6efdb" stroke="#14213d" stroke-width="3"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="#8f161b" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g stroke="#14213d" stroke-width="5" stroke-linecap="round">
+          <line x1="28" y1="22" x2="28" y2="98"/><line x1="44" y1="18" x2="44" y2="102"/>
+          <line x1="76" y1="18" x2="76" y2="102"/><line x1="92" y1="22" x2="92" y2="98"/>
+        </g>
+        <path d="M48 32 L72 32 L72 86 L68 82 L64 86 L60 82 L56 86 L52 82 L48 86 Z" fill="#fbf7e9" stroke="#1a1710" stroke-width="2"/>
+        <line x1="53" y1="42" x2="67" y2="42" stroke="#8f161b" stroke-width="2.5"/>
+        <line x1="53" y1="50" x2="67" y2="50" stroke="#1a1710" stroke-width="1.6"/>
+        <line x1="53" y1="57" x2="63" y2="57" stroke="#1a1710" stroke-width="1.6"/>
+        <line x1="53" y1="64" x2="67" y2="64" stroke="#1a1710" stroke-width="1.6"/>
+        <text x="60" y="78" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="9" fill="#8f161b" letter-spacing="1">34</text>
+      </svg>The Morning Edition</span><span>★ Make Accountability Great Again ★</span></div>
+  <!-- RECEIPTS WIRE: redesign ticker, same six items as the homepage -->
+  <div class="rd-ticker" role="region" aria-label="Receipts Wire">
+    <div class="rd-ticker-label"><span class="rd-dot" aria-hidden="true"></span> Receipts Wire</div>
+    <div class="rd-ticker-track">
+      <div class="rd-ticker-move" id="rdTickerMove">
+        <span>Epstein law in court</span>
+        <span>Oklahoma sued Dec. 18</span>
+        <span>House override 415 to 5</span>
+        <span>Senate override 98 to 1</span>
+        <span>Act II became law Dec. 17 over a veto</span>
+        <span>34 felony counts, New York</span>
+        <span aria-hidden="true">Epstein law in court</span>
+        <span aria-hidden="true">Oklahoma sued Dec. 18</span>
+        <span aria-hidden="true">House override 415 to 5</span>
+        <span aria-hidden="true">Senate override 98 to 1</span>
+        <span aria-hidden="true">Act II became law Dec. 17 over a veto</span>
+        <span aria-hidden="true">34 felony counts, New York</span>
+      </div>
+    </div>
+  </div>
+
 
       <div class="wrap">
 
