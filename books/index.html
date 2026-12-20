@@ -561,9 +561,74 @@
 
   }
 </style>
+<style id="rd-bar-style">
+  /* ============ FIX PASS: the shared top bar (defect 4) ============
+     The same reimagined bar as the homepage: medallion + short title,
+     a Home link, every homepage section and every standalone page.
+     Sticky under the chain track; the link row scrolls sideways on
+     phones so nothing is clipped or overlapped. */
+  .rd-bar{position:sticky;top:12px;z-index:190;background:#0e1830;
+    border-bottom:3px solid #8f161b;box-shadow:0 3px 0 rgba(10,18,32,.35)}
+  .rd-bar-inner{max-width:1180px;margin:0 auto;display:flex;align-items:stretch;
+    padding:0 clamp(8px,2vw,20px)}
+  .rd-bar-brand{flex:0 0 auto;display:flex;align-items:center;gap:9px;text-decoration:none;
+    padding:6px 12px 6px 2px;border-right:1px solid rgba(246,239,219,.25)}
+  .rd-bar-brand .rd-medallion{width:34px;height:34px;flex:0 0 auto}
+  .rd-bar-name{font-family:"Alfa Slab One",serif;font-size:15px;line-height:1;
+    color:#f6efdb;letter-spacing:.02em;white-space:nowrap}
+  .rd-bar-name b{color:#f0b429;font-weight:400}
+  .rd-bar-links{flex:1;display:flex;align-items:center;gap:2px;overflow-x:auto;
+    overflow-y:hidden;white-space:nowrap;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding:4px 2px}
+  .rd-bar-links::-webkit-scrollbar{display:none}
+  .rd-bar-links a{flex:none;font-family:"Oswald",sans-serif;font-size:12.5px;font-weight:600;
+    letter-spacing:.09em;text-transform:uppercase;color:#f6efdb;text-decoration:none;
+    padding:8px 9px;border-radius:3px}
+  .rd-bar-links a:hover{background:rgba(246,239,219,.14)}
+  .rd-bar-links a.rd-here{background:#8f161b;color:#fff}
+  .rd-bar-links .rd-sep{flex:none;color:#f0b429;font-size:10px;padding:0 2px}
+</style>
+
 </head>
   <body>
 <div id="rd-chain-track" aria-hidden="true"><div id="rd-chain-fill"></div><span id="rd-chain-pct">0%</span></div>
+<div class="rd-bar">
+  <div class="rd-bar-inner">
+    <a class="rd-bar-brand" href="/"><svg class="rd-medallion" viewBox="0 0 120 120" role="img" aria-label="Medallion mark, a receipt in front of prison bars">
+        <circle cx="60" cy="60" r="56" fill="#f6efdb" stroke="#14213d" stroke-width="3"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="#8f161b" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g stroke="#14213d" stroke-width="5" stroke-linecap="round">
+          <line x1="28" y1="22" x2="28" y2="98"/><line x1="44" y1="18" x2="44" y2="102"/>
+          <line x1="76" y1="18" x2="76" y2="102"/><line x1="92" y1="22" x2="92" y2="98"/>
+        </g>
+        <path d="M48 32 L72 32 L72 86 L68 82 L64 86 L60 82 L56 86 L52 82 L48 86 Z" fill="#fbf7e9" stroke="#1a1710" stroke-width="2"/>
+        <line x1="53" y1="42" x2="67" y2="42" stroke="#8f161b" stroke-width="2.5"/>
+        <line x1="53" y1="50" x2="67" y2="50" stroke="#1a1710" stroke-width="1.6"/>
+        <line x1="53" y1="57" x2="63" y2="57" stroke="#1a1710" stroke-width="1.6"/>
+        <line x1="53" y1="64" x2="67" y2="64" stroke="#1a1710" stroke-width="1.6"/>
+        <text x="60" y="78" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="9" fill="#8f161b" letter-spacing="1">34</text>
+      </svg><span class="rd-bar-name">TFP <b>2028</b></span></a>
+    <nav class="rd-bar-links" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/#/home">Campaign HQ</a>
+      <a href="/#/news">Breaking News</a>
+      <a href="/#/quotes">Quotes</a>
+      <a href="/#/ledger">Lies Ledger</a>
+      <a href="/#/record">The Record</a>
+      <a href="/#/circle">Circle &amp; Pardons</a>
+      <a href="/#/world">Wars &amp; Law</a>
+      <a href="/#/watchlist">The Watchlist</a>
+      <a href="/#/library">Library</a>
+      <span class="rd-sep" aria-hidden="true">★</span>
+      <a href="/pardons/">Pardons</a>
+      <a href="/rap-sheet/">Rap Sheet</a>
+      <a href="/epstein/">Epstein Files</a>
+      <a href="/claims/">Claims Ledger</a>
+      <a href="/books/" class="rd-here" aria-current="page">Books</a>
+      <a href="/contact-reps/">Contact Your Reps</a>
+    </nav>
+  </div>
+</div>
     <div class="page">
 
       <!-- MASTHEAD -->
