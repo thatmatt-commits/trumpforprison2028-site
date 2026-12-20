@@ -1939,22 +1939,62 @@
   #rd-chain-pct{font-family:"Oswald",sans-serif;font-size:9px;letter-spacing:.14em;font-weight:600;color:var(--rd-cream)}
   #progress{height:12px;background:repeating-linear-gradient(90deg,var(--rd-red-bright) 0 15px, rgba(14,24,48,0) 15px 21px);
     box-shadow:none;border-bottom:1px solid rgba(246,239,219,.35)}
-  .topbar{top:12px}
-  .topbar.slim{top:12px}
 
-  /* Topline above the masthead */
-  .rd-topline{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    padding:16px clamp(16px,4vw,44px) 8px;font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.16em;
+  /* ============ FIX PASS: the shared top bar (defect 4) ============
+     One bar on every page: medallion + short title, then every
+     destination. It is the FIRST in-flow element on the page, so the
+     page script's --navh / --stackh measurements describe the bar
+     alone and the masthead below can never crush the Shackle-O-Meter
+     rail again (defect 1). Links keep nav.main + data-route, so the
+     router's active-link highlighting works unchanged. */
+  .topbar.rd-bar{position:sticky;top:12px;z-index:168;background:var(--rd-navy-2);
+    border-bottom:3px solid var(--rd-red);box-shadow:0 3px 0 rgba(10,18,32,.35)}
+  .rd-bar-inner{max-width:1240px;margin:0 auto;display:flex;align-items:stretch;
+    padding:0 clamp(8px,2vw,20px)}
+  .rd-bar-brand{flex:0 0 auto;display:flex;align-items:center;gap:9px;text-decoration:none;
+    padding:6px 12px 6px 2px;border-right:1px solid rgba(246,239,219,.25)}
+  .rd-bar-brand .rd-medallion{width:34px;height:34px;flex:0 0 auto}
+  .rd-bar-name{font-family:"Alfa Slab One",serif;font-size:15px;line-height:1;
+    color:var(--rd-cream);letter-spacing:.02em;white-space:nowrap}
+  .rd-bar-name b{color:var(--rd-gold);font-weight:400}
+  .topbar.rd-bar nav.main{flex:1;display:flex;align-items:center;gap:2px;margin:0;
+    overflow-x:auto;overflow-y:hidden;white-space:nowrap;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;max-width:none;padding:4px 2px}
+  .topbar.rd-bar nav.main::-webkit-scrollbar{display:none}
+  .topbar.rd-bar nav.main a{flex:none;font-size:12.5px;letter-spacing:.09em;
+    padding:8px 9px;min-height:38px;color:var(--rd-cream);border-radius:3px}
+  .topbar.rd-bar nav.main a:hover{background:rgba(246,239,219,.14)}
+  .topbar.rd-bar nav.main a.active{background:var(--rd-red);color:#fff}
+  .topbar.rd-bar nav.main a.active::after{background:var(--rd-gold)}
+  .topbar.rd-bar nav.main .rd-sep{flex:none;color:var(--rd-gold);font-size:10px;padding:0 2px}
+
+  /* ============ FIX PASS: the masthead (defect 3) ============
+     A real Morning Edition masthead above the poster: dateline row,
+     oversized title with the medallion, edition line. It sits BELOW
+     the sticky bar in flow, so it never feeds the rail measurements. */
+  .rd-mast{max-width:1240px;margin:0 auto;padding:14px clamp(16px,4vw,44px) 12px;
+    border-bottom:6px double var(--rd-ink);text-align:center}
+  .rd-mast-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    border-top:3px solid var(--rd-ink);border-bottom:1px solid var(--rd-ink);
+    padding:6px 2px;font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.16em;
     text-transform:uppercase;color:var(--rd-muted)}
-  .rd-topline strong{color:var(--rd-ink)}
-
-  /* Edition bar under the masthead: medallion + edition name + dateline items */
-  .rd-editionbar{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;
-    gap:14px;flex-wrap:wrap;padding:10px clamp(16px,4vw,44px);border-bottom:4px double var(--rd-ink);
-    font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rd-ink)}
-  .rd-editionbar .rd-ed{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--rd-red);
-    font-size:14px;letter-spacing:.22em}
-  .rd-medallion{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 3px 0 rgba(143,22,27,.18))}
+  .rd-mast-top .rd-mast-ed{color:var(--rd-red);font-weight:700}
+  .rd-mast-main{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,26px);
+    padding:14px 0 6px;flex-wrap:wrap}
+  .rd-mast-main .rd-medallion{width:clamp(64px,10vw,96px);height:clamp(64px,10vw,96px);flex:0 0 auto;
+    filter:drop-shadow(0 4px 0 rgba(143,22,27,.18))}
+  .rd-mast-title{font-family:"Alfa Slab One",serif;font-weight:400;color:var(--rd-navy);
+    font-size:clamp(34px,8.6vw,84px);line-height:.98;letter-spacing:.005em;text-transform:uppercase}
+  .rd-mast-title em{font-style:normal;color:var(--rd-red)}
+  .rd-mast-title .yr{color:var(--rd-red)}
+  .rd-mast-sub{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:7px 2px 0;font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--rd-ink)}
+  .rd-mast-sub strong{color:var(--rd-red)}
+  @media (max-width:560px){
+    .rd-mast-top,.rd-mast-sub{justify-content:center;text-align:center}
+    .rd-mast-main{flex-direction:column;gap:8px}
+  }
 
   /* Receipts Wire ticker */
   .rd-ticker{background:var(--rd-red);color:var(--rd-cream);overflow:hidden;display:flex;align-items:stretch;
@@ -2001,30 +2041,13 @@
     .rd-stamp{position:static;display:inline-block;margin-top:10px;max-width:none}
   }
 
-  /* Shackle-O-Meter rail: broadsheet plaque treatment (frame only, the
-     40-frame canvas machinery is untouched) */
-  #inmate{background:var(--rd-cream-2);border:2px solid var(--rd-ink);box-shadow:6px 6px 0 rgba(143,22,27,.9)}
-  #inmate .rail-cap-bar{background:var(--rd-navy);color:var(--rd-cream)}
-  #inmate .rail-foot{background:var(--rd-navy);color:var(--rd-cream);padding:2px 6px}
-  #inmate .rail-foot-name{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase}
-
-  /* Go Deeper cards: tilt and shine (transform driven by the redesign script) */
-  .ex-card{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
-  .ex-card::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
-    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.8), transparent 42%);
-    opacity:0;transition:opacity .25s}
-  .ex-card:hover::after,.ex-card:focus-visible::after{opacity:1}
-
   @media (max-width:560px){
     .rd-ticker-label{padding:10px;font-size:11px}
-    .rd-editionbar{justify-content:center;text-align:center}
-    .rd-topline{justify-content:center;text-align:center}
   }
   @media (prefers-reduced-motion: reduce){
     .rd-ticker-move{animation:none;flex-wrap:wrap;white-space:normal}
     .rd-dot{animation:none}
     .rd-stamp{opacity:1 !important;transform:rotate(-9deg) scale(1) !important}
-    .ex-card::after{display:none}
   }
 </style>
 </head>
@@ -2043,19 +2066,9 @@
   <div class="rail-foot"><span class="rail-foot-name">Shackle-O-Meter</span><b id="inmate-pct">0%</b></div>
 </div>
 
-<div class="rd-topline"><span>Vol. II &nbsp;·&nbsp; <strong>Est. 2028</strong></span><span>The receipts, printed daily</span><span>Price: <strong>The record</strong></span></div>
-<header class="poster-head">
-  <div class="poster-art">
-    <img width="2384" height="1008" class="poster-img" src="assets/header-banner.webp" alt="Engraved campaign poster banner: a caricature of Donald Trump in an orange prison shirt behind prison bars and heavy chains, beside a round booking stamp reading Case No 2028-34 with a pair of handcuffs, over red and cream flag stripes" />
-    <div class="poster-shade" aria-hidden="true"></div>
-    <div class="poster-type">
-      <span class="pt-kicker">★ The only campaign that ends with a booking photo ★</span>
-      <span class="pt-title">TRUMP <em>FOR</em> PRISON <span class="pt-yr">2028</span></span>
-      <span class="pt-slogan">Make Accountability Great Again · TrumpForPrison2028.com</span>
-    </div>
-  </div>
-</header>
-<div class="rd-editionbar"><span>Washington &nbsp;·&nbsp; New York &nbsp;·&nbsp; Atlanta</span><span class="rd-ed"><svg class="rd-medallion" viewBox="0 0 120 120" role="img" aria-label="Medallion mark, a receipt in front of prison bars">
+<div class="topbar slim rd-bar">
+  <div class="rd-bar-inner">
+    <a class="rd-bar-brand" href="#/home" data-route="home"><svg class="rd-medallion" viewBox="0 0 120 120" role="img" aria-label="Medallion mark, a receipt in front of prison bars">
         <circle cx="60" cy="60" r="56" fill="#f6efdb" stroke="#14213d" stroke-width="3"/>
         <circle cx="60" cy="60" r="49" fill="none" stroke="#8f161b" stroke-width="1.5" stroke-dasharray="3 4"/>
         <g stroke="#14213d" stroke-width="5" stroke-linecap="round">
@@ -2068,24 +2081,57 @@
         <line x1="53" y1="57" x2="63" y2="57" stroke="#1a1710" stroke-width="1.6"/>
         <line x1="53" y1="64" x2="67" y2="64" stroke="#1a1710" stroke-width="1.6"/>
         <text x="60" y="78" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="9" fill="#8f161b" letter-spacing="1">34</text>
-      </svg>The Morning Edition</span><span>★ Make Accountability Great Again ★</span></div>
-<div class="topbar slim">
-  <div class="topbar-inner v3">
-    <a class="mini-brand" href="#/home" data-route="home">TRUMP <em>FOR</em> PRISON <b>2028</b></a>
-    <nav class="main" aria-label="Main">
-      <a href="#/home" data-route="home">Campaign HQ</a><span class="star" aria-hidden="true">★</span>
-      <a href="#/news" data-route="news" class="nav-breaking"><span class="bb-dot" aria-hidden="true"></span>Breaking News</a><span class="star" aria-hidden="true">★</span>
-      <a href="#/quotes" data-route="quotes">Quotes</a><span class="star" aria-hidden="true">★</span>
-      <a href="#/ledger" data-route="ledger">Lies Ledger</a><span class="star" aria-hidden="true">★</span>
-      <a href="#/record" data-route="record">The Record</a><span class="star" aria-hidden="true">★</span>
-      <a href="#/circle" data-route="circle">Circle &amp; Pardons</a><span class="star" aria-hidden="true">★</span>
-      <a href="#/world" data-route="world">Wars &amp; Law</a><span class="star" aria-hidden="true">★</span>
-      <a href="#/watchlist" data-route="watchlist">The Watchlist</a><span class="star" aria-hidden="true">★</span>
-      <a href="#/library" data-route="library">Library</a><span class="star" aria-hidden="true">★</span>
+      </svg><span class="rd-bar-name">TFP <b>2028</b></span></a>
+    <nav class="main" aria-label="Site">
+      <a href="#/home" data-route="home">Campaign HQ</a>
+      <a href="#/news" data-route="news">Breaking News</a>
+      <a href="#/quotes" data-route="quotes">Quotes</a>
+      <a href="#/ledger" data-route="ledger">Lies Ledger</a>
+      <a href="#/record" data-route="record">The Record</a>
+      <a href="#/circle" data-route="circle">Circle &amp; Pardons</a>
+      <a href="#/world" data-route="world">Wars &amp; Law</a>
+      <a href="#/watchlist" data-route="watchlist">The Watchlist</a>
+      <a href="#/library" data-route="library">Library</a>
       <a href="#/home/countdown">Countdown</a>
+      <span class="rd-sep" aria-hidden="true">★</span>
+      <a href="/pardons/">Pardons</a>
+      <a href="/rap-sheet/">Rap Sheet</a>
+      <a href="/epstein/">Epstein Files</a>
+      <a href="/claims/">Claims Ledger</a>
+      <a href="/books/">Books</a>
+      <a href="/contact-reps/">Contact Your Reps</a>
     </nav>
   </div>
 </div>
+<div class="rd-mast">
+  <div class="rd-mast-top"><span>Vol. II &nbsp;·&nbsp; Est. 2028</span><span class="rd-mast-ed">★ The Morning Edition ★</span><span>Price: The Record</span></div>
+  <div class="rd-mast-main"><svg class="rd-medallion" viewBox="0 0 120 120" role="img" aria-label="Medallion mark, a receipt in front of prison bars">
+        <circle cx="60" cy="60" r="56" fill="#f6efdb" stroke="#14213d" stroke-width="3"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="#8f161b" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g stroke="#14213d" stroke-width="5" stroke-linecap="round">
+          <line x1="28" y1="22" x2="28" y2="98"/><line x1="44" y1="18" x2="44" y2="102"/>
+          <line x1="76" y1="18" x2="76" y2="102"/><line x1="92" y1="22" x2="92" y2="98"/>
+        </g>
+        <path d="M48 32 L72 32 L72 86 L68 82 L64 86 L60 82 L56 86 L52 82 L48 86 Z" fill="#fbf7e9" stroke="#1a1710" stroke-width="2"/>
+        <line x1="53" y1="42" x2="67" y2="42" stroke="#8f161b" stroke-width="2.5"/>
+        <line x1="53" y1="50" x2="67" y2="50" stroke="#1a1710" stroke-width="1.6"/>
+        <line x1="53" y1="57" x2="63" y2="57" stroke="#1a1710" stroke-width="1.6"/>
+        <line x1="53" y1="64" x2="67" y2="64" stroke="#1a1710" stroke-width="1.6"/>
+        <text x="60" y="78" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="9" fill="#8f161b" letter-spacing="1">34</text>
+      </svg><div class="rd-mast-title">Trump <em>for</em> Prison <span class="yr">2028</span></div></div>
+  <div class="rd-mast-sub"><span>Washington · New York · Atlanta</span><span><strong>The receipts, printed daily</strong></span><span>Make Accountability Great Again</span></div>
+</div>
+<header class="poster-head">
+  <div class="poster-art">
+    <img width="2384" height="1008" class="poster-img" src="assets/header-banner.webp" alt="Engraved campaign poster banner: a caricature of Donald Trump in an orange prison shirt behind prison bars and heavy chains, beside a round booking stamp reading Case No 2028-34 with a pair of handcuffs, over red and cream flag stripes" />
+    <div class="poster-shade" aria-hidden="true"></div>
+    <div class="poster-type">
+      <span class="pt-kicker">★ The only campaign that ends with a booking photo ★</span>
+      <span class="pt-title">TRUMP <em>FOR</em> PRISON <span class="pt-yr">2028</span></span>
+      <span class="pt-slogan">Make Accountability Great Again · TrumpForPrison2028.com</span>
+    </div>
+  </div>
+</header>
 
 <main id="top">
   <!-- RECEIPTS WIRE: redesign ticker, items drawn from the record on this page -->
@@ -4780,125 +4826,137 @@
 /* ============================================================
    THE MORNING EDITION: redesign motion (approved mockup set)
    Ticker loop, chain progress pct, lead story slide-in,
-   stamp-in verdicts on the dated ledger, card tilt and shine.
+   stamp-in verdicts on the dated ledger.
    Motion only on layout elements; no face is ever animated.
+   FIX PASS: every block runs inside its own try/catch, inside an
+   outer try/catch. This script is decorative: if anything in it
+   fails, it fails silently and the page's own scripts, which run
+   before it, are never affected. The card tilt block is removed:
+   the Go Deeper cards render exactly as originally designed.
    ============================================================ */
 (function(){
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try {
+    var reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e) {}
 
-  /* Receipts Wire: duplicate track content for a seamless loop */
-  var ticker = document.getElementById("rdTickerMove");
-  if(ticker){ ticker.innerHTML = ticker.innerHTML + ticker.innerHTML; }
+    /* Receipts Wire: duplicate track content for a seamless loop */
+    try {
+      var ticker = document.getElementById("rdTickerMove");
+      if(ticker){ ticker.innerHTML = ticker.innerHTML + ticker.innerHTML; }
+    } catch(e) {}
 
-  /* Chain link scroll progress: percentage readout on the navy track
-     (the red links themselves are the existing #progress bar, restyled) */
-  var chainPct = document.getElementById("rd-chain-pct");
-  function rdScroll(){
-    var el = document.documentElement;
-    var max = el.scrollHeight - el.clientHeight;
-    var p = max > 0 ? Math.min(1, Math.max(0, el.scrollTop / max)) : 0;
-    if(chainPct) chainPct.textContent = Math.round(p * 100) + "%";
-  }
-  window.addEventListener("scroll", rdScroll, {passive:true});
-  window.addEventListener("resize", rdScroll);
-  rdScroll();
+    /* Chain link scroll progress: percentage readout on the navy track
+       (the red links themselves are the existing #progress bar, restyled) */
+    try {
+      var chainPct = document.getElementById("rd-chain-pct");
+      var rdScroll = function(){
+        try {
+          var el = document.documentElement;
+          var max = el.scrollHeight - el.clientHeight;
+          var p = max > 0 ? Math.min(1, Math.max(0, el.scrollTop / max)) : 0;
+          if(chainPct) chainPct.textContent = Math.round(p * 100) + "%";
+        } catch(e) {}
+      };
+      window.addEventListener("scroll", rdScroll, {passive:true});
+      window.addEventListener("resize", rdScroll);
+      rdScroll();
+    } catch(e) {}
 
-  /* Fresh off the press: the Daily Update (lead story) slides up on load.
-     Interval driven on inline styles, always ends fully visible with the
-     inline styles cleared, so the nightly swap block is never held hidden. */
-  (function(){
-    var lead = document.getElementById("daily-update");
-    if(!lead || reduce) return;
-    lead.style.opacity = "0";
-    lead.style.transform = "translateY(26px)";
-    var start = null, dur = 600;
-    var iv = setInterval(function(){
-      if(!start) start = Date.now();
-      var t = Math.min(1, (Date.now() - start) / dur);
-      var e = 1 - Math.pow(1 - t, 3);
-      lead.style.opacity = String(e);
-      lead.style.transform = "translateY(" + (26 * (1 - e)).toFixed(1) + "px)";
-      if(t >= 1){ clearInterval(iv); lead.style.opacity = ""; lead.style.transform = ""; }
-    }, 16);
-  })();
-
-  /* Stamp-in verdicts on This Week in the Record: the entry text is always
-     visible; only the stamp mark waits below the fold. Stamp wording is the
-     entry's own category label from its date line. Slam is interval driven
-     with a stagger, plus safety nets so no stamp can be left invisible. */
-  function stampText(item){
-    var d = item.querySelector(".w-date");
-    var t = d ? (d.textContent || "") : "";
-    var parts = t.split("\u00b7");
-    var label = parts.length > 1 ? parts[parts.length - 1].trim() : "";
-    return label ? label.toUpperCase() : "RECORDED";
-  }
-  function slam(stamp, delay){
-    if(!stamp || stamp.classList.contains("landed") || stamp.dataset.slamming) return;
-    stamp.dataset.slamming = "1";
-    setTimeout(function(){
-      stamp.classList.remove("pre");
-      var start = null, dur = 300;
-      var iv = setInterval(function(){
-        if(!start) start = Date.now();
-        var t = Math.min(1, (Date.now() - start) / dur);
-        var scale = t < .6 ? 2.4 - (1.48 * (t / .6)) : .92 + (.08 * ((t - .6) / .4));
-        stamp.style.opacity = String(Math.min(1, t * 3));
-        stamp.style.transform = "rotate(-9deg) scale(" + scale.toFixed(2) + ")";
-        if(t >= 1){
-          clearInterval(iv);
-          stamp.style.opacity = ""; stamp.style.transform = "";
-          stamp.classList.add("landed");
-        }
-      }, 16);
-    }, delay || 0);
-  }
-  var weekItems = Array.prototype.slice.call(document.querySelectorAll(".week-item"));
-  var stamps = weekItems.map(function(item){
-    var s = document.createElement("span");
-    s.className = "rd-stamp";
-    s.setAttribute("aria-hidden", "true");
-    s.textContent = stampText(item);
-    item.appendChild(s);
-    return s;
-  });
-  var delays = [60, 220, 380];
-  var io = ("IntersectionObserver" in window && !reduce) ? new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        var idx = weekItems.indexOf(e.target);
-        slam(stamps[idx], delays[idx % delays.length] || 0);
-        io.unobserve(e.target);
+    /* Fresh off the press: the Daily Update (lead story) slides up on load.
+       Interval driven on inline styles, always ends fully visible with the
+       inline styles cleared, so the nightly swap block is never held hidden. */
+    try {
+      var lead = document.getElementById("daily-update");
+      if(lead && !reduce){
+        lead.style.opacity = "0";
+        lead.style.transform = "translateY(26px)";
+        var lstart = null, ldur = 600;
+        var liv = setInterval(function(){
+          try {
+            if(!lstart) lstart = Date.now();
+            var t = Math.min(1, (Date.now() - lstart) / ldur);
+            var e = 1 - Math.pow(1 - t, 3);
+            lead.style.opacity = String(e);
+            lead.style.transform = "translateY(" + (26 * (1 - e)).toFixed(1) + "px)";
+            if(t >= 1){ clearInterval(liv); lead.style.opacity = ""; lead.style.transform = ""; }
+          } catch(err) { clearInterval(liv); try { lead.style.opacity = ""; lead.style.transform = ""; } catch(e2) {} }
+        }, 16);
       }
-    });
-  }, {threshold:.05, rootMargin:"0px 0px 400px 0px"}) : null;
-  weekItems.forEach(function(item, idx){
-    var s = stamps[idx];
-    if(!s) return;
-    if(reduce || !io){ s.classList.add("landed"); return; }
-    var r = item.getBoundingClientRect();
-    if(r.top < window.innerHeight){ slam(s, delays[idx % delays.length] || 0); return; }
-    s.classList.add("pre");
-    io.observe(item);
-  });
-  setTimeout(function(){ stamps.forEach(function(s, i){ slam(s, delays[i % delays.length] || 0); }); }, 2000);
-  setTimeout(function(){
-    stamps.forEach(function(s){ s.classList.add("landed"); s.classList.remove("pre"); s.style.opacity = ""; s.style.transform = ""; });
-  }, 3600);
+    } catch(e) {}
 
-  /* Go Deeper cards: tilt and shine */
-  if(!reduce && window.matchMedia("(pointer: fine)").matches){
-    document.querySelectorAll(".ex-card").forEach(function(card){
-      card.addEventListener("pointermove", function(ev){
-        var r = card.getBoundingClientRect();
-        var px = (ev.clientX - r.left) / r.width, py = (ev.clientY - r.top) / r.height;
-        card.style.setProperty("--mx", (px * 100) + "%");
-        card.style.setProperty("--my", (py * 100) + "%");
-        card.style.transform = "rotateX(" + ((0.5 - py) * 5).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * 7).toFixed(2) + "deg) translateY(-2px)";
+    /* Stamp-in verdicts on This Week in the Record: the entry text is always
+       visible; only the stamp mark waits below the fold. Stamp wording is the
+       entry's own category label from its date line. Slam is interval driven
+       with a stagger, plus safety nets so no stamp can be left invisible. */
+    try {
+      var stampText = function(item){
+        var d = item.querySelector(".w-date");
+        var t = d ? (d.textContent || "") : "";
+        var parts = t.split("\u00b7");
+        var label = parts.length > 1 ? parts[parts.length - 1].trim() : "";
+        return label ? label.toUpperCase() : "RECORDED";
+      };
+      var slam = function(stamp, delay){
+        if(!stamp || stamp.classList.contains("landed") || stamp.dataset.slamming) return;
+        stamp.dataset.slamming = "1";
+        setTimeout(function(){
+          try {
+            stamp.classList.remove("pre");
+            var start = null, dur = 300;
+            var iv = setInterval(function(){
+              try {
+                if(!start) start = Date.now();
+                var t = Math.min(1, (Date.now() - start) / dur);
+                var scale = t < .6 ? 2.4 - (1.48 * (t / .6)) : .92 + (.08 * ((t - .6) / .4));
+                stamp.style.opacity = String(Math.min(1, t * 3));
+                stamp.style.transform = "rotate(-9deg) scale(" + scale.toFixed(2) + ")";
+                if(t >= 1){
+                  clearInterval(iv);
+                  stamp.style.opacity = ""; stamp.style.transform = "";
+                  stamp.classList.add("landed");
+                }
+              } catch(err) { clearInterval(iv); try { stamp.classList.add("landed"); } catch(e2) {} }
+            }, 16);
+          } catch(err) { try { stamp.classList.add("landed"); } catch(e2) {} }
+        }, delay || 0);
+      };
+      var weekItems = Array.prototype.slice.call(document.querySelectorAll(".week-item"));
+      var stamps = weekItems.map(function(item){
+        var s = document.createElement("span");
+        s.className = "rd-stamp";
+        s.setAttribute("aria-hidden", "true");
+        s.textContent = stampText(item);
+        item.appendChild(s);
+        return s;
       });
-      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
-    });
-  }
+      var delays = [60, 220, 380];
+      var io = null;
+      try {
+        io = ("IntersectionObserver" in window && !reduce) ? new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if(en.isIntersecting){
+              var idx = weekItems.indexOf(en.target);
+              slam(stamps[idx], delays[idx % delays.length] || 0);
+              io.unobserve(en.target);
+            }
+          });
+        }, {threshold:.05, rootMargin:"0px 0px 400px 0px"}) : null;
+      } catch(e) { io = null; }
+      weekItems.forEach(function(item, idx){
+        var s = stamps[idx];
+        if(!s) return;
+        if(reduce || !io){ s.classList.add("landed"); return; }
+        var r = item.getBoundingClientRect();
+        if(r.top < window.innerHeight){ slam(s, delays[idx % delays.length] || 0); return; }
+        s.classList.add("pre");
+        io.observe(item);
+      });
+      setTimeout(function(){ try { stamps.forEach(function(s, i){ slam(s, delays[i % delays.length] || 0); }); } catch(e) {} }, 2000);
+      setTimeout(function(){
+        try { stamps.forEach(function(s){ s.classList.add("landed"); s.classList.remove("pre"); s.style.opacity = ""; s.style.transform = ""; }); } catch(e) {}
+      }, 3600);
+    } catch(e) {}
+  } catch(e) {}
 })();
 </script>
 </body>
