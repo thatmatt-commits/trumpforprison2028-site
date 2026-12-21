@@ -2050,25 +2050,279 @@
     .rd-stamp{opacity:1 !important;transform:rotate(-9deg) scale(1) !important}
   }
 </style>
+<style id="nx-style">
+
+html,body{overflow-x:clip}
+/* ============================================================
+   NX SHELL: the approved redesign (mockup v5, approved
+   2026-12-21). Combo navigation, one shared destination list,
+   footer Site Index, thin progress thread. Vintage identity:
+   red #8f161b, navy, cream #f6efdb; Alfa Slab One / Oswald /
+   Lora (the site's own families; none added).
+   ============================================================ */
+  :root{ --nx-red:#8f161b; --nx-red2:#b91c22; --nx-navy:#14213d; --nx-navy2:#0d1730;
+         --nx-cream:#f6efdb; --nx-paper:#fdfaf0; --nx-ink:#1a1710; --nx-soft:#454033;
+         --nx-muted:#6f6753; --nx-gold:#c9a86a; --nx-line:#ddd2ab; }
+
+  /* thin gold-to-red progress thread at the very top */
+  .nx-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:210;
+    background:rgba(20,33,61,.18);pointer-events:none}
+  .nx-progress i{display:block;height:100%;width:0%;
+    background:linear-gradient(90deg,var(--nx-gold),var(--nx-red2))}
+
+  /* ============ HEADER: combo navigation ============
+     4 top sections visible in the bar + one word-labelled
+     Sections button + Take Action OUTSIDE the menu. One slim
+     sticky bar; hides on scroll-down, returns on scroll-up. */
+  .nx-header{position:sticky;top:0;z-index:170;background:var(--nx-navy);color:var(--nx-cream);
+    border-bottom:3px solid var(--nx-red);box-shadow:0 2px 0 rgba(10,18,32,.35);
+    transition:transform .25s ease}
+  .nx-header.nx-hidden{transform:translateY(-100%)}
+  .nx-header-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;min-height:56px}
+  .nx-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--nx-cream);flex:0 0 auto}
+  .nx-brand svg{width:38px;height:38px;flex:0 0 auto}
+  .nx-wordmark{line-height:.95}
+  .nx-wordmark b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:19px;letter-spacing:.02em;
+    text-transform:uppercase;display:block;white-space:nowrap;color:var(--nx-cream)}
+  .nx-wordmark b span{color:#ff8a8a}
+  .nx-wordmark small{font-family:"Oswald",sans-serif;letter-spacing:.28em;font-size:9.5px;
+    text-transform:uppercase;color:rgba(246,239,219,.75);display:block;margin-top:3px}
+  .nx-top-links{display:flex;gap:2px;margin-left:10px}
+  .nx-top-links a{font-family:"Oswald",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--nx-cream);text-decoration:none;padding:10px 9px;white-space:nowrap}
+  .nx-top-links a:hover,.nx-top-links a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+  .nx-spacer{flex:1}
+  a.nx-cta{background:var(--nx-red2);color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:11px 14px;
+    border:1px solid #ff9a9a;white-space:nowrap}
+  #menuBtn{background:#fff;color:var(--nx-navy);border:2px solid #fff;font-family:"Oswald",sans-serif;
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:10px 14px;
+    display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;cursor:pointer}
+  #menuBtn .nx-bars{font-size:18px;line-height:1}
+
+  /* Sections panel: vertical grid, rendered from the SAME source
+     array as the on-page index and the footer Site Index. */
+  #navPanel{display:none;background:var(--nx-navy2);border-top:1px solid rgba(255,255,255,.14)}
+  #navPanel.open{display:block}
+  .nx-panel-in{max-width:1180px;margin:0 auto;padding:18px}
+  .nx-panel-in > p{margin:0 0 12px;font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--nx-gold)}
+  .nx-nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .nx-nav-grid a{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+    color:var(--nx-cream);text-decoration:none;padding:14px}
+  .nx-nav-grid a:hover,.nx-nav-grid a:focus-visible{background:var(--nx-red);border-color:var(--nx-red)}
+  .nx-nav-grid a b{font-family:"Oswald",sans-serif;font-size:16px;letter-spacing:.04em;
+    text-transform:uppercase;display:block;color:var(--nx-cream)}
+  .nx-nav-grid a span{font-size:13px;line-height:1.45;color:rgba(246,239,219,.82);display:block;margin-top:4px}
+  .nx-nav-grid a em{font-style:normal;font-family:"Oswald",sans-serif;font-size:10px;
+    letter-spacing:.18em;color:var(--nx-gold);text-transform:uppercase}
+  .nx-nav-grid a.action{background:var(--nx-red);border-color:#ff9a9a}
+  .nx-nav-grid a.action em{color:#ffd9a8}
+  .nx-nav-grid a.nx-here,.nx-sitemap-grid a.nx-here{outline:3px solid var(--nx-gold);outline-offset:-3px}
+
+  /* ============ FOOTER with Site Index ============ */
+  .nx-footer{margin-top:36px;border-top:4px double var(--nx-ink);padding:18px 18px 10px;
+    font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--nx-muted);line-height:1.8;max-width:1180px;margin-left:auto;margin-right:auto}
+  .nx-footer strong{color:var(--nx-ink)}
+  .nx-footer-index{margin:0 0 16px;text-align:left}
+  .nx-footer-index h2{font-size:12px;letter-spacing:.2em;margin:0 0 8px;color:var(--nx-ink);
+    font-family:"Oswald",sans-serif;text-transform:uppercase}
+  .nx-footer-index nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .nx-footer-index a{color:var(--nx-soft);text-decoration:none;font-size:12px;letter-spacing:.08em;padding:4px 0}
+  .nx-footer-index a:hover{color:var(--nx-red);text-decoration:underline}
+  .nx-footer-index a.nx-here{color:var(--nx-red);font-weight:700}
+  .nx-fine{text-align:center}
+  .nx-f-links a{color:var(--nx-soft);text-decoration:none;padding:0 8px}
+  .nx-f-links a:hover{color:var(--nx-red);text-decoration:underline}
+  .nx-f-links span{color:var(--nx-muted)}
+
+  @media(max-width:1080px){ .nx-top-links a:nth-child(3),.nx-top-links a:nth-child(4){display:none} }
+  @media(max-width:900px){
+    .nx-nav-grid{grid-template-columns:1fr 1fr}
+    .nx-top-links{display:none}
+    /* Phone bar: Take Action stays OUTSIDE the menu at every width:
+       compact wordmark and buttons make room instead of hiding it. */
+    .nx-header-in{gap:8px;padding:8px 12px}
+    .nx-brand svg{width:30px;height:30px}
+    .nx-wordmark small{display:none}
+    .nx-wordmark b{font-size:14px}
+    a.nx-cta{display:inline-flex;align-items:center;font-size:11px;padding:9px 9px;min-height:44px}
+    #menuBtn{font-size:11px;padding:9px 10px}
+  }
+  @media(max-width:520px){
+    .nx-nav-grid{grid-template-columns:1fr}
+    .nx-header-in{gap:6px;padding:8px}
+    .nx-brand{gap:6px}
+    .nx-brand svg{width:26px;height:26px}
+    .nx-wordmark{max-width:82px;flex:0 1 auto}
+    .nx-wordmark b{font-size:11.5px;white-space:normal}
+    a.nx-cta{font-size:10.5px;padding:9px 7px}
+    #menuBtn{font-size:10.5px;padding:9px 8px;gap:6px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .nx-header{transition:none}
+  }
+
+  /* ============ HOMEPAGE: progress thread ============
+     The existing #progress bar (driven by the page's own main
+     script) becomes the thin gold-to-red thread. */
+  #progress{height:4px;background:linear-gradient(90deg,var(--nx-gold),var(--nx-red2));
+    box-shadow:none;z-index:210}
+
+  /* The rail is in the page flow now: the old right-hand corridor
+     padding that kept content clear of the fixed rail closes up. */
+  .wrap{padding-right:18px}
+  .countdown-sec .wrap{padding-right:18px}
+  .view-switch-note{padding-right:18px}
+  .hero-inner{padding-right:0}
+  .breaking-bar-inner{padding-right:18px}
+  .lockup{padding-right:16px}
+  .statband{padding-right:0}
+  .score-head{padding-right:16px}
+  .updated-line{padding-right:16px}
+  .artband-cap{padding-right:22px}
+  footer{padding-right:0}
+
+  /* Breaking line: a static red tag, not a scrolling ticker */
+  .breaking-bar{background:var(--nx-red);border-top:2px solid #6d0f13;border-bottom:2px solid #6d0f13}
+  .breaking-bar .bb-label{background:#fff;color:var(--nx-red)}
+  .breaking-bar .bb-links a{color:var(--nx-cream)}
+  .breaking-bar .bb-all{color:var(--nx-navy)}
+
+  /* Headline-only supporters beside the lead (BBC / Guardian pattern) */
+  .nx-supporters{border-top:2px solid rgba(246,239,219,.55);margin-top:20px;padding-top:10px}
+  .nx-supporters h2{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:rgba(246,239,219,.75);margin:0 0 6px}
+  .nx-supporters a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;
+    text-decoration:none;padding:9px 0;border-bottom:1px solid rgba(246,239,219,.25)}
+  .nx-supporters a b{font-family:"Oswald",sans-serif;font-size:16.5px;text-transform:uppercase;
+    line-height:1.25;color:var(--nx-cream)}
+  .nx-supporters a:hover b{color:#ffb3b3}
+  .nx-supporters a span{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:#f0b429;white-space:nowrap;font-weight:700}
+
+  /* ============ SITE INDEX: the full list, visible on the page ============ */
+  .nx-sitemap{background:var(--nx-paper);border:2px solid var(--nx-ink);padding:18px;
+    box-shadow:6px 6px 0 var(--nx-navy)}
+  .nx-sitemap-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    align-items:baseline;margin-bottom:14px}
+  .nx-sitemap-head h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px;margin:0;
+    text-transform:uppercase;color:var(--nx-ink)}
+  .nx-sitemap-head h2 span{color:var(--nx-red)}
+  .nx-sitemap-head p{margin:0;font-size:13.5px;color:var(--nx-muted);font-style:italic}
+  .nx-sitemap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .nx-sitemap-grid a{text-decoration:none;border:1.5px solid var(--nx-ink);padding:13px 12px;
+    background:var(--nx-cream);display:block;transition:transform .35s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .35s}
+  .nx-sitemap-grid a:hover{background:var(--nx-navy);color:var(--nx-cream);transform:translateY(-4px);box-shadow:4px 4px 0 var(--nx-red)}
+  .nx-sitemap-grid a b{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.05em;
+    font-size:15px;display:flex;justify-content:space-between;align-items:center;color:inherit}
+  .nx-sitemap-grid a .dsc{font-size:12.5px;line-height:1.45;color:var(--nx-soft);display:block;margin-top:5px}
+  .nx-sitemap-grid a:hover .dsc{color:rgba(246,239,219,.85)}
+  .nx-sitemap-grid a.action{background:var(--nx-red);color:#fff;border-color:var(--nx-red)}
+  .nx-sitemap-grid a.action .dsc{color:rgba(255,255,255,.88)}
+
+  /* ============ ROAD TO JAIL: pinned, scroll-scrubbed track ============
+     The Shackle-O-Meter (#inmate, canvas #rail-canvas, the real
+     40-frame sequence) sits inside a tall track; the section pins
+     while the track scrolls through, and the main script drives
+     the frames from the track's own position. */
+  .nx-jail-track{position:relative;height:280vh}
+  .nx-jail-scene{position:sticky;top:10px;background:var(--nx-paper);border:3px solid var(--nx-ink);
+    box-shadow:8px 8px 0 var(--nx-red);padding:20px 0 22px}
+  .nx-jail-head{max-width:1180px;margin:0 auto;padding:0 18px}
+  .nx-jail-head h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(26px,3.6vw,38px);
+    margin:0;text-transform:uppercase;line-height:1;color:var(--nx-ink)}
+  .nx-jail-head h2 span{color:var(--nx-red)}
+  .nx-jail-head p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:var(--nx-soft);max-width:62ch}
+  .nx-jail-hint{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--nx-navy);
+    color:var(--nx-cream);margin:14px 18px 0;padding:10px 14px;font-family:"Oswald",sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .nx-jail-hint .dot{width:9px;height:9px;border-radius:50%;background:#f0b429;flex:0 0 auto}
+  .nx-jail-hint em{font-style:normal;color:#f0b429}
+  .nx-jail-scrub{height:6px;background:rgba(20,33,61,.14);margin:10px 18px 0}
+  .nx-jail-scrub i{display:block;height:100%;width:0%;background:var(--nx-red)}
+  .nx-jail-track #inmate{position:relative;top:auto;right:auto;bottom:auto;left:auto;
+    width:min(440px,92%);height:auto;max-height:none;margin:16px auto 0;z-index:1;
+    pointer-events:auto;filter:none;display:flex;flex-direction:column;
+    background:var(--navy-deep);border:3px solid var(--navy);box-shadow:0 10px 24px rgba(10,18,32,.3)}
+  .nx-jail-controls{max-width:1180px;margin:0 auto;padding:14px 18px 0}
+  .nx-jail-controls label{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;font-weight:700;color:var(--nx-muted);display:block}
+  .nx-jail-controls input[type=range]{width:100%;accent-color:var(--nx-red);height:36px;cursor:pointer}
+  .nx-jail-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  #jail-play{background:var(--nx-red);color:#fff;border:0;padding:14px 20px;min-height:50px;
+    font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    font-size:14px;cursor:pointer}
+  #jail-play:hover{background:var(--nx-red2)}
+  #jail-reset{background:#fff;color:var(--nx-ink);border:2px solid var(--nx-ink);padding:12px 16px;
+    min-height:50px;font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;font-size:13px;cursor:pointer}
+  .nx-jail-note{font-size:13px;color:var(--nx-muted);font-style:italic}
+
+  /* ============ THIS WEEK'S TO-DOS: three, no more ============ */
+  .nx-todos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .nx-todos article{border:2px solid var(--nx-ink);background:var(--nx-paper);padding:16px;
+    display:flex;flex-direction:column;gap:8px;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+  .nx-todos article:hover{transform:translateY(-4px);box-shadow:4px 4px 0 var(--nx-red)}
+  .nx-todos article b{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--nx-red)}
+  .nx-todos article h3{font-family:"Oswald",sans-serif;font-size:18px;text-transform:uppercase;
+    margin:0;line-height:1.25;color:var(--nx-ink)}
+  .nx-todos article p{font-size:13.5px;line-height:1.55;color:var(--nx-soft);margin:0;flex:1}
+  .nx-todos article a{align-self:flex-start;background:var(--nx-navy);color:#fff;text-decoration:none;
+    font-family:"Oswald",sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;
+    text-transform:uppercase;padding:11px 14px;min-height:44px;display:inline-flex;align-items:center}
+  .nx-todos article a:hover{background:var(--nx-red)}
+
+  /* ============ NEWSLETTER: embedded, email-only, in the flow ============ */
+  .nx-newsletter{background:var(--nx-navy);color:var(--nx-cream);padding:22px;display:grid;
+    grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+  .nx-newsletter h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:24px;margin:0 0 6px;
+    text-transform:uppercase;color:var(--nx-cream)}
+  .nx-newsletter p{margin:0;font-size:14px;line-height:1.6;color:rgba(246,239,219,.85)}
+  .nx-newsletter form{display:flex;gap:8px;flex-wrap:wrap}
+  .nx-newsletter input[type=email]{flex:1 1 200px;min-height:50px;padding:12px 14px;font:inherit;
+    font-size:15px;border:2px solid var(--nx-cream);background:#fff;color:var(--nx-ink)}
+  .nx-newsletter button{background:var(--nx-red2);color:#fff;border:0;min-height:50px;padding:12px 18px;
+    font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    font-size:13px;cursor:pointer}
+  .nx-newsletter .nx-note{flex:1 1 100%;font-size:12.5px;color:rgba(246,239,219,.7);
+    font-style:italic;margin:0;min-height:16px}
+
+  /* reveal-on-scroll for the new blocks: transform + opacity only */
+  html.nxjs .nxanim{opacity:0;transform:translateY(24px);
+    transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+  html.nxjs .nxanim.nxanim-scale{transform:scale(.96) translateY(14px)}
+  html.nxjs .nxanim.inview{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .nx-sitemap-grid{grid-template-columns:1fr 1fr}
+    .nx-todos{grid-template-columns:1fr}
+    .nx-newsletter{grid-template-columns:1fr}
+    .nx-jail-track{height:230vh}
+    .nx-jail-track #inmate{width:min(330px,88%)}
+    .nx-jail-head p{font-size:13px;line-height:1.45}
+    .nx-jail-hint,.nx-jail-scrub{margin-left:14px;margin-right:14px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html.nxjs .nxanim{opacity:1 !important;transform:none !important}
+    .nx-jail-track{height:auto}
+    .nx-jail-scene{position:static}
+    .nx-sitemap-grid a,.nx-todos article{transition:none}
+  }
+
+</style>
 </head>
 <body>
-<div id="rd-chain-track" aria-hidden="true"><span id="rd-chain-pct">0%</span></div>
 <div id="progress" aria-hidden="true"></div>
 <div id="cur-ring" aria-hidden="true"></div>
 <div id="cur-dot" aria-hidden="true"></div>
 
 
-<div id="inmate">
-  <div class="rail-cap-bar">Coming Attractions · 2029</div>
-  <div class="rail-stage" id="rail-stage" role="img" aria-label="Frame animation: he pushes up from the Oval Office desk, stands as his suit becomes an orange jumpsuit, his hands come together and steel handcuffs close on his wrists, ankle shackles close, and he ends up behind the bars of a cell">
-    <canvas id="rail-canvas"></canvas>
-  </div>
-  <div class="rail-foot"><span class="rail-foot-name">Shackle-O-Meter</span><b id="inmate-pct">0%</b></div>
-</div>
-
-<div class="topbar slim rd-bar">
-  <div class="rd-bar-inner">
-    <a class="rd-bar-brand" href="#/home" data-route="home"><svg class="rd-medallion" viewBox="0 0 120 120" role="img" aria-label="Medallion mark, a receipt in front of prison bars">
+<header class="topbar nx-header" id="nxHeader">
+  <div class="nx-header-in">
+    <a class="nx-brand" href="#/home" aria-label="Trump for Prison 2028, home"><svg class="rd-medallion" viewBox="0 0 120 120" role="img" aria-label="Medallion mark, a receipt in front of prison bars">
         <circle cx="60" cy="60" r="56" fill="#f6efdb" stroke="#14213d" stroke-width="3"/>
         <circle cx="60" cy="60" r="49" fill="none" stroke="#8f161b" stroke-width="1.5" stroke-dasharray="3 4"/>
         <g stroke="#14213d" stroke-width="5" stroke-linecap="round">
@@ -2081,73 +2335,30 @@
         <line x1="53" y1="57" x2="63" y2="57" stroke="#1a1710" stroke-width="1.6"/>
         <line x1="53" y1="64" x2="67" y2="64" stroke="#1a1710" stroke-width="1.6"/>
         <text x="60" y="78" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="9" fill="#8f161b" letter-spacing="1">34</text>
-      </svg><span class="rd-bar-name">TFP <b>2028</b></span></a>
-    <nav class="main" aria-label="Site">
-      <a href="#/home" data-route="home">Campaign HQ</a>
-      <a href="#/news" data-route="news">Breaking News</a>
-      <a href="#/quotes" data-route="quotes">Quotes</a>
-      <a href="#/ledger" data-route="ledger">Lies Ledger</a>
-      <a href="#/record" data-route="record">The Record</a>
-      <a href="#/circle" data-route="circle">Circle &amp; Pardons</a>
-      <a href="#/world" data-route="world">Wars &amp; Law</a>
-      <a href="#/watchlist" data-route="watchlist">The Watchlist</a>
-      <a href="#/library" data-route="library">Library</a>
-      <a href="#/home/countdown">Countdown</a>
-      <span class="rd-sep" aria-hidden="true">★</span>
+      </svg><span class="nx-wordmark"><b>Trump <span>for Prison</span> 2028</b><small>The Morning Edition</small></span></a>
+    <nav class="nx-top-links" aria-label="Top sections">
+      <a href="#/record">The Record</a>
       <a href="/pardons/">Pardons</a>
       <a href="/rap-sheet/">Rap Sheet</a>
       <a href="/epstein/">Epstein Files</a>
-      <a href="/claims/">Claims Ledger</a>
-      <a href="/books/">Books</a>
-      <a href="/contact-reps/">Contact Your Reps</a>
     </nav>
+    <div class="nx-spacer"></div>
+    <a class="nx-cta" href="/contact-reps/">Take Action &#8594;</a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navPanel"><span class="nx-bars" aria-hidden="true">&#9776;</span> Sections</button>
   </div>
-</div>
-<div class="rd-mast">
-  <div class="rd-mast-top"><span>Vol. II &nbsp;·&nbsp; Est. 2028</span><span class="rd-mast-ed">★ The Morning Edition ★</span><span>Price: The Record</span></div>
-  <div class="rd-mast-main"><svg class="rd-medallion" viewBox="0 0 120 120" role="img" aria-label="Medallion mark, a receipt in front of prison bars">
-        <circle cx="60" cy="60" r="56" fill="#f6efdb" stroke="#14213d" stroke-width="3"/>
-        <circle cx="60" cy="60" r="49" fill="none" stroke="#8f161b" stroke-width="1.5" stroke-dasharray="3 4"/>
-        <g stroke="#14213d" stroke-width="5" stroke-linecap="round">
-          <line x1="28" y1="22" x2="28" y2="98"/><line x1="44" y1="18" x2="44" y2="102"/>
-          <line x1="76" y1="18" x2="76" y2="102"/><line x1="92" y1="22" x2="92" y2="98"/>
-        </g>
-        <path d="M48 32 L72 32 L72 86 L68 82 L64 86 L60 82 L56 86 L52 82 L48 86 Z" fill="#fbf7e9" stroke="#1a1710" stroke-width="2"/>
-        <line x1="53" y1="42" x2="67" y2="42" stroke="#8f161b" stroke-width="2.5"/>
-        <line x1="53" y1="50" x2="67" y2="50" stroke="#1a1710" stroke-width="1.6"/>
-        <line x1="53" y1="57" x2="63" y2="57" stroke="#1a1710" stroke-width="1.6"/>
-        <line x1="53" y1="64" x2="67" y2="64" stroke="#1a1710" stroke-width="1.6"/>
-        <text x="60" y="78" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="9" fill="#8f161b" letter-spacing="1">34</text>
-      </svg><div class="rd-mast-title">Trump <em>for</em> Prison <span class="yr">2028</span></div></div>
-  <div class="rd-mast-sub"><span>Washington · New York · Atlanta</span><span><strong>The receipts, printed daily</strong></span><span>Make Accountability Great Again</span></div>
-</div>
-<header class="poster-head">
-  <div class="poster-art">
-    <img width="2384" height="1008" class="poster-img" src="assets/header-banner.webp" alt="Engraved campaign poster banner: a caricature of Donald Trump in an orange prison shirt behind prison bars and heavy chains, beside a round booking stamp reading Case No 2028-34 with a pair of handcuffs, over red and cream flag stripes" />
-    <div class="poster-shade" aria-hidden="true"></div>
-    <div class="poster-type">
-      <span class="pt-kicker">★ The only campaign that ends with a booking photo ★</span>
-      <span class="pt-title">TRUMP <em>FOR</em> PRISON <span class="pt-yr">2028</span></span>
-      <span class="pt-slogan">Make Accountability Great Again · TrumpForPrison2028.com</span>
+  <nav id="navPanel" aria-label="All pages">
+    <div class="nx-panel-in">
+      <p>Nine pages, plus the Road to Jail on this page &#8212; no scrolling sideways, nothing hidden</p>
+      <div class="nx-nav-grid" id="navGrid"></div>
     </div>
-  </div>
+  </nav>
 </header>
+
+
 
 <main id="top">
   <!-- RECEIPTS WIRE: redesign ticker, items drawn from the record on this page -->
-  <div class="rd-ticker" role="region" aria-label="Receipts Wire">
-    <div class="rd-ticker-label"><span class="rd-dot" aria-hidden="true"></span> Receipts Wire</div>
-    <div class="rd-ticker-track">
-      <div class="rd-ticker-move" id="rdTickerMove">
-        <span>Epstein law in court</span>
-        <span>Oklahoma sued Dec. 18</span>
-        <span>House override 415 to 5</span>
-        <span>Senate override 98 to 1</span>
-        <span>Act II became law Dec. 17 over a veto</span>
-        <span>34 felony counts, New York</span>
-      </div>
-    </div>
-  </div>
+  
 
 
   <!-- BREAKING NEWS BAR: towards the top, links straight to the News & Memes page -->
@@ -2186,6 +2397,13 @@
           <a class="btn btn-red" href="#/library/platform">Read the Platform</a>
           <a class="btn btn-navy" href="#/home/countdown">View the Countdown</a>
         </div>
+      
+      <div class="nx-supporters">
+        <h2>Also on the front page</h2>
+        <a href="#/record"><b>Epstein Files Act II becomes law over a veto</b><span>The Law</span></a>
+        <a href="#/home/jail-track"><b>Road to Jail: desk to jumpsuit to cell</b><span>Feature &#183; On this page</span></a>
+        <a href="#/circle"><b>About 1,500 January 6 pardons on day one</b><span>Pardons</span></a>
+      </div>
       </div>
     </div>
   </div>
@@ -2197,8 +2415,7 @@
     <span class="lockup-sub">His own crowd wrote the chant in 2016 · This campaign just agrees with the format</span>
   </div>
 
-  <div class="ticker"><div class="mq-track" data-mq><span>★ As seen on absolutely nothing ★ Nobody is above the law ★ 34 counts, one verdict ★ Dismissed is not acquitted ★ A pardon is not innocence ★&nbsp;</span></div></div>
-  <div class="ticker-sub">★ ★ Nobody is above the law ★ ★</div>
+  
 
   <!-- THE DAILY UPDATE: swapped every day with the day's lead receipt, approval-gated in chat -->
   <section class="wrap" id="daily-update" aria-labelledby="daily-h">
@@ -2212,43 +2429,7 @@
   </section>
 
   <!-- THE THEME SONG -->
-  <section class="wrap" id="theme-song" aria-labelledby="song-h">
-    <div class="section-head"><h2 id="song-h"><span class="song-note" aria-hidden="true">&#9834;</span> <span class="song-note n2" aria-hidden="true">&#9835;</span> Lock Him Up: The Musical <span class="song-note n2" aria-hidden="true">&#9835;</span> <span class="song-note" aria-hidden="true">&#9834;</span></h2></div>
-    <p class="section-intro"><b>“Pokazhi Cheki (Show Me the Receipts)”</b> · The Meet the Receipts theme. Pokazhi cheki is Russian for “show me the receipts,” which is the whole campaign in two words. Press play, then take it with you.</p>
-    <div style="background:var(--navy,#0d1b3e);border:4px solid var(--red);padding:22px 18px;text-align:center">
-      <p style="font-family:'Alfa Slab One',serif;color:#fff;font-size:26px;letter-spacing:.03em;margin:0 0 6px"><span class="song-note" aria-hidden="true">&#9834;</span> POKAZHI CHEKI, DONALD! <span class="song-note" aria-hidden="true">&#9834;</span></p>
-      <p style="color:#f6efdb;margin:0 0 16px">Thirty-four counts, ninety-one charges, fifteen hundred pardons, every one of them with a receipt.</p>
-      <audio id="song-audio" preload="metadata" src="assets/pokazhi-cheki.mp3"></audio>
-      <div style="max-width:520px;margin:0 auto">
-        <button id="song-toggle" class="btn btn-red" type="button" style="font-size:19px;padding:12px 26px">&#9654; READ THE RECEIPTS</button>
-        <div id="song-bar" role="progressbar" aria-label="Song progress" style="height:12px;background:#22325e;border:1px solid #f6efdb;margin:16px 0 6px;cursor:pointer;text-align:left">
-          <div id="song-fill" style="height:100%;width:0%;background:var(--red)"></div>
-        </div>
-        <p id="song-time" style="color:#cbbf9f;font-size:13px;margin:0">0:00 / 2:00</p>
-      </div>
-      <script>
-      (function(){
-        var a=document.getElementById('song-audio'), b=document.getElementById('song-toggle'),
-            bar=document.getElementById('song-bar'), fill=document.getElementById('song-fill'),
-            t=document.getElementById('song-time'), started=false;
-        function fmt(s){ if(!isFinite(s)) s=0; s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
-        function label(){ b.innerHTML = a.paused ? (started ? '&#9654; RESUME THE RECORD' : '&#9654; READ THE RECEIPTS') : 'STOP THE COUNT!'; }
-        b.addEventListener('click', function(){ if(a.paused){ a.play(); started=true; } else { a.pause(); } label(); });
-        a.addEventListener('play', label); a.addEventListener('pause', label);
-        a.addEventListener('ended', function(){ started=false; label(); });
-        a.addEventListener('loadedmetadata', function(){ t.textContent='0:00 / '+fmt(a.duration); });
-        a.addEventListener('timeupdate', function(){ if(a.duration){ fill.style.width=(a.currentTime/a.duration*100)+'%'; } t.textContent=fmt(a.currentTime)+' / '+fmt(a.duration); });
-        bar.addEventListener('click', function(e){ if(!a.duration) return; var r=bar.getBoundingClientRect(); a.currentTime=a.duration*((e.clientX-r.left)/r.width); });
-        label();
-      })();
-      </script>
-      <p style="margin:18px 0 4px">
-        <a class="btn btn-red" href="assets/pokazhi-cheki.mp3" download="Pokazhi-Cheki-Show-Me-The-Receipts.mp3">Download the song</a>
-        <a class="btn btn-navy" href="sms:?&amp;body=Pokazhi%20cheki%2C%20Donald!%20The%20Trump%20for%20Prison%202028%20theme%20song%3A%20https%3A%2F%2Ftrumpforprison2028.com%2Fassets%2Fpokazhi-cheki.mp3">Text it to someone</a>
-      </p>
-      <p style="color:#cbbf9f;font-size:14px;margin:6px 0 0">Downloads as an MP3, ready to attach in any message.</p>
-    </div>
-  </section>
+  
 
 
   <!-- MASTER SCOREBOARD: his record + the administration's, one board -->
@@ -2277,8 +2458,50 @@
       <div class="fact-item"><div class="f-k">What is Trump's net worth?</div><div class="f-v">About $7 billion</div><p>Forbes' estimate: $7.0 billion in the Forbes 400, September 15, 2026 (No. 245); $6.8 billion on Forbes' real-time tracker, October 15, 2026. An estimate, not an audit: it moves with crypto and Trump Media.</p><span class="src">Source: Forbes, via the search-trends research, Dec 6, 2026</span></div>
     </div>
   </section>
+  <!-- SITE INDEX: the full list, visible on the page itself. Second of
+       the three redundant routes (Sections panel, this index, footer). -->
+  <section class="wrap" id="nx-pages" aria-label="All pages on this site">
+    <div class="nx-sitemap">
+      <div class="nx-sitemap-head">
+        <h2>Everything on this site, <span>right here</span></h2>
+        <p>Nine pages, no hidden tabs, and the Road to Jail feature on this page. Tap any box.</p>
+      </div>
+      <div class="nx-sitemap-grid" id="sitemapGrid"></div>
+    </div>
+  </section>
 
-  <div class="marquee" aria-hidden="true"><div class="mq-track" data-mq><span>Make Accountability Great Again <b>★</b> Due process for everyone <b>★</b> Consequences are not partisan <b>★</b> Evidence over volume <b>★</b> Courtrooms, not comment sections <b>★</b> </span></div></div>
+  <!-- ROAD TO JAIL: the Shackle-O-Meter in a pinned scroll track.
+       Scrolling through the track walks the real 40 frames; progress
+       comes from the track's own position, never total page height. -->
+  <div class="nx-jail-track" id="jail-track">
+    <section class="nx-jail-scene" id="jail-scene" aria-label="Road to Jail: the Shackle-O-Meter">
+      <div class="nx-jail-head">
+        <h2>Watch him <span>go to jail</span></h2>
+        <p><strong>Keep scrolling</strong> and he walks it himself: up from behind the desk, the suit off, cuffs and shackles on, behind the bars. The scene is pinned to your scroll. Prefer buttons? Play, Pause and the slider still work too.</p>
+      </div>
+      <div class="nx-jail-hint" role="note"><span class="dot" aria-hidden="true"></span><span>Scroll-driven &#8212; <em>keep scrolling, he walks &#8595;</em></span></div>
+      <div class="nx-jail-scrub" aria-hidden="true"><i id="jail-scrub-fill"></i></div>
+<div id="inmate">
+  <div class="rail-cap-bar">Coming Attractions · 2029</div>
+  <div class="rail-stage" id="rail-stage" role="img" aria-label="Frame animation: he pushes up from the Oval Office desk, stands as his suit becomes an orange jumpsuit, his hands come together and steel handcuffs close on his wrists, ankle shackles close, and he ends up behind the bars of a cell">
+    <canvas id="rail-canvas"></canvas>
+  </div>
+  <div class="rail-foot"><span class="rail-foot-name">Shackle-O-Meter</span><b id="inmate-pct">0%</b></div>
+</div>
+      <div class="nx-jail-controls">
+        <label for="jail-range">Drag to send him to jail &#8594;</label>
+        <input type="range" id="jail-range" min="0" max="100" value="0" step="1" aria-label="Drag to move him from the desk to the cell">
+        <div class="nx-jail-row">
+          <button id="jail-play" type="button">&#9654; &nbsp;Play &#8212; Send Him to Jail</button>
+          <button id="jail-reset" type="button">&#8635; Back to Desk</button>
+          <span class="nx-jail-note">Scroll to walk him in, or Play for the run. Pause stops it mid-walk.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  
 
   <!-- THIS WEEK IN THE RECORD: dated entries, newest first; add new ones at the top as news happens -->
   <section class="wrap" id="this-week" aria-labelledby="week-h">
@@ -2343,6 +2566,88 @@
     </div>
     <div class="bs-more"><a class="btn btn-red" href="#/news">★ All breaking news &amp; memes, on one page → ★</a></div>
   </section>
+<section class="wrap" id="theme-song" aria-labelledby="song-h">
+    <div class="section-head"><h2 id="song-h"><span class="song-note" aria-hidden="true">&#9834;</span> <span class="song-note n2" aria-hidden="true">&#9835;</span> Lock Him Up: The Musical <span class="song-note n2" aria-hidden="true">&#9835;</span> <span class="song-note" aria-hidden="true">&#9834;</span></h2></div>
+    <p class="section-intro"><b>“Pokazhi Cheki (Show Me the Receipts)”</b> · The Meet the Receipts theme. Pokazhi cheki is Russian for “show me the receipts,” which is the whole campaign in two words. Press play, then take it with you.</p>
+    <div style="background:var(--navy,#0d1b3e);border:4px solid var(--red);padding:22px 18px;text-align:center">
+      <p style="font-family:'Alfa Slab One',serif;color:#fff;font-size:26px;letter-spacing:.03em;margin:0 0 6px"><span class="song-note" aria-hidden="true">&#9834;</span> POKAZHI CHEKI, DONALD! <span class="song-note" aria-hidden="true">&#9834;</span></p>
+      <p style="color:#f6efdb;margin:0 0 16px">Thirty-four counts, ninety-one charges, fifteen hundred pardons, every one of them with a receipt.</p>
+      <audio id="song-audio" preload="metadata" src="assets/pokazhi-cheki.mp3"></audio>
+      <div style="max-width:520px;margin:0 auto">
+        <button id="song-toggle" class="btn btn-red" type="button" style="font-size:19px;padding:12px 26px">&#9654; READ THE RECEIPTS</button>
+        <div id="song-bar" role="progressbar" aria-label="Song progress" style="height:12px;background:#22325e;border:1px solid #f6efdb;margin:16px 0 6px;cursor:pointer;text-align:left">
+          <div id="song-fill" style="height:100%;width:0%;background:var(--red)"></div>
+        </div>
+        <p id="song-time" style="color:#cbbf9f;font-size:13px;margin:0">0:00 / 2:00</p>
+      </div>
+      <script>
+      (function(){
+        var a=document.getElementById('song-audio'), b=document.getElementById('song-toggle'),
+            bar=document.getElementById('song-bar'), fill=document.getElementById('song-fill'),
+            t=document.getElementById('song-time'), started=false;
+        function fmt(s){ if(!isFinite(s)) s=0; s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+        function label(){ b.innerHTML = a.paused ? (started ? '&#9654; RESUME THE RECORD' : '&#9654; READ THE RECEIPTS') : 'STOP THE COUNT!'; }
+        b.addEventListener('click', function(){ if(a.paused){ a.play(); started=true; } else { a.pause(); } label(); });
+        a.addEventListener('play', label); a.addEventListener('pause', label);
+        a.addEventListener('ended', function(){ started=false; label(); });
+        a.addEventListener('loadedmetadata', function(){ t.textContent='0:00 / '+fmt(a.duration); });
+        a.addEventListener('timeupdate', function(){ if(a.duration){ fill.style.width=(a.currentTime/a.duration*100)+'%'; } t.textContent=fmt(a.currentTime)+' / '+fmt(a.duration); });
+        bar.addEventListener('click', function(e){ if(!a.duration) return; var r=bar.getBoundingClientRect(); a.currentTime=a.duration*((e.clientX-r.left)/r.width); });
+        label();
+      })();
+      </script>
+      <p style="margin:18px 0 4px">
+        <a class="btn btn-red" href="assets/pokazhi-cheki.mp3" download="Pokazhi-Cheki-Show-Me-The-Receipts.mp3">Download the song</a>
+        <a class="btn btn-navy" href="sms:?&amp;body=Pokazhi%20cheki%2C%20Donald!%20The%20Trump%20for%20Prison%202028%20theme%20song%3A%20https%3A%2F%2Ftrumpforprison2028.com%2Fassets%2Fpokazhi-cheki.mp3">Text it to someone</a>
+      </p>
+      <p style="color:#cbbf9f;font-size:14px;margin:6px 0 0">Downloads as an MP3, ready to attach in any message.</p>
+    </div>
+  </section>
+  <!-- THIS WEEK'S TO-DOS: three actions, no more, each tied to a story
+       on this page. One verb, one button. -->
+  <section class="wrap" id="nx-actions" aria-label="This week's to-dos">
+    <div class="section-head navy"><h2>This Week&#8217;s To-Dos</h2></div>
+    <p class="section-intro">Three actions, each tied to a story on this page. One verb, one button.</p>
+    <div class="nx-todos">
+      <article>
+        <b>Epstein Files &#183; The Law</b>
+        <h3>Demand the release schedule hold</h3>
+        <p>Act II is law as of Dec. 17. Tell your members to hold the agencies to the schedule Congress set in the override votes.</p>
+        <a href="/contact-reps/">Contact Your Reps &#8594;</a>
+      </article>
+      <article>
+        <b>First Suits &#183; Oklahoma</b>
+        <h3>Back the Oklahoma suit</h3>
+        <p>Attorney General Drummond filed Dec. 18 to enforce the release. Ask your state attorney general to file or join.</p>
+        <a href="/contact-reps/">Find Your Officials &#8594;</a>
+      </article>
+      <article>
+        <b>Pardons &#183; The Record</b>
+        <h3>Put the pardons on the record</h3>
+        <p>About 1,500 day-one pardons are recorded name by name. Send your members the ledger and ask where they stand.</p>
+        <a href="#/record">Send the Ledger &#8594;</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER: embedded in the flow, email only, after the content
+       blocks. The email edition is not open yet and the form states
+       that plainly; it collects nothing. -->
+  <section class="wrap" id="nx-newsletter-sec" aria-label="Newsletter signup">
+    <div class="nx-newsletter">
+      <div>
+        <h2>The Morning Edition, by email</h2>
+        <p>The day&#8217;s front page, every morning, once a day. Email only, no popup, nothing before you have read the page. The email edition is not open yet: until it is, this form collects nothing.</p>
+      </div>
+      <form id="newsForm">
+        <label for="newsEmail" style="position:absolute;left:-9999px">Email address</label>
+        <input type="email" id="newsEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Sign Up</button>
+        <p class="nx-note" id="newsNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
 
   <!-- BREAKING NEWS & MEMES PAGE -->
   <section class="wrap" id="news" data-view="news" aria-labelledby="news-h">
@@ -4078,16 +4383,15 @@
 
 </main>
 
-<footer>
-  <div class="f-links">
-    <span aria-hidden="true">★ ★</span>
-    <a href="#/library/legal">Legal</a><span aria-hidden="true">|</span>
-    <a href="#/library/legal">Privacy</a><span aria-hidden="true">|</span>
-    <a href="#/library/legal">Terms</a><span aria-hidden="true">|</span>
-    <a href="#/library/legal">Accessibility</a>
-    <span aria-hidden="true">★ ★ ★</span>
+<footer class="nx-footer">
+  <div class="nx-footer-index">
+    <h2>Site Index &#8212; All Sections</h2>
+    <nav id="footerIndex" aria-label="Site index"></nav>
   </div>
-  <p class="disclaimer">TrumpForPrison2028.com ★ Make Accountability Great Again<br>Equal application of the law, due process, and consequences, for everyone.</p>
+  <div class="nx-fine">
+    <p class="nx-f-links"><a href="#/library/legal">Legal</a><span aria-hidden="true">|</span><a href="#/library/legal">Privacy</a><span aria-hidden="true">|</span><a href="#/library/legal">Terms</a><span aria-hidden="true">|</span><a href="#/library/legal">Accessibility</a></p>
+    <p><strong>TrumpForPrison2028.com</strong> &#9733; Make Accountability Great Again<br>Equal application of the law, due process, and consequences, for everyone.</p>
+  </div>
 </footer>
 
 <div id="termbar" role="region" aria-label="Live countdown to the end of the term, January 20, 2029">
@@ -4559,6 +4863,64 @@
     });
   }
 
+  /* ---------- ROAD TO JAIL: pinned-track driver + manual controls ----------
+     Progress comes from the track's own position, never from total
+     page height (the page-height mapping was the bug that broke the
+     meter twice). Scrolling up rewinds him. Play / Pause, the drag
+     slider and Back to Desk are manual overrides: while a manual
+     play is running, the scroll driver stands down. Reduced motion
+     keeps the legacy behaviour: plain hard cuts on page scroll. */
+  var jailTrackEl = document.getElementById("jail-track");
+  var jailSceneEl = document.getElementById("jail-scene");
+  var jailPlayBtn = document.getElementById("jail-play");
+  var jailRange = document.getElementById("jail-range");
+  var jailResetBtn = document.getElementById("jail-reset");
+  var jailScrubFill = document.getElementById("jail-scrub-fill");
+  var jailPlaying = false;
+  function jailSet(p){
+    updateInmate(p);
+    if(jailRange && document.activeElement !== jailRange) jailRange.value = Math.round(p * 100);
+    if(jailScrubFill) jailScrubFill.style.width = (p * 100) + "%";
+  }
+  function jailTrackP(){
+    if(reduced || !jailTrackEl || !jailSceneEl) return null;
+    if(!jailTrackEl.offsetHeight) return null;
+    var tr = jailTrackEl.getBoundingClientRect();
+    var denom = Math.max(1, jailTrackEl.offsetHeight - jailSceneEl.offsetHeight);
+    return Math.max(0, Math.min(1, (-tr.top) / denom));
+  }
+  function jailPlayLabel(txt){ if(jailPlayBtn) jailPlayBtn.innerHTML = txt; }
+  function jailPlay(){
+    jailPlaying = true;
+    jailPlayLabel("\u275A\u275A &nbsp;Pause");
+    var startVal = scrollP, t0 = null;
+    function tick(ts){
+      if(!jailPlaying) return;
+      if(!t0) t0 = ts;
+      var t = Math.min(1, (ts - t0) / 4200);
+      var eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      jailSet(startVal + (1 - startVal) * eased);
+      if(t < 1) requestAnimationFrame(tick);
+      else { jailPlaying = false; jailPlayLabel("\u25B6 &nbsp;Play Again"); }
+    }
+    requestAnimationFrame(tick);
+  }
+  if(jailPlayBtn) jailPlayBtn.addEventListener("click", function(){
+    if(jailPlaying){ jailPlaying = false; jailPlayLabel("\u25B6 &nbsp;Play \u2014 Send Him to Jail"); return; }
+    if(scrollP >= 0.99) jailSet(0);
+    jailPlay();
+  });
+  if(jailRange) jailRange.addEventListener("input", function(){
+    jailPlaying = false;
+    jailPlayLabel("\u25B6 &nbsp;Play \u2014 Send Him to Jail");
+    jailSet(parseFloat(jailRange.value) / 100);
+  });
+  if(jailResetBtn) jailResetBtn.addEventListener("click", function(){
+    jailPlaying = false;
+    jailPlayLabel("\u25B6 &nbsp;Play \u2014 Send Him to Jail");
+    jailSet(0);
+  });
+
   /* ---------- THE RAIL STARTS AFTER THE TOP BAR: feed it the nav's real height ----------
      --navh is the sticky bar's own height (the desktop rail's top start). --stackh is
      the whole header stack above the rail's corridor on phones: the topbar's in-flow
@@ -4597,7 +4959,7 @@
     var y = window.scrollY || 0;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
-    updateInmate(max > 0 ? y / max : 0);
+    if(!jailPlaying){ var jp = jailTrackP(); if(jp !== null) jailSet(jp); else updateInmate(max > 0 ? y / max : 0); }
     updateColor();
     topbar.classList.toggle("scrolled", y > 10);
     toTop.classList.toggle("show", y > 700);
@@ -4964,5 +5326,195 @@
   } catch(e) {}
 })();
 </script>
+
+<script>
+/* ============================================================
+   NX SHELL: combo navigation, one shared destination list.
+   The Sections panel, the on-page index (homepage) and the
+   footer Site Index are all rendered from the single
+   DESTINATIONS array below, so the three lists cannot drift.
+   ============================================================ */
+(function(){
+  var DESTINATIONS = [
+  {
+    "tag": "Page 1",
+    "label": "Home / Breaking News",
+    "desc": "The lead story, the numbers, and the road to the cell.",
+    "href": "#/home"
+  },
+  {
+    "tag": "Page 2",
+    "label": "The Record",
+    "desc": "Dated entries, newest first, each with its source.",
+    "href": "#/record"
+  },
+  {
+    "tag": "On this page",
+    "label": "Road to Jail",
+    "desc": "Homepage feature: watch him go from desk to cell.",
+    "href": "#/home/jail-track"
+  },
+  {
+    "tag": "Page 3",
+    "label": "Pardons",
+    "desc": "About 1,500 January 6 pardons, name by name.",
+    "href": "/pardons/"
+  },
+  {
+    "tag": "Page 4",
+    "label": "Rap Sheet",
+    "desc": "Charges, trials and verdicts. 34 counts at the top.",
+    "href": "/rap-sheet/"
+  },
+  {
+    "tag": "Page 5",
+    "label": "Epstein Files",
+    "desc": "The law, the override votes, and the lawsuits.",
+    "href": "/epstein/"
+  },
+  {
+    "tag": "Page 6",
+    "label": "Claims Ledger",
+    "desc": "Claim, check, verdict, set against the document.",
+    "href": "/claims/"
+  },
+  {
+    "tag": "Page 7",
+    "label": "Books",
+    "desc": "Both books, covers and a free taste of each.",
+    "href": "/books/"
+  },
+  {
+    "tag": "Page 8",
+    "label": "Quotes & Lies Ledger",
+    "desc": "What was said, and what the record shows.",
+    "href": "#/quotes"
+  },
+  {
+    "tag": "Page 9 · Take action",
+    "label": "Contact Your Reps",
+    "desc": "Find your members, send a letter, or use Resistbot mail.",
+    "href": "/contact-reps/",
+    "action": true
+  }
+];
+  var CURRENT = null;
+  function renderNav(){
+    var nav = document.getElementById("navGrid"),
+        site = document.getElementById("sitemapGrid"),
+        foot = document.getElementById("footerIndex");
+    DESTINATIONS.forEach(function(d){
+      var here = CURRENT && d.href === CURRENT;
+      if(nav){
+        var a = document.createElement("a"); a.href = d.href;
+        if(d.action) a.className = "action";
+        if(here){ a.classList.add("nx-here"); a.setAttribute("aria-current", "page"); }
+        a.innerHTML = "<em></em><b></b><span></span>";
+        a.querySelector("em").textContent = d.tag;
+        a.querySelector("b").textContent = d.label;
+        a.querySelector("span").textContent = d.desc;
+        nav.appendChild(a);
+      }
+      if(site){
+        var s = document.createElement("a"); s.href = d.href;
+        if(d.action) s.className = "action";
+        if(here){ s.classList.add("nx-here"); s.setAttribute("aria-current", "page"); }
+        s.innerHTML = "<b><span class='lbl'></span> <span aria-hidden='true'>&#8594;</span></b><span class='dsc'></span>";
+        s.querySelector(".lbl").textContent = d.label;
+        s.querySelector(".dsc").textContent = d.desc;
+        site.appendChild(s);
+      }
+      if(foot){
+        var f = document.createElement("a"); f.href = d.href; f.textContent = d.label;
+        if(here){ f.classList.add("nx-here"); f.setAttribute("aria-current", "page"); }
+        foot.appendChild(f);
+      }
+    });
+  }
+  renderNav();
+
+  /* Sections panel */
+  var btn = document.getElementById("menuBtn"), panel = document.getElementById("navPanel");
+  function closeMenu(){
+    panel.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = '<span class="nx-bars" aria-hidden="true">&#9776;</span> Sections';
+  }
+  if(btn && panel){
+    btn.addEventListener("click", function(){
+      var open = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.innerHTML = open ? '<span class="nx-bars" aria-hidden="true">&#10005;</span> Close'
+                           : '<span class="nx-bars" aria-hidden="true">&#9776;</span> Sections';
+    });
+    panel.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+  }
+
+  /* Sticky header: hide on scroll-down, return on scroll-up.
+     The thin progress thread fills as you read. */
+  var header = document.getElementById("nxHeader"), lastY = 0;
+  var pbar = document.getElementById("nxProgressBar");
+  window.addEventListener("scroll", function(){
+    var y = window.scrollY || 0;
+    if(header){
+      if(y > 140 && y > lastY + 4 && !(panel && panel.classList.contains("open"))) header.classList.add("nx-hidden");
+      else if(y < lastY - 4 || y <= 140) header.classList.remove("nx-hidden");
+    }
+    if(pbar){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      pbar.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + "%";
+    }
+    lastY = y;
+  }, {passive: true});
+
+  /* Newsletter: the email edition is not open yet. The form states
+     that up front and collects nothing. */
+  var nf = document.getElementById("newsForm");
+  if(nf) nf.addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("newsNote").textContent = "The email edition is not open yet, and this form collected nothing.";
+  });
+
+  /* Reveal-on-scroll for the new front-page blocks: transform and
+     opacity only, with failsafes so no block can stay invisible,
+     and everything simply shown under reduced motion. */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("nxjs");
+  function addAnim(el, kind, delay){
+    if(!el) return;
+    el.classList.add("nxanim"); if(kind) el.classList.add(kind);
+    if(delay) el.style.transitionDelay = delay + "ms";
+  }
+  addAnim(document.querySelector(".nx-sitemap"), "nxanim-scale");
+  addAnim(document.querySelector(".nx-newsletter"), "nxanim-scale");
+  document.querySelectorAll(".nx-supporters a").forEach(function(a, i){ addAnim(a, "", i * 110); });
+  document.querySelectorAll(".nx-todos article").forEach(function(a, i){ addAnim(a, "", i * 130); });
+  document.querySelectorAll(".nx-sitemap-grid a").forEach(function(a, i){ addAnim(a, "nxanim-scale", (i % 4) * 70); });
+  if("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("inview"); io.unobserve(en.target); }
+      });
+    }, {threshold: .05, rootMargin: "0px 0px 10% 0px"});
+    document.querySelectorAll(".nxanim").forEach(function(el){ io.observe(el); });
+    setTimeout(function(){
+      document.querySelectorAll(".nxanim:not(.inview)").forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < (window.innerHeight || 800) * 1.4) el.classList.add("inview");
+      });
+    }, 1600);
+    setTimeout(function(){
+      if(!window.__nxScrolled){
+        document.querySelectorAll(".nxanim:not(.inview)").forEach(function(el){ el.style.transition = "none"; el.classList.add("inview"); });
+      }
+    }, 3200);
+    window.addEventListener("scroll", function(){ window.__nxScrolled = true; }, {passive: true});
+  } else {
+    document.querySelectorAll(".nxanim").forEach(function(el){ el.classList.add("inview"); });
+  }
+
+})();
+</script>
+
 </body>
 </html>
