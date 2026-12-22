@@ -66,17 +66,17 @@
     </script>
     <style>
       :root{
-        --red:#b91f24;
-        --red-dark:#8f161b;
-        --red-poster:#8f161b;
-        --navy:#16263f;
-        --navy-deep:#0e1a2e;
-        --cream:#f2e8d0;
-        --paper:#f6efdb;
-        --ink:#1c1c1c;
-        --gold:#c9a86a;
+        --red:#d96a35;
+        --red-dark:#c2521e;
+        --red-poster:#c2521e;
+        --navy:#1a1f2a;
+        --navy-deep:#0d1017;
+        --cream:#eae5da;
+        --paper:#f1eee8;
+        --ink:#141821;
+        --gold:#c98d54;
         --green:#2e6b34;
-        --line:#d8cba6;
+        --line:#d9d2c2;
       }
       *{box-sizing:border-box}
       html{-webkit-text-size-adjust:100%}
@@ -106,17 +106,17 @@
       .mast-kicker::before,.mast-kicker::after{content:"";flex:1 1 30px;max-width:58px;height:2px;background:var(--gold);opacity:.7}
       .mast-brand{font-family:"Alfa Slab One",serif;font-size:31px;line-height:1.08;letter-spacing:.01em;margin:0 14px;color:var(--cream);text-shadow:3px 3px 0 rgba(0,0,0,.35)}
       .mast-brand a{color:inherit;text-decoration:none}
-      .mast-brand em{font-style:normal;color:#e8b4b6}
+      .mast-brand em{font-style:normal;color:#f2c9ae}
       .mast-brand .yr{color:var(--gold)}
-      .mast-slogan{font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.2em;font-size:11px;text-transform:uppercase;margin:8px 14px 0;color:#d9cfae}
+      .mast-slogan{font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.2em;font-size:11px;text-transform:uppercase;margin:8px 14px 0;color:#d9d2c2}
       .mast-rule{width:64px;height:3px;background:var(--red);margin:14px auto 14px}
-      .page-plate{border:2px solid var(--gold);box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 5px rgba(201,168,106,.5);background:rgba(14,26,46,.35);padding:15px 12px 13px;margin:0 16px}
+      .page-plate{border:2px solid var(--gold);box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 5px rgba(201,141,84,.5);background:rgba(14,26,46,.35);padding:15px 12px 13px;margin:0 16px}
       .page-kicker{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.26em;font-size:12px;text-transform:uppercase;color:var(--gold);margin:0}
       .page-title{font-family:"Alfa Slab One",serif;font-size:44px;line-height:1.02;margin:6px 6px 4px;color:#fff;text-transform:uppercase;text-shadow:3px 3px 0 rgba(0,0,0,.35)}
-      .page-sub{font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.12em;font-size:12.5px;text-transform:uppercase;color:#d9cfae;margin:0 6px}
+      .page-sub{font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.12em;font-size:12.5px;text-transform:uppercase;color:#d9d2c2;margin:0 6px}
       .mast-nav{display:flex;margin:16px 16px 0;border:2px solid var(--gold);background:var(--navy-deep)}
       .mast-nav a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 2px;font-family:"Oswald",sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);text-decoration:none;text-align:center}
-      .mast-nav a + a{border-left:1px solid rgba(201,168,106,.45)}
+      .mast-nav a + a{border-left:1px solid rgba(201,141,84,.45)}
       .mast-nav a:active{background:var(--red-poster);color:#fff}
       @media (hover:hover){.mast-nav a:hover{background:var(--red-poster);color:#fff}}
       #ledger,#faq,#receipts,#books,#theme-song{scroll-margin-top:14px}
@@ -128,13 +128,13 @@
       .lead-date{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.18em;font-size:12px;text-transform:uppercase;color:var(--red);margin:0 0 8px}
       .lead p.body{font-size:16.5px;line-height:1.58;margin:0 0 10px}
       .lead p.body:last-child{margin-bottom:2px}
-      .method{font-size:13.5px;line-height:1.55;font-style:italic;color:#3d3d3d;border-top:1px solid var(--line);padding-top:9px;margin-top:4px}
+      .method{font-size:13.5px;line-height:1.55;font-style:italic;color:#2b2f38;border-top:1px solid var(--line);padding-top:9px;margin-top:4px}
 
       /* ---------- stat band ---------- */
       .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0 2px}
       .stat{background:var(--navy);color:var(--cream);text-align:center;padding:11px 4px 9px}
       .stat b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:21px;color:#fff;line-height:1.1}
-      .stat span{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#d9cfae}
+      .stat span{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#d9d2c2}
 
       /* ---------- photo strip ---------- */
       .photo-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 4px}
@@ -144,13 +144,13 @@
       .photo-strip figcaption strong{display:block;font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:14.5px;color:var(--navy);line-height:1.25;margin-bottom:2px}
       .photo-strip figcaption span{display:block;font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--red-dark);margin-top:3px}
       @media (max-width:640px){.photo-strip{grid-template-columns:1fr 1fr}.photo-strip img{height:170px}}
-      .credit{font-size:12px;line-height:1.5;color:#55503f;padding:7px 2px 0;border-bottom:1px solid var(--line);padding-bottom:9px;margin:0}
+      .credit{font-size:12px;line-height:1.5;color:#6a707c;padding:7px 2px 0;border-bottom:1px solid var(--line);padding-bottom:9px;margin:0}
       .credit b{font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:var(--navy)}
 
       /* ---------- ledger entries ---------- */
       .ledger-head{display:flex;align-items:baseline;gap:10px;margin:24px 0 4px}
       .ledger-head h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:23px;line-height:1.15;color:var(--navy);margin:0;text-transform:uppercase}
-      .ledger-note{font-size:14px;line-height:1.55;color:#3d3d3d;margin:2px 0 6px}
+      .ledger-note{font-size:14px;line-height:1.55;color:#2b2f38;margin:2px 0 6px}
       .entry{background:var(--paper);border:2px solid var(--navy);padding:0;margin:12px 0;position:relative}
       .entry h3{margin:0}
       .entry-title{display:block;font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:16.5px;line-height:1.3;color:var(--navy)}
@@ -163,13 +163,13 @@
       .entry p{margin:0 0 8px;font-size:15px;line-height:1.58}
       .entry p:last-child{margin-bottom:0}
       .punch{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:13.5px;letter-spacing:.03em;line-height:1.45;color:var(--red)}
-      .entry .src{font-size:12.5px;color:#55503f}
+      .entry .src{font-size:12.5px;color:#6a707c}
 
       /* ---------- tappable timeline ---------- */
       .ledger-hint{display:flex;align-items:center;gap:9px;font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;line-height:1.45;color:var(--navy);background:#e9dcb4;border:1.5px dashed var(--navy);padding:9px 12px;margin:10px 0 2px}
       .hint-plus{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);border:2px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
       .ledger-timeline{position:relative;padding-left:30px;margin-top:2px}
-      .ledger-rail{position:absolute;left:9px;top:14px;bottom:14px;width:5px;background:#d8cba6;border:1px solid rgba(22,38,63,.35);overflow:hidden}
+      .ledger-rail{position:absolute;left:9px;top:14px;bottom:14px;width:5px;background:#d9d2c2;border:1px solid rgba(22,38,63,.35);overflow:hidden}
       .ledger-rail-fill{width:100%;height:0%;background:var(--red-poster)}
       .ledger-timeline .entry::before{
         content:"";position:absolute;left:-30px;top:22px;width:13px;height:13px;border-radius:50%;
@@ -222,7 +222,7 @@
 
       /* ---------- Q&A ---------- */
       .qa{display:grid;gap:10px;margin-top:14px}
-      .qa .q{background:#fffdf4;border:1.5px solid var(--navy);padding:12px 14px}
+      .qa .q{background:#faf7f1;border:1.5px solid var(--navy);padding:12px 14px}
       .qa h3{font-family:"Oswald",sans-serif;font-size:14.5px;text-transform:uppercase;letter-spacing:.03em;margin:0 0 5px;color:var(--navy)}
       .qa p{margin:0;font-size:14.5px;line-height:1.55}
       .qa-head{font-family:"Alfa Slab One",serif;font-weight:400;font-size:20px;color:var(--navy);margin:26px 0 2px;text-transform:uppercase}
@@ -230,7 +230,7 @@
       /* ---------- receipts strip ---------- */
       .receipts{background:var(--navy);color:var(--cream);margin-top:26px;padding:20px 18px 16px;border-top:6px solid var(--red)}
       .receipts h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px;margin:0 0 4px;color:#fff;text-transform:uppercase}
-      .receipts .sub{font-size:14px;line-height:1.5;color:#d9cfae;margin:0 0 12px}
+      .receipts .sub{font-size:14px;line-height:1.5;color:#d9d2c2;margin:0 0 12px}
       .receipts ul{list-style:none;margin:0;padding:0}
       .receipts li{border-top:1px solid rgba(242,232,208,.25)}
       .receipts a{
@@ -245,7 +245,7 @@
       /* ---------- brand strip ---------- */
       .brands{padding:22px 18px 6px}
       .brands h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px;color:var(--navy);margin:0 0 4px;text-transform:uppercase;text-align:center}
-      .brands .sub{text-align:center;font-size:14px;line-height:1.55;color:#3d3d3d;margin:0 0 14px}
+      .brands .sub{text-align:center;font-size:14px;line-height:1.55;color:#2b2f38;margin:0 0 14px}
       .brand-card{border:2px solid var(--navy);background:var(--paper);padding:15px 15px 13px;margin:0 0 12px}
       .brand-card .bname{font-family:"Alfa Slab One",serif;font-size:19px;color:var(--navy);margin:0;line-height:1.2}
       .brand-card .bwhat{font-size:14px;line-height:1.55;margin:5px 0 11px}
@@ -259,8 +259,8 @@
       /* ---------- books ---------- */
       .books{background:var(--navy-deep);color:var(--cream);margin-top:22px;padding:22px 18px 18px;border-top:6px solid var(--gold)}
       .books h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px;margin:0 0 4px;color:#fff;text-transform:uppercase}
-      .books .sub{font-size:14px;line-height:1.5;color:#d9cfae;margin:0 0 14px}
-      .book{border:2px solid var(--gold);padding:15px 15px 14px;margin:0 0 12px;background:rgba(246,239,219,.05);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+      .books .sub{font-size:14px;line-height:1.5;color:#d9d2c2;margin:0 0 14px}
+      .book{border:2px solid var(--gold);padding:15px 15px 14px;margin:0 0 12px;background:rgba(241,238,232,.05);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
       .book .k{font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 5px}
       .book h3{font-family:"Alfa Slab One",serif;font-weight:400;font-size:19px;line-height:1.25;color:#fff;margin:0 0 6px}
       .book p{font-size:14.5px;line-height:1.58;margin:0 0 12px;color:#ece2c6}
@@ -303,7 +303,7 @@
       /* ---------- theme song player (persistent furniture) ---------- */
       .song-sec{padding:22px 18px 4px}
       .song-sec h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px;color:var(--navy);margin:0 0 4px;text-transform:uppercase}
-      .song-sec .intro{font-size:14.5px;line-height:1.58;color:#3d3d3d;margin:0 0 14px}
+      .song-sec .intro{font-size:14.5px;line-height:1.58;color:#2b2f38;margin:0 0 14px}
       .song-panel{background:var(--navy);border:4px solid var(--red-poster);padding:20px 16px 16px;text-align:center}
       .song-panel .big{font-family:"Alfa Slab One",serif;color:#fff;font-size:23px;letter-spacing:.03em;margin:0 0 6px;line-height:1.25}
       .song-panel .tag{color:var(--cream);font-size:14.5px;line-height:1.5;margin:0 0 16px}
@@ -312,11 +312,11 @@
         background:var(--red);color:#fff;border:2px solid #000;padding:12px 24px;cursor:pointer;min-height:48px;
       }
       .song-toggle:active{background:var(--red-dark)}
-      .song-bar{height:12px;background:#22325e;border:1px solid var(--paper);margin:16px auto 6px;cursor:pointer;max-width:520px;text-align:left}
+      .song-bar{height:12px;background:#141821;border:1px solid var(--paper);margin:16px auto 6px;cursor:pointer;max-width:520px;text-align:left}
       .song-fill{height:100%;width:0%;background:var(--red)}
-      .song-time{color:#cbbf9f;font-size:13px;margin:0}
+      .song-time{color:#cfc8b4;font-size:13px;margin:0}
       .song-actions{margin:16px 0 4px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-      .song-actions .btn-navy{background:#243a5c;border-color:var(--cream)}
+      .song-actions .btn-navy{background:#1a1f2a;border-color:var(--cream)}
       .song-note{display:inline-block}
       @media (prefers-reduced-motion: no-preference){
         .song-note{animation:noteBounce 2.6s ease-in-out infinite}
@@ -327,12 +327,12 @@
 
       /* ---------- scroll color-fill (the site's coloring treatment) ---------- */
       .colorfill{padding:20px 18px 4px}
-      .color-stage{position:relative;max-width:540px;margin:0 auto;border:3px solid var(--navy);background:#fffdf6;padding:10px;box-shadow:7px 7px 0 rgba(22,38,63,.22)}
+      .color-stage{position:relative;max-width:540px;margin:0 auto;border:3px solid var(--navy);background:#faf7f1;padding:10px;box-shadow:7px 7px 0 rgba(22,38,63,.22)}
       .color-stage .cs-line{width:100%;height:auto;display:block}
       .color-stage .cs-color{position:absolute;top:10px;left:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:cover;display:block;clip-path:inset(0 100% 0 0)}
       .color-stage .cs-tag{position:absolute;top:20px;left:20px;z-index:2;background:var(--red-poster);color:#fff;font-family:"Oswald",sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;transform:rotate(-2deg);box-shadow:3px 3px 0 rgba(0,0,0,.3)}
-      .color-stage .cs-pct{position:absolute;right:20px;bottom:20px;z-index:2;background:var(--navy-deep);color:#ffe9a8;font-family:"Oswald",sans-serif;font-size:12.5px;padding:6px 10px}
-      .color-cap{max-width:52ch;margin:14px auto 0;text-align:center;font-size:14.5px;line-height:1.6;color:#3d3d3d}
+      .color-stage .cs-pct{position:absolute;right:20px;bottom:20px;z-index:2;background:var(--navy-deep);color:#f5ddba;font-family:"Oswald",sans-serif;font-size:12.5px;padding:6px 10px}
+      .color-cap{max-width:52ch;margin:14px auto 0;text-align:center;font-size:14.5px;line-height:1.6;color:#2b2f38}
 
       /* ---------- scroll reveal (the site's animation language) ---------- */
       .rv{opacity:0;transform:translateY(22px);transition:opacity .5s ease-out,transform .55s ease-out}
@@ -350,18 +350,18 @@
         gap:8px 14px;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));overflow:hidden;
         box-shadow:0 -6px 18px rgba(10,18,32,.4);
       }
-      #termbar .tb-label{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:#f0b1b1;text-align:left;white-space:nowrap;width:auto}
-      #termbar .tb-label b{color:#ffe9a8}
+      #termbar .tb-label{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:#f2c9ae;text-align:left;white-space:nowrap;width:auto}
+      #termbar .tb-label b{color:#f5ddba}
       #termbar .tb-short{display:none}
       .tb-clock{display:flex;gap:14px}
       .tb-clock span{display:flex;flex-direction:column;align-items:center;line-height:1;min-width:44px}
       .tb-clock b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:21px;color:#fff;font-variant-numeric:tabular-nums}
-      .tb-clock i{font-style:normal;font-family:"Oswald",sans-serif;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#cbbf9d;margin-top:3px}
-      .tb-link{font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffe9a8;text-decoration:underline;text-underline-offset:3px;padding:10px 2px;white-space:nowrap}
+      .tb-clock i{font-style:normal;font-family:"Oswald",sans-serif;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#cfc8b4;margin-top:3px}
+      .tb-link{font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f5ddba;text-decoration:underline;text-underline-offset:3px;padding:10px 2px;white-space:nowrap}
       #tb-song{flex:none;display:flex;align-items:center;gap:7px;background:var(--red);color:#fff;border:2px solid var(--cream);font-family:"Oswald",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .15s,background .15s;min-height:48px}
       #tb-song:active{transform:translateY(2px);box-shadow:none}
       #tb-song .tb-notes{font-size:15px;line-height:1;display:inline-block}
-      #tb-song.playing{background:#1e344f;border-color:var(--gold)}
+      #tb-song.playing{background:#1a1f2a;border-color:var(--gold)}
       #tb-dl{flex:none;display:flex;align-items:center;gap:5px;background:transparent;color:var(--cream);border:2px solid var(--gold);font-family:"Oswald",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 11px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.35);min-height:48px}
       #tb-dl:active{transform:translateY(2px);box-shadow:none}
       #toTop{
@@ -401,14 +401,14 @@
 
       /* ---------- claims page additions: the Lies Ledger, carried from the homepage ---------- */
       :root{--cream-2:#efe3c6}
-      .section-intro{font-size:16px;line-height:1.62;margin:4px 0 10px;color:#26221a}
-      .record-note{font-size:14px;line-height:1.6;color:#3d3d3d;font-style:italic;border-top:1px solid var(--line);padding-top:10px;margin:0 0 18px}
+      .section-intro{font-size:16px;line-height:1.62;margin:4px 0 10px;color:#2b2f38}
+      .record-note{font-size:14px;line-height:1.6;color:#2b2f38;font-style:italic;border-top:1px solid var(--line);padding-top:10px;margin:0 0 18px}
       .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
       .chip{font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px;padding:10px 16px;min-height:44px;background:var(--paper);border:2px solid var(--navy);color:var(--navy);cursor:pointer;transition:all .2s}
       .chip:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
       .chip.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
       .roster-search{display:flex;align-items:center;gap:12px;justify-content:center;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--navy);flex-wrap:wrap}
-      .roster-search input{font-family:"Oswald",sans-serif;font-size:16px;padding:12px 14px;border:2px solid var(--navy);background:#fffdf4;color:var(--ink);min-width:min(340px,84vw);min-height:48px}
+      .roster-search input{font-family:"Oswald",sans-serif;font-size:16px;padding:12px 14px;border:2px solid var(--navy);background:#faf7f1;color:var(--ink);min-width:min(340px,84vw);min-height:48px}
       .roster-search input:focus{outline:3px solid var(--red);outline-offset:1px}
       .poster-card{position:relative;border:3px solid var(--navy);background:var(--paper);box-shadow:6px 6px 0 rgba(22,38,63,.18)}
       .poster-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--cream-2) 34px 68px,var(--navy) 68px 102px)}
@@ -417,33 +417,33 @@
       .ledger-card{padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
       .ledger-card.hide{display:none}
       .lc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-      .lc-meta{font-family:"Oswald",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6b5d3f;line-height:1.6}
+      .lc-meta{font-family:"Oswald",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6a707c;line-height:1.6}
       .lc-meta b{color:var(--navy);font-size:13.5px}
-      .lc-stamp{flex:none;font-family:"Alfa Slab One",serif;font-size:14.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--red);border:3.5px solid var(--red);padding:5px 11px;transform:rotate(3deg);background:rgba(246,239,219,.75);white-space:nowrap}
+      .lc-stamp{flex:none;font-family:"Alfa Slab One",serif;font-size:14.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--red);border:3.5px solid var(--red);padding:5px 11px;transform:rotate(3deg);background:rgba(241,238,232,.75);white-space:nowrap}
       .lc-stamp.navy{color:var(--navy);border-color:var(--navy)}
       .lc-claim{font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,24px);line-height:1.35;color:var(--navy);margin:0}
-      .lc-repeat{display:inline-block;align-self:flex-start;background:var(--navy-deep);color:#ffe9a8;font-family:"Oswald",sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px}
-      .lc-record{border-top:2px solid var(--cream-2);padding-top:11px;font-size:16px;line-height:1.62;color:#2b2b2b;margin:0}
+      .lc-repeat{display:inline-block;align-self:flex-start;background:var(--navy-deep);color:#f5ddba;font-family:"Oswald",sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px}
+      .lc-record{border-top:2px solid var(--cream-2);padding-top:11px;font-size:16px;line-height:1.62;color:#232833;margin:0}
       .lc-record b{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--red);display:block;margin-bottom:4px}
-      .lc-src{font-size:13.5px;color:#555;margin-top:auto}
+      .lc-src{font-size:13.5px;color:#6a707c;margin-top:auto}
       .lc-src a{color:var(--navy);text-decoration:underline}
       .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--navy);margin-top:2px}
-      .cv-col{padding:13px 15px;font-size:15.5px;line-height:1.6;color:#2b2b2b}
+      .cv-col{padding:13px 15px;font-size:15.5px;line-height:1.6;color:#232833}
       .cv-col h4{font-family:"Oswald",sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
       .cv-col p{margin:0}
-      .cv-claimed{background:rgba(185,31,36,.07);border-right:2px solid var(--navy)}
+      .cv-claimed{background:rgba(217,106,53,.07);border-right:2px solid var(--navy)}
       .cv-claimed h4{color:var(--red)}
       .cv-verified{background:rgba(46,94,53,.09)}
       .cv-verified h4{color:#2e5e35}
       .ledger-empty{text-align:center;font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--red);padding:26px;border:2px dashed var(--red);display:none}
-      .ledger-count{text-align:center;font-family:"Oswald",sans-serif;font-size:13.5px;letter-spacing:.06em;color:#6b5d3f;margin:12px 0 0}
+      .ledger-count{text-align:center;font-family:"Oswald",sans-serif;font-size:13.5px;letter-spacing:.06em;color:#6a707c;margin:12px 0 0}
       @media (max-width:860px){.ledger-grid,.cv-grid{grid-template-columns:1fr}.cv-claimed{border-right:0;border-bottom:2px solid var(--navy)}}
       @media (prefers-reduced-motion: reduce){.chip{transition:none}}
 
       /* ---------- footer ---------- */
       footer{padding:18px 18px 26px;text-align:center}
       footer .rule{width:64px;height:3px;background:var(--red);margin:6px auto 12px}
-      footer p{font-size:12.5px;line-height:1.6;color:#55503f;margin:0 0 6px}
+      footer p{font-size:12.5px;line-height:1.6;color:#6a707c;margin:0 0 6px}
       footer .f-links{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px}
       footer .f-links a{color:var(--navy);text-decoration:none;padding:6px 4px;display:inline-block}
       footer .f-links span{color:var(--gold);padding:0 3px}
@@ -474,19 +474,19 @@
 /* ============================================================
    THE MORNING EDITION: redesign layer (Stage 2, standalone pages)
    Design only. Content, hooks and machinery are untouched.
-   Palette per the approved homepage redesign: red #8f161b,
-   navy #14213d, cream #f6efdb.
+   Palette per the approved homepage redesign: red #c2521e,
+   navy #141821, cream #f1eee8.
    ============================================================ */
-  :root{ --rd-red:#8f161b; --rd-red-bright:#b91c22; --rd-navy:#14213d; --rd-navy-2:#0e1830;
-         --rd-cream:#f6efdb; --rd-cream-2:#efe6c8; --rd-paper:#fbf7e9; --rd-ink:#1a1710;
-         --rd-muted:#6b6350; --rd-gold:#f0b429; }
+  :root{ --rd-red:#c2521e; --rd-red-bright:#d96a35; --rd-navy:#141821; --rd-navy-2:#0d1017;
+         --rd-cream:#f1eee8; --rd-cream-2:#e7e1d3; --rd-paper:#faf7f1; --rd-ink:#141821;
+         --rd-muted:#6a707c; --rd-gold:#d98a3a; }
 
   /* Chain link scroll progress: navy track, red links, pct readout */
   #rd-chain-track{position:fixed;top:0;left:0;right:0;height:12px;background:var(--rd-navy-2);
     z-index:199;overflow:hidden}
   #rd-chain-fill{position:absolute;left:0;top:0;bottom:0;width:0;
-    background:repeating-linear-gradient(90deg,var(--rd-red-bright) 0 15px, rgba(14,24,48,0) 15px 21px);
-    border-bottom:1px solid rgba(246,239,219,.35)}
+    background:repeating-linear-gradient(90deg,var(--rd-red-bright) 0 15px, rgba(13,16,23,0) 15px 21px);
+    border-bottom:1px solid rgba(241,238,232,.35)}
   #rd-chain-pct{position:absolute;right:6px;top:50%;transform:translateY(-50%);
     font-family:"Oswald",sans-serif;font-size:9px;letter-spacing:.14em;font-weight:600;color:var(--rd-cream)}
 
@@ -502,14 +502,14 @@
     font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rd-ink)}
   .rd-editionbar .rd-ed{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--rd-red);
     font-size:14px;letter-spacing:.22em}
-  .rd-medallion{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 3px 0 rgba(143,22,27,.18))}
+  .rd-medallion{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 3px 0 rgba(194,82,30,.18))}
 
   /* Receipts Wire ticker (items pre-duplicated in markup for the loop) */
   .rd-ticker{background:var(--rd-red);color:var(--rd-cream);overflow:hidden;display:flex;align-items:stretch;
-    border-top:2px solid #6d0f13;border-bottom:2px solid #6d0f13}
+    border-top:2px solid #8f3a12;border-bottom:2px solid #8f3a12}
   .rd-ticker-label{flex:0 0 auto;background:var(--rd-navy);color:#fff;font-family:"Oswald",sans-serif;font-weight:700;
     letter-spacing:.16em;font-size:12px;text-transform:uppercase;display:flex;align-items:center;padding:10px 14px;gap:8px;z-index:2}
-  .rd-dot{width:8px;height:8px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 4px rgba(255,90,90,.22);animation:rd-pulse 1.6s infinite}
+  .rd-dot{width:8px;height:8px;border-radius:50%;background:#d96a35;box-shadow:0 0 0 4px rgba(255,90,90,.22);animation:rd-pulse 1.6s infinite}
   @keyframes rd-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
   .rd-ticker-track{overflow:hidden;flex:1;display:flex;align-items:center}
   .rd-ticker-move{display:flex;white-space:nowrap;will-change:transform;animation:rd-ticker 28s linear infinite;
@@ -539,16 +539,16 @@ html,body{overflow-x:clip}
    NX SHELL: the approved redesign (mockup v5, approved
    2026-12-21). Combo navigation, one shared destination list,
    footer Site Index, thin progress thread. Vintage identity:
-   red #8f161b, navy, cream #f6efdb; Alfa Slab One / Oswald /
+   red #c2521e, navy, cream #f1eee8; Alfa Slab One / Oswald /
    Lora (the site's own families; none added).
    ============================================================ */
-  :root{ --nx-red:#8f161b; --nx-red2:#b91c22; --nx-navy:#14213d; --nx-navy2:#0d1730;
-         --nx-cream:#f6efdb; --nx-paper:#fdfaf0; --nx-ink:#1a1710; --nx-soft:#454033;
-         --nx-muted:#6f6753; --nx-gold:#c9a86a; --nx-line:#ddd2ab; }
+  :root{ --nx-red:#c2521e; --nx-red2:#d96a35; --nx-navy:#141821; --nx-navy2:#0d1017;
+         --nx-cream:#f1eee8; --nx-paper:#faf7f1; --nx-ink:#141821; --nx-soft:#3a3f47;
+         --nx-muted:#6a707c; --nx-gold:#c98d54; --nx-line:#d9d2c2; }
 
   /* thin gold-to-red progress thread at the very top */
   .nx-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:210;
-    background:rgba(20,33,61,.18);pointer-events:none}
+    background:rgba(20,24,33,.18);pointer-events:none}
   .nx-progress i{display:block;height:100%;width:0%;
     background:linear-gradient(90deg,var(--nx-gold),var(--nx-red2))}
 
@@ -566,9 +566,9 @@ html,body{overflow-x:clip}
   .nx-wordmark{line-height:.95}
   .nx-wordmark b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:19px;letter-spacing:.02em;
     text-transform:uppercase;display:block;white-space:nowrap;color:var(--nx-cream)}
-  .nx-wordmark b span{color:#ff8a8a}
+  .nx-wordmark b span{color:#f0a97e}
   .nx-wordmark small{font-family:"Oswald",sans-serif;letter-spacing:.28em;font-size:9.5px;
-    text-transform:uppercase;color:rgba(246,239,219,.75);display:block;margin-top:3px}
+    text-transform:uppercase;color:rgba(241,238,232,.75);display:block;margin-top:3px}
   .nx-top-links{display:flex;gap:2px;margin-left:10px}
   .nx-top-links a{font-family:"Oswald",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.08em;
     text-transform:uppercase;color:var(--nx-cream);text-decoration:none;padding:10px 9px;white-space:nowrap}
@@ -576,7 +576,7 @@ html,body{overflow-x:clip}
   .nx-spacer{flex:1}
   a.nx-cta{background:var(--nx-red2);color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;
     font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:11px 14px;
-    border:1px solid #ff9a9a;white-space:nowrap}
+    border:1px solid #f0a97e;white-space:nowrap}
   #menuBtn{background:#fff;color:var(--nx-navy);border:2px solid #fff;font-family:"Oswald",sans-serif;
     font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:10px 14px;
     display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;cursor:pointer}
@@ -595,11 +595,11 @@ html,body{overflow-x:clip}
   .nx-nav-grid a:hover,.nx-nav-grid a:focus-visible{background:var(--nx-red);border-color:var(--nx-red)}
   .nx-nav-grid a b{font-family:"Oswald",sans-serif;font-size:16px;letter-spacing:.04em;
     text-transform:uppercase;display:block;color:var(--nx-cream)}
-  .nx-nav-grid a span{font-size:13px;line-height:1.45;color:rgba(246,239,219,.82);display:block;margin-top:4px}
+  .nx-nav-grid a span{font-size:13px;line-height:1.45;color:rgba(241,238,232,.82);display:block;margin-top:4px}
   .nx-nav-grid a em{font-style:normal;font-family:"Oswald",sans-serif;font-size:10px;
     letter-spacing:.18em;color:var(--nx-gold);text-transform:uppercase}
-  .nx-nav-grid a.action{background:var(--nx-red);border-color:#ff9a9a}
-  .nx-nav-grid a.action em{color:#ffd9a8}
+  .nx-nav-grid a.action{background:var(--nx-red);border-color:#f0a97e}
+  .nx-nav-grid a.action em{color:#f5ddba}
   .nx-nav-grid a.nx-here,.nx-sitemap-grid a.nx-here{outline:3px solid var(--nx-gold);outline-offset:-3px}
 
   /* ============ FOOTER with Site Index ============ */
@@ -647,38 +647,40 @@ html,body{overflow-x:clip}
   }
 
 </style>
+<link rel="stylesheet" href="../wi-theme.css">
 </head>
   <body>
 <div class="nx-progress" aria-hidden="true"><i id="nxProgressBar"></i></div>
 <header class="nx-header" id="nxHeader">
   <div class="nx-header-in">
     <a class="nx-brand" href="/" aria-label="Trump for Prison 2028, home"><svg class="rd-medallion" viewBox="0 0 120 120" role="img" aria-label="Medallion mark, a receipt in front of prison bars">
-        <circle cx="60" cy="60" r="56" fill="#f6efdb" stroke="#14213d" stroke-width="3"/>
-        <circle cx="60" cy="60" r="49" fill="none" stroke="#8f161b" stroke-width="1.5" stroke-dasharray="3 4"/>
-        <g stroke="#14213d" stroke-width="5" stroke-linecap="round">
+        <circle cx="60" cy="60" r="56" fill="#f1eee8" stroke="#141821" stroke-width="3"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="#c2521e" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g stroke="#141821" stroke-width="5" stroke-linecap="round">
           <line x1="28" y1="22" x2="28" y2="98"/><line x1="44" y1="18" x2="44" y2="102"/>
           <line x1="76" y1="18" x2="76" y2="102"/><line x1="92" y1="22" x2="92" y2="98"/>
         </g>
-        <path d="M48 32 L72 32 L72 86 L68 82 L64 86 L60 82 L56 86 L52 82 L48 86 Z" fill="#fbf7e9" stroke="#1a1710" stroke-width="2"/>
-        <line x1="53" y1="42" x2="67" y2="42" stroke="#8f161b" stroke-width="2.5"/>
-        <line x1="53" y1="50" x2="67" y2="50" stroke="#1a1710" stroke-width="1.6"/>
-        <line x1="53" y1="57" x2="63" y2="57" stroke="#1a1710" stroke-width="1.6"/>
-        <line x1="53" y1="64" x2="67" y2="64" stroke="#1a1710" stroke-width="1.6"/>
-        <text x="60" y="78" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="9" fill="#8f161b" letter-spacing="1">34</text>
+        <path d="M48 32 L72 32 L72 86 L68 82 L64 86 L60 82 L56 86 L52 82 L48 86 Z" fill="#faf7f1" stroke="#141821" stroke-width="2"/>
+        <line x1="53" y1="42" x2="67" y2="42" stroke="#c2521e" stroke-width="2.5"/>
+        <line x1="53" y1="50" x2="67" y2="50" stroke="#141821" stroke-width="1.6"/>
+        <line x1="53" y1="57" x2="63" y2="57" stroke="#141821" stroke-width="1.6"/>
+        <line x1="53" y1="64" x2="67" y2="64" stroke="#141821" stroke-width="1.6"/>
+        <text x="60" y="78" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="9" fill="#c2521e" letter-spacing="1">34</text>
       </svg><span class="nx-wordmark"><b>Trump <span>for Prison</span> 2028</b><small>The Morning Edition</small></span></a>
     <nav class="nx-top-links" aria-label="Top sections">
       <a href="/#/record">The Record</a>
       <a href="/pardons/">Pardons</a>
       <a href="/rap-sheet/">Rap Sheet</a>
-      <a href="/epstein/">Epstein Files</a>
+      <a href="/epstein/">Epstein Files</a>       <a href="/claims/">Claims Ledger</a>       <a href="/books/">Books</a>
     </nav>
     <div class="nx-spacer"></div>
-    <a class="nx-cta" href="/contact-reps/">Take Action &#8594;</a>
+    <a class="nx-cta" href="/contact-reps/">Contact Your Reps &#8594;</a>
     <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navPanel"><span class="nx-bars" aria-hidden="true">&#9776;</span> Sections</button>
   </div>
   <nav id="navPanel" aria-label="All pages">
     <div class="nx-panel-in">
-      <p>Nine pages, plus the Road to Jail on this page &#8212; no scrolling sideways, nothing hidden</p>
+      <input class="wi-panel-filter" id="wi-panel-filter" type="search" placeholder="Find a page..." aria-label="Filter the list of pages">
+      <p>Every destination on the site, in one list. Nothing hidden.</p>
       <div class="nx-nav-grid" id="navGrid"></div>
     </div>
   </nav>
@@ -696,7 +698,7 @@ html,body{overflow-x:clip}
         <p class="mast-slogan">Make Accountability Great Again</p>
         <div class="mast-rule" aria-hidden="true"></div>
         <div class="page-plate">
-          <p class="page-kicker">The Record · Standalone Page</p>
+          <p class="page-kicker">The Record · Checked One by One.</p>
           <h1 class="page-title">The Claims Ledger</h1>
           <p class="page-sub">Trump's false claims, checked against the record</p>
         </div>
@@ -740,26 +742,34 @@ html,body{overflow-x:clip}
           <p class="tag">Thirty-four counts, ninety-one charges, fifteen hundred pardons, every one of them with a receipt.</p>
           <audio id="song-audio" preload="metadata" src="../assets/pokazhi-cheki.mp3"></audio>
           <div>
-            <button id="song-toggle" class="song-toggle" type="button">&#9654; READ THE RECEIPTS</button>
+            <button id="song-toggle" class="song-toggle" type="button">&#9654; Play the Theme Song</button>
             <div id="song-bar" class="song-bar" role="progressbar" aria-label="Song progress"><div id="song-fill" class="song-fill"></div></div>
             <p id="song-time" class="song-time">0:00 / 2:00</p>
           </div>
           <p class="song-actions">
             <a class="btn" href="../assets/pokazhi-cheki.mp3" download="Pokazhi-Cheki-Show-Me-The-Receipts.mp3">Download the song</a>
-            <a class="btn btn-navy" href="sms:?&amp;body=Pokazhi%20cheki%2C%20Donald!%20The%20Trump%20for%20Prison%202028%20theme%20song%3A%20https%3A%2F%2Ftrumpforprison2028.com%2Fassets%2Fpokazhi-cheki.mp3">Text it to someone</a>
+            <a class="btn btn-navy" href="sms:?&amp;body=Pokazhi%20cheki%2C%20Donald!%20The%20Trump%20for%20Prison%202028%20theme%20song%3A%20https%3A%2F%2Ftrumpforprison2028.com%2Fassets%2Fpokazhi-cheki.mp3">Text the Song to a Friend</a>
           </p>
-          <p style="color:#cbbf9f;font-size:13.5px;margin:6px 0 0">Downloads as an MP3, ready to attach in any message. The bottom bar at the foot of the screen plays the same song: one player, two doors, exactly as the homepage wires it.</p>
+          <p style="color:#cfc8b4;font-size:13.5px;margin:6px 0 0">Downloads as an MP3, ready to attach in any message. The bottom bar at the foot of the screen plays the same song: one player, two doors, exactly as the homepage wires it.</p>
         </div>
       </section>
 
       <div class="wrap">
         <!-- THE LEDGER: the claims record, moved from the homepage -->
         <div id="ledger">
-          <div class="ledger-head"><h2>Trump's False Claims, Checked</h2></div>
-          <p class="ledger-note">The full claims ledger, moved here from the homepage. It began as the homepage's Lies Ledger; nothing in it has been rewritten, only rehoused.</p>
-    <p class="section-intro">The Lies Ledger. Every entry is the same poster: the claim in his own words, the date he said it, a rating stamp, and what the record shows, with the source on the same card. Search it, filter it by topic, and check the receipts yourself.</p>
+          <div class="ledger-head"><h2>The Claims Ledger</h2></div>
+          <p class="ledger-note">The full claims ledger, moved here from the homepage. It began as the homepage's Claims Ledger; nothing in it has been rewritten, only rehoused.</p>
+    <p class="section-intro">The Claims Ledger. Every entry is the same poster: the claim in his own words, the date he said it, a rating stamp, and what the record shows, with the source on the same card. Search it, filter it by topic, and check the receipts yourself.</p>
     <p class="record-note">How this ledger is built, honestly: it collects claims that named fact-checkers (FactCheck.org, PolitiFact, CNN, AP, Reuters) have already checked, plus claims documented elsewhere on this site with their record attached. The Washington Post counted 30,573 false or misleading claims in the first term, then stopped; no credible outlet is counting the second term claim by claim. So this page publishes <strong>no projected or estimated lie total</strong>, the kind of ticking number other sites invent from the first-term average. What is here is smaller, and every line of it can be sourced. Repeat counts appear only where a named source did the counting.</p>
-    <div class="ledger-tools">
+    
+      <!-- WI RETHEME: illustration spot, the scales -->
+      <div class="wrap">
+        <figure class="wi-spot">
+          <div class="wi-frame"><img src="../assets-walkin/spot-scales.webp" alt="Editorial cartoon illustration of a brass balance scale in a records room: a tall stack of blank paper cards rides high on one pan while a single thick record book with a rust spine settles the other pan low" loading="lazy"></div>
+          <figcaption><strong>The Scales of the Record</strong>Fifteen claims, each weighed against the record, each keeping its record line. Check the weighing yourself.<span class="ill">Illustration, in the campaign's editorial style.</span></figcaption>
+        </figure>
+      </div>
+<div class="ledger-tools">
       <div class="chips" role="group" aria-label="Filter the ledger by topic">
         <button class="chip active" type="button" data-lfilter="all">All 15</button>
         <button class="chip" type="button" data-lfilter="elections">Elections</button>
@@ -944,23 +954,23 @@ html,body{overflow-x:clip}
         </div>
       </section>
 
-      <!-- BOOKS BLOCK -->
-      <section class="books" id="books" aria-label="The books">
-        <h2>The Books Behind the Campaign</h2>
-        <p class="sub">The full record, in print. The claims are one ledger of it.</p>
-
-        <article class="book">
-          <p class="k">Book One · The Documented Case · 228 pages</p>
-          <h3>Trump: The Second Coming of Christ, Fully Documented</h3>
-          <p>Every count, verdict and finding, set beside the verse that saw it coming. Includes the Book of Felonies: all 34 counts, one per page, plus the Pardons, the Disciples, and the Index of Sins.</p>
-          <a class="btn" href="https://www.amazon.com/dp/B0HCBJTM49" target="_blank" rel="noopener" aria-label="Buy Book One on Amazon">Buy on Amazon</a>
-        </article>
-
-        <article class="book">
-          <p class="k">Book Two · The Coloring Book · 100 pages</p>
-          <h3>THE SECOND COLORING</h3>
-          <p>47 full-page scenes and 47 stained-glass medallions to color, each facing its King James verse. The Temple tables are flipped. The Golden Calf poses for selfies.</p>
-          <a class="btn" href="https://www.amazon.com/dp/B0HD64VLRS" target="_blank" rel="noopener" aria-label="Buy Book Two on Amazon">Buy on Amazon</a>
+      
+  <!-- WI RETHEME: parallax band, walk-in frame -->
+  <div class="wi-band" aria-hidden="true">
+    <img class="plx" src="../assets-walkin/walk5-corridor.webp" alt="" loading="lazy">
+    <div class="wi-shade"></div>
+    <div class="wi-cap">
+      <div class="wi-kicker">The Fact Check</div>
+      <div class="wi-head">Checked, one by one</div>
+      <p class="wi-sub">Every claim on this page was weighed against the record, and carries its record line with it.</p>
+    </div>
+  </div>
+<!-- BOOKS BLOCK -->
+      <section class="books" id="books" aria-label="Keep reading">
+        <article class="book wi-next">
+          <p class="k">Next</p>
+          <h3>Contact Your Reps, and tell your three what the record shows.</h3>
+          <a class="btn" href="/contact-reps/">Contact Your Reps →</a>
         </article>
       </section>
 
@@ -987,7 +997,7 @@ html,body{overflow-x:clip}
 
       <footer class="nx-footer">
   <div class="nx-footer-index">
-    <h2>Site Index &#8212; All Sections</h2>
+    <h2>Site Index · All Sections</h2>
     <nav id="footerIndex" aria-label="Site index"></nav>
   </div>
   <div class="nx-fine">
@@ -1010,7 +1020,7 @@ html,body{overflow-x:clip}
         <span><b id="tb-m">00</b><i>Mins</i></span>
         <span><b id="tb-s">00</b><i>Secs</i></span>
       </span>
-      <a class="tb-link" href="https://trumpforprison2028.com/#/home/countdown" aria-label="Election Day clock on the homepage">Election Day clock too →</a>
+      <a class="tb-link" href="https://trumpforprison2028.com/#/home/countdown" aria-label="The Countdown on the homepage">The Countdown →</a>
     </div>
 
     <script>
@@ -1021,7 +1031,7 @@ html,body{overflow-x:clip}
             t = document.getElementById('song-time'), started = false;
         if (!a || !b) return;
         function fmt(s){ if(!isFinite(s)) s=0; s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
-        function label(){ b.innerHTML = a.paused ? (started ? '&#9654; RESUME THE RECORD' : '&#9654; READ THE RECEIPTS') : 'STOP THE COUNT!'; }
+        function label(){ b.innerHTML = a.paused ? (started ? '&#9654; Resume the Theme Song' : '&#9654; Play the Theme Song') : 'STOP THE COUNT!'; }
         b.addEventListener('click', function(){ if(a.paused){ var p=a.play(); if(p && p.catch) p.catch(function(){}); started=true; } else { a.pause(); } label(); });
         a.addEventListener('play', label); a.addEventListener('pause', label);
         a.addEventListener('ended', function(){ started=false; label(); });
@@ -1081,7 +1091,7 @@ html,body{overflow-x:clip}
           btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
           btn.setAttribute('aria-label', playing ? 'Stop the theme song' : 'Play the theme song, Pokazhi Cheki');
           if(txt) txt.textContent = playing ? 'Stop the Count!' : shortLabel();
-          if(mainBtn) mainBtn.innerHTML = playing ? 'STOP THE COUNT!' : (started ? '&#9654; RESUME THE RECORD' : '&#9654; READ THE RECEIPTS');
+          if(mainBtn) mainBtn.innerHTML = playing ? 'STOP THE COUNT!' : (started ? '&#9654; Resume the Theme Song' : '&#9654; Play the Theme Song');
         }
         btn.addEventListener('click', function(){
           if(audio.paused){ var p = audio.play(); if(p && p.catch) p.catch(function(){}); }
@@ -1382,5 +1392,6 @@ html,body{overflow-x:clip}
 })();
 </script>
 
+<script src="../wi-anim.js" defer></script>
 </body>
 </html>

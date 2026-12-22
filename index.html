@@ -145,10 +145,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   :root{
-    --red:#b91f24; --red-dark:#8f161b; --red-bright:#c1272d;
-    --navy:#16263f; --navy-2:#1e344f; --navy-deep:#101c2e;
-    --cream:#f2e8d0; --cream-2:#efe3c6; --paper:#f6efdb; --ink:#1c1c1c;
-    --gold:#c9a86a;
+    --red:#d96a35; --red-dark:#c2521e; --red-bright:#c1272d;
+    --navy:#1a1f2a; --navy-2:#1a1f2a; --navy-deep:#101c2e;
+    --cream:#eae5da; --cream-2:#efe3c6; --paper:#f1eee8; --ink:#141821;
+    --gold:#c98d54;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -174,7 +174,7 @@
   /* HERO */
   .hero{background:var(--navy-deep);color:var(--cream);border-bottom:6px solid var(--red)}
   .hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,38%) minmax(0,62%);min-height:520px}
-  .hero-photo{position:relative;overflow:hidden;background:#0d1726}
+  .hero-photo{position:relative;overflow:hidden;background:#0d1017}
   .hero-photo img{width:100%;height:auto;aspect-ratio:550/498;object-fit:contain;object-position:50% 50%;display:block;filter:contrast(1.05)}
   .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(16,28,46,.55));pointer-events:none}
   .hero-copy{padding:52px 48px 44px 40px;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden}
@@ -186,13 +186,13 @@
   h1 .l3{display:block;font-size:clamp(30px,4.4vw,52px);letter-spacing:.04em;color:var(--cream)}
   .rule-flourish{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:var(--cream)}
   .rule-flourish::before,.rule-flourish::after{content:"";height:3px;background:var(--cream);flex:0 0 54px;box-shadow:0 6px 0 -2px var(--cream)}
-  .tagline{font-size:clamp(19px,2.4vw,25px);font-style:italic;line-height:1.45;margin:0 0 10px;color:#f6efdb}
-  .subline{font-size:16.5px;line-height:1.65;color:#ddd2b2;margin:0 0 28px;max-width:52ch}
+  .tagline{font-size:clamp(19px,2.4vw,25px);font-style:italic;line-height:1.45;margin:0 0 10px;color:#f1eee8}
+  .subline{font-size:16.5px;line-height:1.65;color:#d9d2c2;margin:0 0 28px;max-width:52ch}
   .cta-row{display:flex;flex-wrap:wrap;gap:14px}
   .btn{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:15px;text-decoration:none;padding:15px 22px;display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:2px solid transparent;text-align:center}
   .btn-red{background:var(--red);color:#fff;border-color:#e8b4b4}
   .btn-red:hover{background:var(--red-dark)}
-  .btn-navy{background:#243a5c;color:#fff;border-color:#f2e8d0}
+  .btn-navy{background:#1a1f2a;color:#fff;border-color:#eae5da}
   .btn-navy:hover{background:#2e4a73}
   .btn-outline{background:transparent;color:var(--navy);border-color:var(--navy)}
   .btn-outline:hover{background:var(--navy);color:#fff}
@@ -224,33 +224,33 @@
   .plank{background:var(--paper);border:2px solid var(--navy);padding:22px 22px 20px;position:relative}
   .plank .num{font-family:"Alfa Slab One",sans-serif;color:var(--red);font-size:15px;letter-spacing:.2em}
   .plank h3{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:20px;margin:6px 0 8px;color:var(--navy)}
-  .plank p{margin:0;line-height:1.65;font-size:16px;color:#2b2b2b}
+  .plank p{margin:0;line-height:1.65;font-size:16px;color:#232833}
   .plank.wide{grid-column:1/-1;background:var(--navy);color:var(--cream);border-color:var(--navy)}
-  .plank.wide h3{color:#fff}.plank.wide p{color:#e6dcbf}.plank.wide .num{color:#f0b1b1}
+  .plank.wide h3{color:#fff}.plank.wide p{color:#ddd6c6}.plank.wide .num{color:#f2c9ae}
 
   /* ROAD */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .step{background:var(--navy-deep);color:var(--cream);padding:20px 16px 0;text-align:center;border-bottom:10px solid var(--red)}
   .step .s-num{font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.18em;font-size:13px;color:#e9dfc2;border-bottom:1px solid rgba(242,232,208,.4);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center}
   .step .s-name{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:17px;padding:14px 2px 20px;line-height:1.3}
-  .step p{font-size:13.5px;line-height:1.55;color:#cbbf9d;margin:0;padding:0 2px 18px}
+  .step p{font-size:13.5px;line-height:1.55;color:#cfc8b4;margin:0;padding:0 2px 18px}
   .stamp-zone{display:flex;justify-content:center;padding:34px 0 6px}
-  .stamp{font-family:"Alfa Slab One",sans-serif;color:var(--red);border:5px solid var(--red);padding:8px 26px;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;transform:rotate(-3deg);text-transform:uppercase;background:rgba(246,239,219,.7);box-shadow:inset 0 0 0 2px rgba(185,31,36,.25)}
+  .stamp{font-family:"Alfa Slab One",sans-serif;color:var(--red);border:5px solid var(--red);padding:8px 26px;font-size:clamp(30px,5vw,46px);letter-spacing:.04em;transform:rotate(-3deg);text-transform:uppercase;background:rgba(241,238,232,.7);box-shadow:inset 0 0 0 2px rgba(217,106,53,.25)}
   .stamp.small{font-size:clamp(22px,3.6vw,32px);padding:6px 18px}
 
   /* COUNTDOWN */
   .countdown-sec{background:var(--navy);color:var(--cream);margin-top:54px;padding:56px 0 60px;border-top:8px solid var(--red);border-bottom:8px solid var(--red)}
   .countdown-sec .section-head h2{color:#f3e6c3}
-  .countdown-sec .section-intro{color:#ddd2b2}
+  .countdown-sec .section-intro{color:#d9d2c2}
   .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:860px;margin:0 auto}
-  .cd-box{background:var(--navy-deep);border:2px solid #f2e8d0;padding:22px 8px 16px;text-align:center}
+  .cd-box{background:var(--navy-deep);border:2px solid #eae5da;padding:22px 8px 16px;text-align:center}
   .cd-num{font-family:"Alfa Slab One",sans-serif;font-size:clamp(40px,7vw,72px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-  .cd-lab{font-family:"Oswald",sans-serif;letter-spacing:.28em;font-size:12px;font-weight:600;color:#f0b1b1;text-transform:uppercase;margin-top:10px}
+  .cd-lab{font-family:"Oswald",sans-serif;letter-spacing:.28em;font-size:12px;font-weight:600;color:#f2c9ae;text-transform:uppercase;margin-top:10px}
   .cd-dates{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:22px auto 0}
   .cd-date{border:1px solid rgba(242,232,208,.4);padding:16px 18px;text-align:center}
   .cd-date strong{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;display:block;font-size:15px;color:#fff;margin-bottom:5px}
-  .cd-date span{font-size:14.5px;color:#ddd2b2;line-height:1.55;display:block}
-  .cd-note{text-align:center;margin:20px auto 0;font-style:italic;color:#cbbf9d;font-size:15px;max-width:62ch;line-height:1.6}
+  .cd-date span{font-size:14.5px;color:#d9d2c2;line-height:1.55;display:block}
+  .cd-note{text-align:center;margin:20px auto 0;font-style:italic;color:#cfc8b4;font-size:15px;max-width:62ch;line-height:1.6}
 
   /* SEAL + QUOTES */
   .seal-sec{padding:60px 0 8px;text-align:center}
@@ -264,13 +264,13 @@
 
   /* RECORD / RAP SHEET */
   .badge{display:inline-block;font-family:"Oswald",sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;color:#fff;background:var(--navy);vertical-align:middle}
-  .badge.red{background:var(--red)} .badge.gold{background:#8a6d2f} .badge.grey{background:#5a5a5a} .badge.green{background:#2e5e35}
+  .badge.red{background:var(--red)} .badge.gold{background:#9a6a34} .badge.grey{background:#5a5a5a} .badge.green{background:#2e5e35}
   .record-note{max-width:78ch;margin:0 auto 26px;text-align:center;font-size:15.5px;line-height:1.7;color:#444;font-style:italic}
   .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .case-card{background:var(--paper);border:2px solid var(--navy);padding:22px}
   .case-card .date{font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.16em;font-size:12px;color:var(--red);text-transform:uppercase}
   .case-card h3{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:19px;line-height:1.3;margin:7px 0 8px;color:var(--navy)}
-  .case-card p{margin:0 0 10px;line-height:1.65;font-size:15.5px;color:#2b2b2b}
+  .case-card p{margin:0 0 10px;line-height:1.65;font-size:15.5px;color:#232833}
   .case-card .punch{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--red);font-size:15px;line-height:1.45}
   .src{font-size:13px;color:#555}
   .src a{color:var(--navy);text-decoration:underline}
@@ -278,35 +278,35 @@
   .t-item{position:relative;padding:0 0 20px 26px}
   .t-item::before{content:"★";position:absolute;left:-13px;top:0;background:var(--cream);color:var(--red);font-size:16px;line-height:1;padding:2px 0}
   .t-item .t-date{font-family:"Alfa Slab One",sans-serif;color:var(--navy);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
-  .t-item h3{font-family:"Oswald",sans-serif;font-size:17px;text-transform:uppercase;margin:3px 0 5px;color:#1c1c1c}
-  .t-item p{margin:0;line-height:1.6;font-size:15.5px;color:#2b2b2b;max-width:70ch}
+  .t-item h3{font-family:"Oswald",sans-serif;font-size:17px;text-transform:uppercase;margin:3px 0 5px;color:#141821}
+  .t-item p{margin:0;line-height:1.6;font-size:15.5px;color:#232833;max-width:70ch}
   /* CIRCLE ROSTER */
   .roster{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .person{border:2px solid var(--navy);background:var(--paper);padding:18px}
   .person h3{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:17px;margin:0 0 2px;color:var(--navy)}
   .person .role{font-family:"Oswald",sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:8px}
-  .person p{margin:0 0 8px;font-size:14.5px;line-height:1.6;color:#2b2b2b}
+  .person p{margin:0 0 8px;font-size:14.5px;line-height:1.6;color:#232833}
   .person .badges{display:flex;flex-wrap:wrap;gap:6px}
   /* PARDONS */
   .pardon-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
   .pardon{background:var(--paper);border:2px solid var(--navy);padding:18px 20px}
   .pardon h3{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:17px;margin:0 0 5px;color:var(--navy)}
-  .pardon p{margin:0;font-size:15.5px;line-height:1.65;color:#2b2b2b}
+  .pardon p{margin:0;font-size:15.5px;line-height:1.65;color:#232833}
   /* WARS */
   .war-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
   .war-card{background:var(--navy-deep);color:var(--cream);padding:22px;border-top:8px solid var(--red)}
   .war-card h3{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:19px;margin:0 0 10px;color:#fff;line-height:1.3}
-  .war-card p{margin:0 0 10px;font-size:15px;line-height:1.65;color:#ddd2b2}
-  .war-card .src{color:#a99e7d}.war-card .src a{color:#f0b1b1}
+  .war-card p{margin:0 0 10px;font-size:15px;line-height:1.65;color:#d9d2c2}
+  .war-card .src{color:#a99e7d}.war-card .src a{color:#f2c9ae}
   .care-box{max-width:900px;margin:26px auto 0;border:3px dashed var(--red);background:var(--paper);padding:20px 24px}
   .care-box h3{font-family:"Alfa Slab One",sans-serif;font-weight:400;text-transform:uppercase;color:var(--red);margin:0 0 8px;font-size:20px}
-  .care-box p{margin:0 0 8px;font-size:15px;line-height:1.65;color:#2b2b2b}
+  .care-box p{margin:0 0 8px;font-size:15px;line-height:1.65;color:#232833}
   /* BOOKS */
   .books-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .book{border:3px solid var(--navy);background:var(--paper);padding:26px;display:flex;flex-direction:column}
   .book .k{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.2em;font-size:12px;color:var(--red);text-transform:uppercase}
   .book h3{font-family:"Alfa Slab One",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(21px,3vw,27px);line-height:1.15;color:var(--navy);margin:8px 0 10px}
-  .book p{margin:0 0 12px;line-height:1.65;font-size:15.5px;color:#2b2b2b}
+  .book p{margin:0 0 12px;line-height:1.65;font-size:15.5px;color:#232833}
   .book .meta{font-size:13.5px;color:#555;margin-bottom:16px}
   .book .btn{margin-top:auto;align-self:flex-start}
   /* SOURCES */
@@ -319,7 +319,7 @@
   .faq-item{border:2px solid var(--navy);background:var(--paper)}
   .faq-q{width:100%;background:none;border:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;padding:16px 20px;font-family:"Oswald",sans-serif;font-weight:700;font-size:17px;letter-spacing:.03em;text-transform:uppercase;color:var(--navy)}
   .faq-q .plus{font-family:"Alfa Slab One",sans-serif;color:var(--red);font-size:24px;line-height:1;flex:none}
-  .faq-a{display:none;padding:0 20px 20px;font-size:16px;line-height:1.7;color:#2b2b2b}
+  .faq-a{display:none;padding:0 20px 20px;font-size:16px;line-height:1.7;color:#232833}
   .faq-item.open .faq-a{display:block}
   .faq-item.open .faq-q .plus{transform:rotate(45deg)}
 
@@ -328,12 +328,12 @@
   .press-card{border:2px solid var(--navy);background:var(--paper);padding:22px}
   .press-card .k{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.2em;font-size:12px;color:var(--red);text-transform:uppercase}
   .press-card h3{font-family:"Oswald",sans-serif;font-size:19px;text-transform:uppercase;margin:8px 0 8px;color:var(--navy);line-height:1.3}
-  .press-card p{margin:0;font-size:15.5px;line-height:1.65;color:#2b2b2b}
+  .press-card p{margin:0;font-size:15.5px;line-height:1.65;color:#232833}
   .boiler{background:var(--navy);color:var(--cream);padding:26px;margin-top:20px}
   .boiler h3{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;color:#fff;font-size:17px}
-  .boiler p{margin:0;line-height:1.7;font-size:15.5px;color:#e6dcbf;max-width:78ch}
+  .boiler p{margin:0;line-height:1.7;font-size:15.5px;color:#ddd6c6;max-width:78ch}
   .boiler .btn{margin-top:18px}
-  .copy-msg{font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.1em;margin-left:12px;color:#f0b1b1}
+  .copy-msg{font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.1em;margin-left:12px;color:#f2c9ae}
 
   /* CONTACT */
   .contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
@@ -342,7 +342,7 @@
   .contact-card p{line-height:1.7;font-size:16px;margin:0 0 18px}
   .contact-side{background:var(--red);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:center}
   .contact-side .big{font-family:"Alfa Slab One",sans-serif;font-size:clamp(24px,3.4vw,34px);text-transform:uppercase;line-height:1.15;margin:0 0 10px}
-  .contact-side p{margin:0;line-height:1.65;font-size:15.5px;color:#ffe3e3}
+  .contact-side p{margin:0;line-height:1.65;font-size:15.5px;color:#f7e3d3}
 
   /* FINE PRINT */
   .fineprint{margin-top:60px;background:var(--cream-2);border-top:3px solid var(--navy);padding:44px 0}
@@ -355,7 +355,7 @@
   footer .f-links{font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.18em;font-size:13px;text-transform:uppercase;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px}
   footer .f-links a{text-decoration:none;padding:10px 4px;display:inline-block}
   footer .f-links a:hover{text-decoration:underline}
-  footer .disclaimer{margin:16px auto 0;font-family:"Oswald",sans-serif;letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:#cbbf9d;line-height:1.8;max-width:70ch}
+  footer .disclaimer{margin:16px auto 0;font-family:"Oswald",sans-serif;letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:#cfc8b4;line-height:1.8;max-width:70ch}
 
   @media (max-width:860px){
     .hero-inner{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -392,7 +392,7 @@
   #cur-ring::after{content:"★";font-size:13px;color:var(--navy);opacity:0;transition:opacity .2s}
   #cur-ring.grow{width:64px;height:64px;background:rgba(242,232,208,.85);border-color:var(--navy)}
   #cur-ring.grow::after{opacity:1}
-  #cur-ring.down{width:26px;height:26px;background:rgba(185,31,36,.25)}
+  #cur-ring.down{width:26px;height:26px;background:rgba(217,106,53,.25)}
   .cur-burst{position:fixed;z-index:299;pointer-events:none;color:var(--red);font-size:18px;transform:translate(-50%,-50%);animation:burst .65s ease-out forwards}
   @keyframes burst{0%{opacity:1;scale:.4}100%{opacity:0;scale:1.9;rotate:70deg}}
   @media (pointer:fine){
@@ -405,11 +405,11 @@
   .topbar{transition:box-shadow .3s}
   .topbar.scrolled{box-shadow:0 6px 22px rgba(10,18,32,.45)}
   .brand .b1{font-family:"Alfa Slab One",serif;font-size:29px;letter-spacing:.01em;text-shadow:2px 2px 0 rgba(0,0,0,.28)}
-  .brand:hover .b1{color:#ffe9a8}
+  .brand:hover .b1{color:#f5ddba}
   nav.main a{position:relative;transition:background .2s,color .2s}
-  nav.main a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:3px;background:#ffe9a8;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+  nav.main a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:3px;background:#f5ddba;transform:scaleX(0);transform-origin:left;transition:transform .25s}
   nav.main a:hover::after,nav.main a.active::after{transform:scaleX(1)}
-  nav.main a.active{background:rgba(0,0,0,.28);color:#ffe9a8}
+  nav.main a.active{background:rgba(0,0,0,.28);color:#f5ddba}
   nav.main .star{display:inline-block;transition:transform .4s}
   nav.main a:hover + .star{transform:rotate(180deg) scale(1.35)}
 
@@ -417,19 +417,19 @@
   .view{display:none}
   .view.active{display:block;animation:viewIn .55s cubic-bezier(.22,.9,.3,1) both}
   @keyframes viewIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-  .view-switch-note{max-width:1180px;margin:0 auto;padding:14px 18px 0;font-family:"Oswald",monospace;font-size:13px;color:#6b5d3f;letter-spacing:.04em}
+  .view-switch-note{max-width:1180px;margin:0 auto;padding:14px 18px 0;font-family:"Oswald",monospace;font-size:13px;color:#6a707c;letter-spacing:.04em}
 
   /* hero overdrive */
   .hero{position:relative;overflow:hidden}
   .hero-photo img{filter:contrast(1.06) saturate(1.05)}
   .hero-photo::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(242,232,208,.20) 46px 48px);border-right:3px solid rgba(242,232,208,.35)}
   .booking-tape{position:absolute;z-index:3;top:16px;left:-8px;background:var(--red);color:#fff;font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.18em;font-size:12px;text-transform:uppercase;padding:8px 16px;transform:rotate(-4deg);box-shadow:0 4px 10px rgba(0,0,0,.4);border:2px dashed rgba(255,255,255,.65)}
-  .booking-cap{position:absolute;z-index:3;left:0;right:0;bottom:0;background:rgba(13,22,38,.88);color:#f2e8d0;font-family:"Oswald",monospace;font-size:12.5px;line-height:1.5;padding:10px 14px;border-top:3px solid var(--red)}
-  .casefile{font-family:"Oswald",monospace;color:#f0b1b1;letter-spacing:.14em;font-size:13px;margin-bottom:12px;text-transform:uppercase}
-  .casefile b{color:#ffe9a8;font-weight:400}
-  h1 .l1{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.34em;font-size:clamp(17px,2.2vw,24px);color:#f0b1b1}
-  h1 .l2{font-family:"Alfa Slab One",serif;font-size:clamp(27px,4.3vw,60px);line-height:1.04;color:#f6efdb;text-shadow:3px 3px 0 var(--red-dark)}
-  h1 .l3{font-family:"Alfa Slab One",serif;font-size:clamp(24px,3.4vw,44px);color:#ffe9a8}
+  .booking-cap{position:absolute;z-index:3;left:0;right:0;bottom:0;background:rgba(13,22,38,.88);color:#eae5da;font-family:"Oswald",monospace;font-size:12.5px;line-height:1.5;padding:10px 14px;border-top:3px solid var(--red)}
+  .casefile{font-family:"Oswald",monospace;color:#f2c9ae;letter-spacing:.14em;font-size:13px;margin-bottom:12px;text-transform:uppercase}
+  .casefile b{color:#f5ddba;font-weight:400}
+  h1 .l1{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.34em;font-size:clamp(17px,2.2vw,24px);color:#f2c9ae}
+  h1 .l2{font-family:"Alfa Slab One",serif;font-size:clamp(27px,4.3vw,60px);line-height:1.04;color:#f1eee8;text-shadow:3px 3px 0 var(--red-dark)}
+  h1 .l3{font-family:"Alfa Slab One",serif;font-size:clamp(24px,3.4vw,44px);color:#f5ddba}
   .btn{transition:transform .18s,background .2s,box-shadow .2s;box-shadow:0 3px 0 rgba(0,0,0,.35)}
   .btn:hover{transform:translateY(-3px);box-shadow:0 7px 0 rgba(0,0,0,.3)}
   .btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
@@ -446,7 +446,7 @@
   .stat:last-child{border-right:0}
   .stat-num{font-family:"Alfa Slab One",serif;font-size:clamp(30px,4.6vw,52px);color:#fff;line-height:1;font-variant-numeric:tabular-nums}
   .stat-num em{font-style:normal;color:var(--red-bright)}
-  .stat-lab{font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#cbbf9d;margin-top:9px;line-height:1.6}
+  .stat-lab{font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#cfc8b4;margin-top:9px;line-height:1.6}
 
   /* slogan marquee */
   .marquee{background:var(--cream-2);border-bottom:3px solid var(--navy);overflow:hidden;padding:10px 0}
@@ -457,7 +457,7 @@
   .artband{position:relative;overflow:hidden;margin-top:54px;border-top:8px solid var(--navy);border-bottom:8px solid var(--navy);max-height:560px}
   .artband img{width:100%;height:640px;object-fit:cover;object-position:center 30%;display:block;transform:scale(1.12);will-change:transform}
   .artband-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(13,22,38,.92) 45%);color:#fff;padding:64px 22px 22px;text-align:center;font-family:"Alfa Slab One",serif;font-size:clamp(22px,4vw,40px);text-transform:uppercase;letter-spacing:.02em;text-shadow:2px 2px 0 rgba(0,0,0,.5)}
-  .artband-cap span{display:block;font-family:"Lora",serif;font-style:italic;text-transform:none;font-size:clamp(14px,2vw,18px);color:#e6dcbf;margin-top:8px;letter-spacing:0}
+  .artband-cap span{display:block;font-family:"Lora",serif;font-style:italic;text-transform:none;font-size:clamp(14px,2vw,18px);color:#ddd6c6;margin-top:8px;letter-spacing:0}
 
   /* reveal on scroll */
   .rv{opacity:0;transform:translateY(34px) rotate(.4deg);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.3,1)}
@@ -474,7 +474,7 @@
   .value,.plank,.case-card,.person,.pardon,.war-card,.book,.press-card,.step{transition:transform .25s,box-shadow .25s,border-color .25s;will-change:transform}
   .value:hover,.plank:hover,.case-card:hover,.person:hover,.pardon:hover,.book:hover,.press-card:hover{transform:translateY(-5px);box-shadow:0 12px 0 -4px rgba(22,38,63,.28);border-color:var(--red)}
   .step:hover{transform:translateY(-5px)}
-  .step:hover .s-name{color:#ffe9a8}
+  .step:hover .s-name{color:#f5ddba}
   .cd-box{transition:transform .2s}
   .cd-box.pulse{transform:scale(1.06);border-color:var(--red-bright)}
 
@@ -485,9 +485,9 @@
   .chip:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
   .chip.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
   .roster-search{display:flex;align-items:center;gap:12px;justify-content:center;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--navy);flex-wrap:wrap}
-  .roster-search input{font-family:"Oswald",monospace;font-size:16px;padding:12px 14px;border:2px solid var(--navy);background:#fffdf4;color:var(--ink);min-width:min(340px,84vw);min-height:48px}
+  .roster-search input{font-family:"Oswald",monospace;font-size:16px;padding:12px 14px;border:2px solid var(--navy);background:#faf7f1;color:var(--ink);min-width:min(340px,84vw);min-height:48px}
   .roster-search input:focus{outline:3px solid var(--red);outline-offset:1px}
-  .roster-count{text-align:center;font-family:"Oswald",monospace;font-size:13.5px;color:#6b5d3f;margin:12px 0 0}
+  .roster-count{text-align:center;font-family:"Oswald",monospace;font-size:13.5px;color:#6a707c;margin:12px 0 0}
   .person.hide{display:none}
   .roster-empty{text-align:center;font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--red);padding:26px;border:2px dashed var(--red);display:none}
 
@@ -545,10 +545,10 @@
 
   /* verdict stamp game */
   .case-card{position:relative;overflow:hidden}
-  .verdict-stamp{position:absolute;top:44%;left:50%;z-index:5;font-family:"Alfa Slab One",serif;text-transform:uppercase;color:var(--red);border:6px solid var(--red);background:rgba(246,239,219,.88);padding:10px 22px;font-size:clamp(22px,3.4vw,34px);letter-spacing:.03em;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(2.6) rotate(-18deg);pointer-events:none;box-shadow:inset 0 0 0 2px rgba(185,31,36,.3)}
+  .verdict-stamp{position:absolute;top:44%;left:50%;z-index:5;font-family:"Alfa Slab One",serif;text-transform:uppercase;color:var(--red);border:6px solid var(--red);background:rgba(241,238,232,.88);padding:10px 22px;font-size:clamp(22px,3.4vw,34px);letter-spacing:.03em;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(2.6) rotate(-18deg);pointer-events:none;box-shadow:inset 0 0 0 2px rgba(217,106,53,.3)}
   .verdict-stamp.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-9deg);transition:transform .34s cubic-bezier(.2,2.4,.4,1),opacity .15s}
   #stamp-btn{animation:btnPulse 2.2s ease-in-out infinite}
-  @keyframes btnPulse{0%,100%{box-shadow:0 3px 0 rgba(0,0,0,.35)}50%{box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 0 9px rgba(185,31,36,.22)}}
+  @keyframes btnPulse{0%,100%{box-shadow:0 3px 0 rgba(0,0,0,.35)}50%{box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 0 9px rgba(217,106,53,.22)}}
 
   /* verse vs record */
   .verse-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -559,20 +559,20 @@
   .verse-card cite{display:block;margin-top:8px;font-family:"Oswald",monospace;font-style:normal;font-size:13px;letter-spacing:.08em;color:var(--red)}
   .v-record{grid-column:2;border-top:2px solid var(--cream-2);padding-top:12px}
   .v-record h3{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:17px;margin:7px 0 5px;color:var(--navy)}
-  .v-record p{margin:0;font-size:15px;line-height:1.6;color:#2b2b2b}
+  .v-record p{margin:0;font-size:15px;line-height:1.6;color:#232833}
 
   /* sample plates */
   .plates{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .plate{margin:0;border:2px solid var(--navy);background:#fffdf6;padding:10px;transition:transform .25s,box-shadow .25s}
+  .plate{margin:0;border:2px solid var(--navy);background:#faf7f1;padding:10px;transition:transform .25s,box-shadow .25s}
   .plate:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 14px 0 -6px rgba(22,38,63,.3)}
-  .plate img{width:100%;height:auto;display:block;border:1px solid #d8cba6}
-  .plate figcaption{font-size:14px;line-height:1.6;padding:12px 6px 6px;color:#2b2b2b}
+  .plate img{width:100%;height:auto;display:block;border:1px solid #d9d2c2}
+  .plate figcaption{font-size:14px;line-height:1.6;padding:12px 6px 6px;color:#232833}
   .plate figcaption b{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
 
   /* index of sins */
   .sins{max-width:820px;margin:0 auto;display:flex;flex-direction:column}
   .sin{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:13px 8px;min-height:44px;transition:background .2s,padding-left .2s}
-  .sin:hover{background:rgba(185,31,36,.07);padding-left:16px}
+  .sin:hover{background:rgba(217,106,53,.07);padding-left:16px}
   .sin-name{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:17px;color:var(--navy)}
   .sin:hover .sin-name{color:var(--red)}
   .sin-dots{flex:1;border-bottom:3px dotted #a3906a;transform:translateY(-4px)}
@@ -604,8 +604,8 @@
   .badge-seal{flex:none;width:48px;height:48px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
   .badge-text{display:flex;flex-direction:column;line-height:1;text-align:left;min-width:0}
   .badge-line1{font-family:"Alfa Slab One",serif;font-size:clamp(19px,4.4vw,31px);color:#fff;letter-spacing:.015em;white-space:nowrap;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
-  .badge-line1 em{font-style:normal;color:#f0b1b1;font-size:.6em;vertical-align:.22em;letter-spacing:.08em}
-  .badge-line2{display:flex;align-items:center;gap:9px;margin-top:5px;font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(9px,2vw,11.5px);letter-spacing:.22em;color:#ffe9a8;white-space:nowrap}
+  .badge-line1 em{font-style:normal;color:#f2c9ae;font-size:.6em;vertical-align:.22em;letter-spacing:.08em}
+  .badge-line2{display:flex;align-items:center;gap:9px;margin-top:5px;font-family:"Oswald",sans-serif;font-weight:600;font-size:clamp(9px,2vw,11.5px);letter-spacing:.22em;color:#f5ddba;white-space:nowrap}
   .badge-line2 .yr{background:var(--red);color:#fff;font-family:"Alfa Slab One",serif;font-size:1.35em;letter-spacing:.06em;padding:2px 9px;transform:rotate(-2deg);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
   .badge-bars{flex:none;width:30px;height:44px;background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 12px);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);opacity:.95}
   .topbar nav.main{margin-left:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
@@ -615,18 +615,18 @@
 
   /* --- sticky term countdown bar --- */
   #termbar{position:fixed;left:0;right:0;bottom:0;z-index:170;background:var(--navy-deep);color:var(--cream);border-top:4px solid var(--red);display:flex;align-items:center;justify-content:center;gap:10px 22px;padding:8px 14px;box-shadow:0 -6px 18px rgba(10,18,32,.4);flex-wrap:wrap}
-  #termbar .tb-label{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:#f0b1b1;text-align:center}
-  #termbar .tb-label b{color:#ffe9a8}
+  #termbar .tb-label{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:#f2c9ae;text-align:center}
+  #termbar .tb-label b{color:#f5ddba}
   .tb-clock{display:flex;gap:14px}
   .tb-clock span{display:flex;flex-direction:column;align-items:center;line-height:1;min-width:44px}
   .tb-clock b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:21px;color:#fff;font-variant-numeric:tabular-nums}
-  .tb-clock i{font-style:normal;font-family:"Oswald",sans-serif;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#cbbf9d;margin-top:3px}
-  .tb-link{font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffe9a8;text-decoration:underline;text-underline-offset:3px;padding:10px 2px}
+  .tb-clock i{font-style:normal;font-family:"Oswald",sans-serif;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#cfc8b4;margin-top:3px}
+  .tb-link{font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f5ddba;text-decoration:underline;text-underline-offset:3px;padding:10px 2px}
   #toTop{bottom:86px}
 
   /* --- shackle dock: the inmate who follows you down the page --- */
   #inmate{position:fixed;right:12px;top:148px;z-index:140;width:118px;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(10,18,32,.35))}
-  .inmate-frame{position:relative;border:3px solid var(--navy);background:#f3ead3;overflow:hidden}
+  .inmate-frame{position:relative;border:3px solid var(--navy);background:#eae5da;overflow:hidden}
   .inmate-frame img{width:100%;height:auto;display:block}
   .shackles{position:absolute;inset:0;width:100%;height:100%}
   .shackles .cuff{opacity:0;transform:scale(1.7);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .38s cubic-bezier(.2,2.2,.4,1)}
@@ -635,11 +635,11 @@
   .shackles .chain.on{opacity:1}
   .inmate-bars{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(16,28,46,.88) 0 9px,transparent 9px 30px);transform:translateX(-112%);transition:transform .5s cubic-bezier(.6,0,.3,1);border-left:6px solid rgba(16,28,46,.9);border-right:6px solid rgba(16,28,46,.9)}
   .inmate-meter{background:var(--navy-deep);color:var(--cream);padding:7px 8px 8px;text-align:center;border:3px solid var(--navy);border-top:0}
-  .inmate-meter .im-name{font-family:"Oswald",sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#f0b1b1;display:block}
+  .inmate-meter .im-name{font-family:"Oswald",sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#f2c9ae;display:block}
   .inmate-meter b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:19px;color:#fff;display:block;line-height:1.15}
   .im-track{height:5px;background:rgba(242,232,208,.25);margin:5px 0 4px}
   #im-fill{height:100%;width:0;background:var(--red-bright)}
-  #inmate-status{font-family:"Oswald",monospace;font-size:9.5px;line-height:1.35;color:#e6dcbf;display:block;min-height:26px}
+  #inmate-status{font-family:"Oswald",monospace;font-size:9.5px;line-height:1.35;color:#ddd6c6;display:block;min-height:26px}
   @media (max-width:860px){
     html{scroll-padding-top:128px}
     .view > [id]{scroll-margin-top:128px}
@@ -688,9 +688,9 @@
   .bubble-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .bubble-card{display:flex;flex-direction:column}
   .bubble-card.wide{grid-column:1/-1}
-  .bubble{background:#fffdf6;border:3px solid var(--navy);border-radius:20px;padding:22px 24px 18px;position:relative;box-shadow:5px 5px 0 rgba(22,38,63,.22)}
-  .bubble::after{content:"";position:absolute;bottom:-17px;left:44px;width:26px;height:26px;background:#fffdf6;border-right:3px solid var(--navy);border-bottom:3px solid var(--navy);transform:rotate(45deg) skew(8deg,8deg)}
-  .bubble .b-q{font-family:"Oswald",monospace;font-size:12.5px;color:#6b5d3f;margin:0 0 8px;line-height:1.5}
+  .bubble{background:#faf7f1;border:3px solid var(--navy);border-radius:20px;padding:22px 24px 18px;position:relative;box-shadow:5px 5px 0 rgba(22,38,63,.22)}
+  .bubble::after{content:"";position:absolute;bottom:-17px;left:44px;width:26px;height:26px;background:#faf7f1;border-right:3px solid var(--navy);border-bottom:3px solid var(--navy);transform:rotate(45deg) skew(8deg,8deg)}
+  .bubble .b-q{font-family:"Oswald",monospace;font-size:12.5px;color:#6a707c;margin:0 0 8px;line-height:1.5}
   .bubble blockquote{margin:0;font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(19px,2.6vw,25px);line-height:1.35;color:var(--navy)}
   .bubble blockquote .big{color:var(--red)}
   .bubble-card:nth-child(odd) .bubble{transform:rotate(-.6deg)}
@@ -707,12 +707,12 @@
   .bubble-id{display:flex;align-items:center;gap:13px;margin:26px 0 0 10px}
   .bubble-id img{width:64px;height:64px;object-fit:cover;object-position:top center;border-radius:50%;border:3px solid var(--navy);box-shadow:2px 2px 0 rgba(22,38,63,.3);flex:none;background:var(--cream-2)}
   .bubble-id .bubble-who{margin:0}
-  .bubble-when{font-family:"Oswald",monospace;font-size:12.5px;color:#6b5d3f;margin-top:2px}
+  .bubble-when{font-family:"Oswald",monospace;font-size:12.5px;color:#6a707c;margin-top:2px}
   .tenure{margin:12px 0 0 10px;display:inline-flex;flex-wrap:wrap;gap:5px 9px;align-items:center;background:var(--navy-deep);color:var(--cream);font-family:"Oswald",sans-serif;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;padding:8px 13px;border-left:6px solid var(--gold)}
-  .tenure b{color:#ffe9a8;font-weight:700}
+  .tenure b{color:#f5ddba;font-weight:700}
   .tenure.out{border-left-color:var(--red-bright)}
-  .tenure .scar{color:#f0b1b1}
-  .featured{border:4px solid var(--red);background:rgba(185,31,36,.05);padding:22px;margin-bottom:22px}
+  .tenure .scar{color:#f2c9ae}
+  .featured{border:4px solid var(--red);background:rgba(217,106,53,.05);padding:22px;margin-bottom:22px}
   .featured .flag{display:inline-block;background:var(--red);color:#fff;font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.16em;font-size:12px;text-transform:uppercase;padding:6px 12px;transform:rotate(-1.5deg);margin-bottom:14px}
 
   /* --- workout comic panels --- */
@@ -720,7 +720,7 @@
   .wpanel{border:3px solid var(--navy);background:var(--paper);padding:14px 12px 12px;text-align:center;overflow:hidden}
   .wpanel h3{font-family:"Alfa Slab One",sans-serif;font-weight:400;text-transform:uppercase;font-size:16px;color:var(--red);margin:0 0 8px;letter-spacing:.03em}
   .wpanel svg{width:100%;height:150px;display:block}
-  .wpanel p{font-size:13.5px;line-height:1.55;margin:8px 0 0;color:#2b2b2b}
+  .wpanel p{font-size:13.5px;line-height:1.55;margin:8px 0 0;color:#232833}
   .wpanel .fig-bob{animation:figBob 1s ease-in-out infinite}
   .wpanel .fig-bob2{animation:figBob 1s ease-in-out .5s infinite}
   @keyframes figBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -742,8 +742,8 @@
   .pwall-card .pw-photos img.half{width:50%}
   .pwall-card .pw-body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
   .pwall-card h3{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:16.5px;margin:0;color:var(--navy);line-height:1.25}
-  .pwall-card p{margin:0;font-size:13.8px;line-height:1.55;color:#2b2b2b}
-  .pwall-card .pw-crime{font-family:"Oswald",monospace;font-size:12.8px;color:#5c4a26;line-height:1.5}
+  .pwall-card p{margin:0;font-size:13.8px;line-height:1.55;color:#232833}
+  .pwall-card .pw-crime{font-family:"Oswald",monospace;font-size:12.8px;color:#4c4436;line-height:1.5}
   .pwall-card .badges{margin-top:auto}
   @media (max-width:860px){.pwall{grid-template-columns:1fr 1fr}}
   @media (max-width:520px){.pwall{grid-template-columns:1fr}}
@@ -766,30 +766,30 @@
   .subhead h3{font-family:"Alfa Slab One",serif;font-weight:400;text-transform:uppercase;font-size:clamp(20px,3vw,27px);color:var(--navy);margin:0;text-align:center}
   .subhead.red h3{color:var(--red)} .subhead.red::before,.subhead.red::after{background:var(--red)}
   .kicker{margin:8px 0 0 18px;background:var(--navy-deep);color:var(--cream);padding:11px 14px;font-size:14px;line-height:1.6;border-left:6px solid var(--gold)}
-  .kicker b{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:11.5px;color:#ffe9a8;display:block;margin-bottom:3px}
+  .kicker b{font-family:"Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:11.5px;color:#f5ddba;display:block;margin-bottom:3px}
   .bubble .src{margin:12px 0 0;font-size:12.5px}
   .boast-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .boast{border:2px solid var(--navy);background:var(--paper);padding:20px}
   .boast .b-claim{font-family:"Oswald",sans-serif;font-weight:700;font-size:18px;line-height:1.4;color:var(--navy);margin:0 0 4px}
-  .boast .b-when{font-family:"Oswald",monospace;font-size:12.5px;color:#6b5d3f;margin:0 0 10px}
-  .boast .b-record{border-top:2px solid var(--cream-2);padding-top:10px;font-size:14.5px;line-height:1.6;color:#2b2b2b;margin:0}
+  .boast .b-when{font-family:"Oswald",monospace;font-size:12.5px;color:#6a707c;margin:0 0 10px}
+  .boast .b-record{border-top:2px solid var(--cream-2);padding-top:10px;font-size:14.5px;line-height:1.6;color:#232833;margin:0}
   .boast .b-record b{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--red);display:block;margin-bottom:3px}
   .classic-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .classic{border:2px solid var(--navy);background:#fffdf6;padding:20px}
-  .classic blockquote{margin:0;font-size:16.5px;line-height:1.6;color:#1c1c1c}
-  .classic .c-meta{font-family:"Oswald",monospace;font-size:12.5px;color:#6b5d3f;margin:10px 0 0;line-height:1.5}
+  .classic{border:2px solid var(--navy);background:#faf7f1;padding:20px}
+  .classic blockquote{margin:0;font-size:16.5px;line-height:1.6;color:#141821}
+  .classic .c-meta{font-family:"Oswald",monospace;font-size:12.5px;color:#6a707c;margin:10px 0 0;line-height:1.5}
   .classic .c-note{font-size:14px;line-height:1.6;color:#444;margin:8px 0 0;border-top:2px solid var(--cream-2);padding-top:8px}
-  .pair-box{border:4px solid var(--red);background:rgba(185,31,36,.05);padding:22px;margin-bottom:20px}
+  .pair-box{border:4px solid var(--red);background:rgba(217,106,53,.05);padding:22px;margin-bottom:20px}
   .pair-box .flag{display:inline-block;background:var(--red);color:#fff;font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase;padding:6px 12px;transform:rotate(-1.5deg);margin-bottom:14px}
   .pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .pair-grid blockquote{margin:0;font-family:"Oswald",sans-serif;font-weight:700;font-size:19px;line-height:1.4;color:var(--navy)}
-  .pair-grid .p-meta{font-family:"Oswald",monospace;font-size:12.5px;color:#6b5d3f;margin-top:8px;line-height:1.5}
+  .pair-grid .p-meta{font-family:"Oswald",monospace;font-size:12.5px;color:#6a707c;margin-top:8px;line-height:1.5}
   .dontuse{max-width:900px;margin:0 auto;border:3px dashed var(--navy);background:var(--paper);padding:22px 24px}
   .dontuse h3{font-family:"Alfa Slab One",sans-serif;font-weight:400;text-transform:uppercase;color:var(--navy);margin:0 0 10px;font-size:20px}
-  .dontuse p,.dontuse li{font-size:14.5px;line-height:1.65;color:#2b2b2b}
+  .dontuse p,.dontuse li{font-size:14.5px;line-height:1.65;color:#232833}
   .dontuse ul{margin:8px 0 0;padding-left:20px}
   .dontuse li{margin-bottom:8px}
-  .openq{max-width:900px;margin:18px auto 0;border:2px solid var(--gold);background:#fffdf6;padding:18px 22px}
+  .openq{max-width:900px;margin:18px auto 0;border:2px solid var(--gold);background:#faf7f1;padding:18px 22px}
   .openq h3{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:15px;color:var(--navy);margin:0 0 8px}
   .openq p{font-size:14.5px;line-height:1.65;color:#333;margin:0 0 8px}
   @media (max-width:860px){.boast-grid,.classic-grid,.pair-grid{grid-template-columns:1fr}}
@@ -806,17 +806,17 @@
   }
   .poster-shade{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(transparent,rgba(10,17,30,.88) 62%);pointer-events:none}
   .poster-type{position:absolute;left:0;right:0;bottom:0;padding:0 16px 20px;text-align:center;line-height:1.05}
-  .pt-kicker{display:block;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.24em;font-size:clamp(10px,1.8vw,14px);text-transform:uppercase;color:#f0b1b1;margin-bottom:8px}
+  .pt-kicker{display:block;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.24em;font-size:clamp(10px,1.8vw,14px);text-transform:uppercase;color:#f2c9ae;margin-bottom:8px}
   .pt-title{display:block;font-family:"Alfa Slab One",serif;font-size:clamp(30px,7.2vw,84px);color:#fff;letter-spacing:.01em;text-shadow:4px 4px 0 var(--red-dark),0 2px 22px rgba(0,0,0,.6)}
-  .pt-title em{font-style:normal;color:#f0b1b1;font-size:.52em;vertical-align:.34em;letter-spacing:.1em}
-  .pt-yr{color:#ffe9a8;background:var(--red);padding:0 .18em;box-shadow:4px 4px 0 rgba(0,0,0,.4);display:inline-block;transform:rotate(-2deg)}
+  .pt-title em{font-style:normal;color:#f2c9ae;font-size:.52em;vertical-align:.34em;letter-spacing:.1em}
+  .pt-yr{color:#f5ddba;background:var(--red);padding:0 .18em;box-shadow:4px 4px 0 rgba(0,0,0,.4);display:inline-block;transform:rotate(-2deg)}
   .pt-slogan{display:block;margin-top:10px;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.3em;font-size:clamp(10px,2vw,15px);text-transform:uppercase;color:var(--cream)}
   /* --- slim sticky nav under the poster --- */
   .topbar.slim{position:sticky;top:0;z-index:160}
   .topbar.slim .topbar-inner.v3{flex-direction:row;align-items:center;gap:6px 16px;padding:6px 14px;flex-wrap:wrap}
   .mini-brand{font-family:"Alfa Slab One",serif;font-size:17px;color:#fff;text-decoration:none;white-space:nowrap;text-shadow:2px 2px 0 rgba(0,0,0,.3)}
-  .mini-brand em{font-style:normal;color:#f0b1b1;font-size:.62em;vertical-align:.3em;letter-spacing:.08em}
-  .mini-brand b{color:#ffe9a8;font-weight:400}
+  .mini-brand em{font-style:normal;color:#f2c9ae;font-size:.62em;vertical-align:.3em;letter-spacing:.08em}
+  .mini-brand b{color:#f5ddba;font-weight:400}
   html{scroll-padding-top:64px}
   .view > [id]{scroll-margin-top:64px}
   /* --- varied reveals: small rise for cards, clip-wipe for photos --- */
@@ -828,12 +828,12 @@
     .value:hover,.plank:hover,.case-card:hover,.person:hover,.pardon:hover,.book:hover,.press-card:hover,.pwall-card:hover,.plate:hover{transform:none;box-shadow:none}
   }
   /* --- featured quote rotator --- */
-  .fq-stage{position:relative;max-width:860px;margin:0 auto;background:#fffdf6;border:3px solid var(--navy);box-shadow:7px 7px 0 rgba(22,38,63,.22);padding:30px 30px 18px;min-height:218px}
+  .fq-stage{position:relative;max-width:860px;margin:0 auto;background:#faf7f1;border:3px solid var(--navy);box-shadow:7px 7px 0 rgba(22,38,63,.22);padding:30px 30px 18px;min-height:218px}
   .fq-card{position:absolute;inset:30px 30px 64px;opacity:0;transform:translateX(26px);transition:opacity .38s var(--ease-out),transform .38s var(--ease-out);pointer-events:none}
   .fq-card.is-on{opacity:1;transform:none;pointer-events:auto}
   .fq-q{font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(21px,3.4vw,30px);line-height:1.35;color:var(--navy);margin:0}
   .fq-q b{color:var(--red)}
-  .fq-who{font-family:"Oswald",monospace;font-size:13.5px;color:#6b5d3f;margin:14px 0 0;line-height:1.6}
+  .fq-who{font-family:"Oswald",monospace;font-size:13.5px;color:#6a707c;margin:14px 0 0;line-height:1.6}
   .fq-who b{color:var(--navy)}
   .fq-controls{position:absolute;left:30px;right:30px;bottom:16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
   .fq-dot{width:16px;height:16px;min-height:16px;border-radius:50%;border:2px solid var(--navy);background:transparent;padding:0;transition:background .2s,transform .2s var(--ease-spring)}
@@ -843,37 +843,37 @@
   .hc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .hc-card{background:var(--paper);border:2px solid var(--navy);padding:20px;display:flex;flex-direction:column;gap:9px}
   .hc-card h3{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:18px;margin:0;color:var(--navy);line-height:1.3}
-  .hc-card p{margin:0;font-size:14.8px;line-height:1.6;color:#2b2b2b;flex:1}
+  .hc-card p{margin:0;font-size:14.8px;line-height:1.6;color:#232833;flex:1}
   .hc-card a{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:var(--red)}
   /* --- pardons teaser strip --- */
   .pt-strip{display:grid;grid-template-columns:repeat(4,1fr) 1.4fr;gap:14px;align-items:stretch}
   .pt-strip figure{margin:0;border:2px solid var(--navy);background:var(--paper);overflow:hidden}
   .pt-strip img{width:100%;height:170px;object-fit:cover;object-position:top center;display:block}
-  .pt-strip figcaption{font-family:"Oswald",monospace;font-size:12px;padding:8px 10px;color:#5c4a26;line-height:1.45}
+  .pt-strip figcaption{font-family:"Oswald",monospace;font-size:12px;padding:8px 10px;color:#4c4436;line-height:1.45}
   .pt-copy{background:var(--navy-deep);color:var(--cream);padding:20px;display:flex;flex-direction:column;gap:14px;justify-content:center}
-  .pt-copy p{margin:0;font-size:15px;line-height:1.65;color:#e6dcbf}
+  .pt-copy p{margin:0;font-size:15px;line-height:1.65;color:#ddd6c6}
   .pt-copy .btn{align-self:flex-start}
   /* --- books teaser --- */
   .bt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .bt-card{border:3px solid var(--navy);background:var(--paper);padding:22px}
   .bt-card .k{font-family:"Oswald",monospace;font-size:12.5px;color:var(--red)}
   .bt-card h3{font-family:"Alfa Slab One",sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;line-height:1.2;color:var(--navy);margin:7px 0 8px}
-  .bt-card p{margin:0 0 16px;font-size:15px;line-height:1.6;color:#2b2b2b}
+  .bt-card p{margin:0 0 16px;font-size:15px;line-height:1.6;color:#232833}
   .bt-btns{display:flex;flex-wrap:wrap;gap:10px}
   /* --- explore pages --- */
   .ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .ex-card{display:flex;flex-direction:column;gap:7px;text-decoration:none;background:var(--navy-deep);color:var(--cream);padding:22px;border-top:8px solid var(--red);transition:transform .22s var(--ease-out),border-color .22s}
   .ex-card:nth-child(even){border-top-color:var(--gold)}
   @media (hover:hover) and (pointer:fine){.ex-card:hover{transform:translateY(-5px)}}
-  .ex-k{font-family:"Oswald",monospace;font-size:12px;color:#f0b1b1;letter-spacing:.1em;text-transform:uppercase}
+  .ex-k{font-family:"Oswald",monospace;font-size:12px;color:#f2c9ae;letter-spacing:.1em;text-transform:uppercase}
   .ex-card h3{font-family:"Alfa Slab One",serif;font-weight:400;font-size:20px;margin:0;color:#fff;line-height:1.25}
-  .ex-card p{margin:0;font-size:14.5px;line-height:1.6;color:#ddd2b2;flex:1}
-  .ex-go{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:#ffe9a8}
+  .ex-card p{margin:0;font-size:14.5px;line-height:1.6;color:#d9d2c2;flex:1}
+  .ex-go{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:#f5ddba}
   /* --- workout real frames --- */
   .workout-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .wf-card{margin:0;border:3px solid var(--navy);background:#fffdf6;padding:10px}
-  .wf-card img{width:100%;height:340px;object-fit:cover;object-position:top center;display:block;border:1px solid #d8cba6}
-  .wf-card figcaption{font-size:14px;line-height:1.6;padding:12px 6px 6px;color:#2b2b2b}
+  .wf-card{margin:0;border:3px solid var(--navy);background:#faf7f1;padding:10px}
+  .wf-card img{width:100%;height:340px;object-fit:cover;object-position:top center;display:block;border:1px solid #d9d2c2}
+  .wf-card figcaption{font-size:14px;line-height:1.6;padding:12px 6px 6px;color:#232833}
   .wf-card figcaption b{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
   @media (max-width:860px){
     .hc-grid,.ex-grid,.workout-frames,.bt-grid{grid-template-columns:1fr}
@@ -946,25 +946,25 @@
   @keyframes pwStamp{to{opacity:1;transform:rotate(-6deg) scale(1)}}
   .pwall-card[data-stamp="STILL INSIDE"]::after{background:var(--navy)}
   /* --- Jan 6 section --- */
-  .j6-hero{margin:0 0 18px;border:3px solid var(--navy);background:#fffdf6;padding:10px}
+  .j6-hero{margin:0 0 18px;border:3px solid var(--navy);background:#faf7f1;padding:10px}
   .j6-hero img{width:100%;height:auto;display:block}
-  .j6-hero figcaption,.j6-grid figcaption{font-size:15px;line-height:1.6;padding:12px 6px 6px;color:#2b2b2b}
+  .j6-hero figcaption,.j6-grid figcaption{font-size:15px;line-height:1.6;padding:12px 6px 6px;color:#232833}
   .j6-hero figcaption b,.j6-grid figcaption b{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);font-size:16px}
   .j6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .j6-grid figure{margin:0;border:3px solid var(--navy);background:#fffdf6;padding:10px}
+  .j6-grid figure{margin:0;border:3px solid var(--navy);background:#faf7f1;padding:10px}
   .j6-grid img{width:100%;height:250px;object-fit:cover;object-position:top center;display:block}
   .j6-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
   .j6-num{background:var(--navy-deep);color:var(--cream);text-align:center;padding:18px 8px 14px;border-top:6px solid var(--red)}
   .j6-num b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(28px,4vw,44px);color:#fff;display:block;line-height:1}
-  .j6-num span{font-family:"Oswald",sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#cbbf9d;display:block;margin-top:8px;line-height:1.55}
-  .j6-body{max-width:78ch;margin:0 auto;font-size:17px;line-height:1.75;color:#2b2b2b}
+  .j6-num span{font-family:"Oswald",sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#cfc8b4;display:block;margin-top:8px;line-height:1.55}
+  .j6-body{max-width:78ch;margin:0 auto;font-size:17px;line-height:1.75;color:#232833}
   @media (max-width:860px){.j6-grid{grid-template-columns:1fr}.j6-nums{grid-template-columns:1fr 1fr}.j6-grid img{height:auto;max-height:340px}}
   /* --- book snapshots --- */
   .snap-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
   .snap{margin:0;background:#fff;border:2px solid var(--navy);padding:9px 9px 4px;box-shadow:5px 5px 0 rgba(22,38,63,.2)}
   .snap:nth-child(odd){transform:rotate(-1.1deg)} .snap:nth-child(even){transform:rotate(1deg)}
   .snap img{width:100%;height:250px;object-fit:cover;object-position:top center;display:block}
-  .snap figcaption{font-family:"Oswald",monospace;font-size:13px;color:#5c4a26;padding:9px 4px 7px;line-height:1.5;text-align:center}
+  .snap figcaption{font-family:"Oswald",monospace;font-size:13px;color:#4c4436;padding:9px 4px 7px;line-height:1.5;text-align:center}
   .snap.detail img{height:210px;object-position:center 30%}
   @media (max-width:860px){.snap-strip{grid-template-columns:1fr}.snap img{height:auto;max-height:380px}}
   /* --- clean closing banner (replaces the garbled seal) --- */
@@ -974,9 +974,9 @@
   .end-banner img{width:100%;height:300px;object-fit:cover;object-position:center 26%;display:block}
   .end-banner-cap{padding:20px 18px 22px;text-align:center;color:var(--cream)}
   .end-banner-cap .eb-t{font-family:"Alfa Slab One",serif;font-size:clamp(24px,4.6vw,42px);color:#fff;text-transform:uppercase;line-height:1.15;text-shadow:3px 3px 0 var(--red-dark)}
-  .end-banner-cap .eb-t em{font-style:normal;color:#f0b1b1;font-size:.55em;vertical-align:.3em;letter-spacing:.08em}
-  .end-banner-cap .eb-y{color:#ffe9a8;background:var(--red);padding:0 .16em;display:inline-block;transform:rotate(-2deg)}
-  .end-banner-cap p{margin:10px 0 0;font-family:"Oswald",sans-serif;letter-spacing:.22em;font-size:13px;text-transform:uppercase;color:#e6dcbf}
+  .end-banner-cap .eb-t em{font-style:normal;color:#f2c9ae;font-size:.55em;vertical-align:.3em;letter-spacing:.08em}
+  .end-banner-cap .eb-y{color:#f5ddba;background:var(--red);padding:0 .16em;display:inline-block;transform:rotate(-2deg)}
+  .end-banner-cap p{margin:10px 0 0;font-family:"Oswald",sans-serif;letter-spacing:.22em;font-size:13px;text-transform:uppercase;color:#ddd6c6}
   @media (max-width:860px){.end-banner img{height:210px}}
   /* --- shackle dock: smaller on phones so it stops eating the text --- */
   @media (max-width:860px){
@@ -1011,8 +1011,8 @@
   /* --- (2) LOCK HIM UP chant banner, right under the hero --- */
   .lockup{background:var(--red);border-top:6px solid var(--cream);border-bottom:6px solid var(--navy);text-align:center;padding:26px 16px 22px;overflow:hidden}
   .lockup-big{display:block;font-family:"Alfa Slab One",serif;font-size:clamp(46px,9.5vw,104px);line-height:1;color:#fff;letter-spacing:.01em;text-transform:uppercase;text-shadow:5px 5px 0 var(--navy-deep);transform:rotate(-1.2deg)}
-  .lockup-stars{display:block;color:#ffe9a8;font-size:clamp(16px,2.6vw,24px);letter-spacing:.6em;margin-bottom:8px}
-  .lockup-sub{display:block;margin-top:12px;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.22em;font-size:clamp(11px,1.9vw,14.5px);text-transform:uppercase;color:#ffe3e3}
+  .lockup-stars{display:block;color:#f5ddba;font-size:clamp(16px,2.6vw,24px);letter-spacing:.6em;margin-bottom:8px}
+  .lockup-sub{display:block;margin-top:12px;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.22em;font-size:clamp(11px,1.9vw,14.5px);text-transform:uppercase;color:#f7e3d3}
   /* --- (6) shackle dock: noticeably bigger + content gives it a corridor --- */
   #inmate{width:172px;top:150px}
   .inmate-meter{padding:10px 10px 11px}
@@ -1035,7 +1035,7 @@
   /* --- books teaser stack (Main): one book, its link, its photos, then the next --- */
   .bt-stack{display:flex;flex-direction:column}
   .bt-stack .bt-card{margin-bottom:0}
-  .taste-note{max-width:78ch;margin:16px auto 0;text-align:center;font-size:16.5px;line-height:1.65;color:#2b2b2b}
+  .taste-note{max-width:78ch;margin:16px auto 0;text-align:center;font-size:16.5px;line-height:1.65;color:#232833}
   .taste-note .btn{margin-top:12px}
   .lib-book{margin-bottom:8px}
   .lib-book .book{margin-bottom:0}
@@ -1050,7 +1050,7 @@
      at natural size with object-fit:contain as belt-and-braces, and no transform of
      any kind may touch it. The dark case-file frame (bars overlay, height lines,
      tape, caption) fills the cell around the photo. */
-  .hero-photo{display:flex;flex-direction:column;justify-content:center;background:#0d1726}
+  .hero-photo{display:flex;flex-direction:column;justify-content:center;background:#0d1017}
   .hero-photo img{width:100%!important;height:auto!important;aspect-ratio:550/498;object-fit:contain!important;object-position:50% 50%!important;transform:none!important;flex:0 0 auto}
   @media (max-width:860px){.hero-photo{height:auto!important}}
 
@@ -1088,11 +1088,11 @@
 
   /* --- book pages: WHOLE and uncropped, moderate size --- */
   .plates{max-width:1080px;margin-left:auto;margin-right:auto;gap:16px}
-  .plate{background:#fffdf6;text-align:center}
-  .plate img{width:auto!important;max-width:100%;height:auto!important;max-height:330px;margin:2px auto 0;object-fit:contain;border:1px solid #d8cba6}
+  .plate{background:#faf7f1;text-align:center}
+  .plate img{width:auto!important;max-width:100%;height:auto!important;max-height:330px;margin:2px auto 0;object-fit:contain;border:1px solid #d9d2c2}
   .plate figcaption{text-align:left}
   .snap-strip{max-width:1020px;margin-left:auto;margin-right:auto}
-  .snap{background:#fffdf6}
+  .snap{background:#faf7f1}
   .snap img{width:auto;max-width:100%;height:auto;max-height:330px;object-fit:contain;margin:2px auto 0;display:block}
   .snap-strip.four .snap img{height:auto;max-height:300px}
   @media (max-width:860px){.plate img,.snap img{max-height:360px}}
@@ -1102,11 +1102,11 @@
 
   /* --- SHACKLE-O-METER: full-height MAGA TEARS rail, top to bottom --- */
   #inmate{position:fixed;right:0;top:0;bottom:64px;width:158px;z-index:140;display:flex;flex-direction:column;background:var(--navy-deep);border-left:3px solid var(--navy);box-shadow:-6px 0 18px rgba(10,18,32,.3);pointer-events:none;filter:none}
-  .rail-photo{position:relative;flex:none;height:196px;overflow:hidden;border-bottom:3px solid var(--red);background:#0d1726}
+  .rail-photo{position:relative;flex:none;height:196px;overflow:hidden;border-bottom:3px solid var(--red);background:#0d1017}
   .rail-photo img{width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block}
   .rail-photo .inmate-bars{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(16,28,46,.88) 0 9px,transparent 9px 30px);transform:translateX(-112%);transition:transform .5s cubic-bezier(.6,0,.3,1)}
-  .rail-cap{position:absolute;left:0;right:0;bottom:0;background:rgba(13,22,38,.92);color:#ffe9a8;font-family:"Oswald",sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;text-align:center;padding:6px 4px;border-top:2px solid var(--red)}
-  .tear-tank{position:relative;flex:1;min-height:120px;overflow:hidden;background:linear-gradient(180deg,#f8f1da,#eee1bd)}
+  .rail-cap{position:absolute;left:0;right:0;bottom:0;background:rgba(13,22,38,.92);color:#f5ddba;font-family:"Oswald",sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;text-align:center;padding:6px 4px;border-top:2px solid var(--red)}
+  .tear-tank{position:relative;flex:1;min-height:120px;overflow:hidden;background:linear-gradient(180deg,#f1eee8,#eee1bd)}
   .tear-liquid{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,#6aa7dd,#2f6fb2 34%,#1d4e89);transition:height .35s ease}
   .tear-liquid::before{content:"";position:absolute;top:-7px;left:0;right:0;height:9px;background:radial-gradient(circle at 8px -2px,transparent 8px,#6aa7dd 9px);background-size:16px 10px}
   .tear-levels{list-style:none;margin:0;padding:12px 9px;position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--navy)}
@@ -1211,7 +1211,7 @@
      while the rail corridor squeezed the hero cell. Pack V removes every overlay from the photo itself:
      tape and caption move into normal flow above/below it, both pseudo overlays are killed, and the img
      keeps its natural 550/498 aspect with contain + no transforms, locked with !important. */
-  .hero-photo{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#0d1726;padding:0 0 14px}
+  .hero-photo{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#0d1017;padding:0 0 14px}
   .hero-photo img{width:100%!important;height:auto!important;aspect-ratio:550/498;object-fit:contain!important;object-position:50% 50%!important;transform:none!important;scale:none!important;clip-path:none!important;flex:none!important}
   .hero-photo::before,.hero-photo::after{display:none!important;content:none!important}
   .booking-tape{position:static!important;display:block;margin:12px 12px 10px;transform:rotate(-1.2deg);text-align:center;animation:none}
@@ -1220,7 +1220,7 @@
 
   /* --- SHACKLE RAIL: full height, BIG figure, shackles land ON him, chain track fills --- */
   #inmate{position:fixed;right:0;top:0;bottom:64px;width:196px;z-index:140;display:flex;flex-direction:column;background:var(--navy-deep);border-left:3px solid var(--navy);box-shadow:-6px 0 18px rgba(10,18,32,.3);pointer-events:none;filter:none}
-  .rail-figure{position:relative;flex:none;height:294px;background:#f3ead3;overflow:hidden;border-bottom:3px solid var(--red)}
+  .rail-figure{position:relative;flex:none;height:294px;background:#eae5da;overflow:hidden;border-bottom:3px solid var(--red)}
   .rail-figure img{width:100%;height:100%;object-fit:contain;display:block}
   .rail-figure .shackles{position:absolute;inset:0;width:100%;height:100%;z-index:2}
   .shackles .sc{opacity:0;transform:scale(1.9);transform-box:fill-box;transform-origin:center;transition:opacity .25s,transform .38s cubic-bezier(.2,2.2,.4,1)}
@@ -1228,18 +1228,18 @@
   .shackles .sc-chain{opacity:0;transition:opacity .45s}
   .shackles .sc-chain.on{opacity:1}
   .rail-figure .inmate-bars{position:absolute;inset:0;z-index:3;background:repeating-linear-gradient(90deg,rgba(16,28,46,.9) 0 10px,transparent 10px 34px);transform:translateX(-112%);transition:transform .5s cubic-bezier(.6,0,.3,1);border-left:6px solid rgba(16,28,46,.92);border-right:6px solid rgba(16,28,46,.92)}
-  .rail-cap{position:absolute;top:0;left:0;right:0;bottom:auto;z-index:4;background:rgba(13,22,38,.94);color:#ffe9a8;font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.13em;text-transform:uppercase;text-align:center;padding:6px 4px;border-top:0;border-bottom:2px solid var(--red)}
-  .shackle-track{position:relative;flex:1;min-height:110px;overflow:hidden;background:linear-gradient(180deg,#f8f1da,#eee1bd)}
-  #st-fill{position:absolute;top:0;left:0;right:0;height:0%;background:repeating-linear-gradient(180deg,rgba(185,31,36,.16) 0 15px,rgba(185,31,36,.30) 15px 19px);border-bottom:4px solid var(--red);transition:height .3s ease}
+  .rail-cap{position:absolute;top:0;left:0;right:0;bottom:auto;z-index:4;background:rgba(13,22,38,.94);color:#f5ddba;font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.13em;text-transform:uppercase;text-align:center;padding:6px 4px;border-top:0;border-bottom:2px solid var(--red)}
+  .shackle-track{position:relative;flex:1;min-height:110px;overflow:hidden;background:linear-gradient(180deg,#f1eee8,#eee1bd)}
+  #st-fill{position:absolute;top:0;left:0;right:0;height:0%;background:repeating-linear-gradient(180deg,rgba(217,106,53,.16) 0 15px,rgba(217,106,53,.30) 15px 19px);border-bottom:4px solid var(--red);transition:height .3s ease}
   .st-stages{list-style:none;margin:0;padding:12px 11px;position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--navy)}
   .st-stages li{border-bottom:1px dashed rgba(22,38,63,.4);padding-bottom:6px;display:flex;align-items:baseline;justify-content:space-between;gap:6px;transition:color .3s}
   .st-stages li::after{content:"OPEN";font-size:9px;letter-spacing:.14em;color:#8a7a52}
   .st-stages li.on{color:var(--red);font-weight:700}
   .st-stages li.on::after{content:"LOCKED";color:#fff;background:var(--red);padding:2px 6px}
   .inmate-meter{flex:none;background:var(--navy-deep);padding:9px 8px 10px;border:0;border-top:3px solid var(--red);text-align:center}
-  .inmate-meter .im-name{font-family:"Oswald",sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#f0b1b1;display:block;white-space:nowrap}
+  .inmate-meter .im-name{font-family:"Oswald",sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#f2c9ae;display:block;white-space:nowrap}
   .inmate-meter b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:30px;color:#fff;display:block;line-height:1.15}
-  #inmate-status{font-family:"Oswald",monospace;font-size:11px;line-height:1.4;color:#e6dcbf;display:block;min-height:30px}
+  #inmate-status{font-family:"Oswald",monospace;font-size:11px;line-height:1.4;color:#ddd6c6;display:block;min-height:30px}
   .tear-tank,.tear-liquid,.tear-drop,.tear-levels,.tear-label{display:none!important}
   @media (max-width:1500px) and (min-width:861px){
     .wrap{padding-right:222px}
@@ -1267,9 +1267,9 @@
   /* --- CAMEO: the real 1997 photograph slides in (stick figure deleted) --- */
   .cameo-pal{display:none!important}
   .cameo-stage{height:400px}
-  .cameo-photo{position:absolute;right:14px;bottom:36px;width:min(400px,60%);z-index:3;margin:0;background:#fffdf6;border:3px solid var(--navy);padding:10px 10px 8px;box-shadow:9px 9px 0 rgba(22,38,63,.25);transform:translateX(125%) rotate(4deg)}
-  .cameo-photo img{width:100%;height:auto;display:block;border:1px solid #d8cba6}
-  .cameo-photo figcaption{font-family:"Oswald",monospace;font-size:12.5px;color:#5c4a26;line-height:1.5;padding:9px 2px 3px;text-align:center}
+  .cameo-photo{position:absolute;right:14px;bottom:36px;width:min(400px,60%);z-index:3;margin:0;background:#faf7f1;border:3px solid var(--navy);padding:10px 10px 8px;box-shadow:9px 9px 0 rgba(22,38,63,.25);transform:translateX(125%) rotate(4deg)}
+  .cameo-photo img{width:100%;height:auto;display:block;border:1px solid #d9d2c2}
+  .cameo-photo figcaption{font-family:"Oswald",monospace;font-size:12.5px;color:#4c4436;line-height:1.5;padding:9px 2px 3px;text-align:center}
   .cameo-stage.play .cameo-photo{animation:cameoPhotoLoop 8s cubic-bezier(.3,.7,.4,1) infinite}
   @keyframes cameoPhotoLoop{0%{transform:translateX(125%) rotate(4deg)}20%,62%{transform:translateX(0) rotate(-2deg)}80%,100%{transform:translateX(125%) rotate(4deg)}}
   .cameo-stage.play .cameo-trump{animation:hugLoop8 8s ease-in-out infinite}
@@ -1285,12 +1285,12 @@
   }
 
   /* --- COLORING-IN: line art fills with color on scroll --- */
-  .color-stage{position:relative;max-width:540px;margin:24px auto 0;border:3px solid var(--navy);background:#fffdf6;padding:10px;box-shadow:7px 7px 0 rgba(22,38,63,.22)}
+  .color-stage{position:relative;max-width:540px;margin:24px auto 0;border:3px solid var(--navy);background:#faf7f1;padding:10px;box-shadow:7px 7px 0 rgba(22,38,63,.22)}
   .color-stage .cs-line{width:100%;height:auto;display:block}
   .color-stage .cs-color{position:absolute;top:10px;left:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:cover;display:block;clip-path:inset(0 100% 0 0)}
   .color-stage .cs-tag{position:absolute;top:20px;left:20px;z-index:2;background:var(--red);color:#fff;font-family:"Oswald",sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;transform:rotate(-2deg);box-shadow:3px 3px 0 rgba(0,0,0,.3)}
-  .color-stage .cs-pct{position:absolute;right:20px;bottom:20px;z-index:2;background:var(--navy-deep);color:#ffe9a8;font-family:"Oswald",monospace;font-size:12.5px;padding:6px 10px}
-  .color-cap{max-width:62ch;margin:14px auto 0;text-align:center;font-size:15.5px;line-height:1.65;color:#2b2b2b}
+  .color-stage .cs-pct{position:absolute;right:20px;bottom:20px;z-index:2;background:var(--navy-deep);color:#f5ddba;font-family:"Oswald",monospace;font-size:12.5px;padding:6px 10px}
+  .color-cap{max-width:62ch;margin:14px auto 0;text-align:center;font-size:15.5px;line-height:1.65;color:#232833}
   @media (prefers-reduced-motion:reduce){
     .shackles .sc,.rail-figure .inmate-bars,#st-fill{transition:none}
     .cameo-stage.play .cameo-photo{animation:none;transform:rotate(-2deg)}
@@ -1339,7 +1339,7 @@
          escalates with the level. It covers nothing.
      (6) The bathroom archive page and the stained-glass medallion get the same scroll color-in
          treatment as the statue page (colored versions generated from the real pages). */
-  .rail-cap-bar{flex:none;background:#0d1626;color:#ffe9a8;font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.13em;text-transform:uppercase;text-align:center;padding:7px 4px;border-bottom:2px solid var(--red)}
+  .rail-cap-bar{flex:none;background:#0d1626;color:#f5ddba;font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.13em;text-transform:uppercase;text-align:center;padding:7px 4px;border-bottom:2px solid var(--red)}
   .rail-figure .rail-cap{display:none!important}
   .rail-figure{height:262px}
   .tear-res{flex:none;background:var(--navy-deep);padding:2px 12px 10px;text-align:center}
@@ -1372,7 +1372,7 @@
     .cameo-photo{width:min(330px,96%)}
   }
   /* --- LIBRARY CARD: knee plate shown whole, never cropped --- */
-  .ex-card img.ex-img.whole{object-fit:contain;background:#f3ead3}
+  .ex-card img.ex-img.whole{object-fit:contain;background:#eae5da}
   @media (prefers-reduced-motion:reduce){
     .tear-drop{animation:none;display:none!important}
     .tear-liquid{transition:none}
@@ -1415,12 +1415,12 @@
   /* --- MASTER SCOREBOARD: his record + the administration's, one board --- */
   .score-head{background:var(--navy-deep);color:var(--cream);text-align:center;padding:20px 16px 4px;border-top:6px solid var(--red)}
   .score-head .sh-t{font-family:"Alfa Slab One",serif;font-size:clamp(22px,4.4vw,36px);text-transform:uppercase;color:#fff;letter-spacing:.02em;line-height:1.15}
-  .score-head .sh-t em{font-style:normal;color:#f0b1b1}
-  .score-head .sh-sub{font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#cbbf9d;margin-top:7px;line-height:1.6}
+  .score-head .sh-t em{font-style:normal;color:#f2c9ae}
+  .score-head .sh-sub{font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#cfc8b4;margin-top:7px;line-height:1.6}
   .statband{grid-template-columns:repeat(4,1fr)}
   .stat-src{display:block;font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#8fa3bd;margin-top:7px;line-height:1.5}
-  .updated-line{text-align:center;background:var(--navy-deep);color:#cbbf9d;font-family:"Oswald",sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:2px 16px 16px}
-  .updated-line b{color:#ffe9a8}
+  .updated-line{text-align:center;background:var(--navy-deep);color:#cfc8b4;font-family:"Oswald",sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:2px 16px 16px}
+  .updated-line b{color:#f5ddba}
   @media (max-width:860px){.statband{grid-template-columns:repeat(2,1fr)}}
 
   /* --- THIS WEEK IN THE RECORD: dated strip on Main --- */
@@ -1429,7 +1429,7 @@
   .week-item:nth-child(2){border-top-color:var(--gold)}
   .week-item .w-date{font-family:"Oswald",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
   .week-item h3{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:18.5px;line-height:1.3;margin:6px 0 7px;color:var(--navy)}
-  .week-item p{margin:0;font-size:16.5px;line-height:1.65;color:#2b2b2b}
+  .week-item p{margin:0;font-size:16.5px;line-height:1.65;color:#232833}
   .week-item a{font-family:"Oswald",sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
   @media (max-width:860px){.week-list{grid-template-columns:1fr}}
 
@@ -1443,26 +1443,26 @@
   .ledger-card{padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
   .ledger-card.hide{display:none}
   .lc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-  .lc-meta{font-family:"Oswald",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6b5d3f;line-height:1.6}
+  .lc-meta{font-family:"Oswald",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6a707c;line-height:1.6}
   .lc-meta b{color:var(--navy);font-size:13.5px}
-  .lc-stamp{flex:none;font-family:"Alfa Slab One",serif;font-size:14.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--red);border:3.5px solid var(--red);padding:5px 11px;transform:rotate(3deg);background:rgba(246,239,219,.75);white-space:nowrap}
+  .lc-stamp{flex:none;font-family:"Alfa Slab One",serif;font-size:14.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--red);border:3.5px solid var(--red);padding:5px 11px;transform:rotate(3deg);background:rgba(241,238,232,.75);white-space:nowrap}
   .lc-stamp.navy{color:var(--navy);border-color:var(--navy)}
   .lc-claim{font-family:"Oswald",sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,24px);line-height:1.35;color:var(--navy);margin:0}
-  .lc-repeat{display:inline-block;align-self:flex-start;background:var(--navy-deep);color:#ffe9a8;font-family:"Oswald",sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px}
-  .lc-record{border-top:2px solid var(--cream-2);padding-top:11px;font-size:17px;line-height:1.65;color:#2b2b2b;margin:0}
+  .lc-repeat{display:inline-block;align-self:flex-start;background:var(--navy-deep);color:#f5ddba;font-family:"Oswald",sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px}
+  .lc-record{border-top:2px solid var(--cream-2);padding-top:11px;font-size:17px;line-height:1.65;color:#232833;margin:0}
   .lc-record b{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--red);display:block;margin-bottom:4px}
   .lc-src{font-size:13.5px;color:#555;margin-top:auto}
   .lc-src a{color:var(--navy);text-decoration:underline}
   .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--navy);margin-top:2px}
-  .cv-col{padding:13px 15px;font-size:16px;line-height:1.6;color:#2b2b2b}
+  .cv-col{padding:13px 15px;font-size:16px;line-height:1.6;color:#232833}
   .cv-col h4{font-family:"Oswald",sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
   .cv-col p{margin:0}
-  .cv-claimed{background:rgba(185,31,36,.07);border-right:2px solid var(--navy)}
+  .cv-claimed{background:rgba(217,106,53,.07);border-right:2px solid var(--navy)}
   .cv-claimed h4{color:var(--red)}
   .cv-verified{background:rgba(46,94,53,.09)}
   .cv-verified h4{color:#2e5e35}
   .ledger-empty{text-align:center;font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--red);padding:26px;border:2px dashed var(--red);display:none}
-  .ledger-count{text-align:center;font-family:"Oswald",sans-serif;font-size:13.5px;letter-spacing:.06em;color:#6b5d3f;margin:12px 0 0}
+  .ledger-count{text-align:center;font-family:"Oswald",sans-serif;font-size:13.5px;letter-spacing:.06em;color:#6a707c;margin:12px 0 0}
   @media (max-width:860px){.ledger-grid,.cv-grid{grid-template-columns:1fr}.cv-claimed{border-right:0;border-bottom:2px solid var(--navy)}}
 
   /* --- HUMAN COST LEDGER (Wars & Law) --- */
@@ -1470,11 +1470,11 @@
   .cost-entry{display:grid;grid-template-columns:170px 1fr;gap:0;overflow:hidden}
   .cost-date{background:var(--navy-deep);color:var(--cream);padding:20px 16px;display:flex;flex-direction:column;gap:7px}
   .cost-date .cd-d{font-family:"Alfa Slab One",serif;font-size:19px;color:#fff;line-height:1.2}
-  .cost-date .cd-w{font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#cbbf9d;line-height:1.6}
+  .cost-date .cd-w{font-family:"Oswald",sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#cfc8b4;line-height:1.6}
   .cost-body{padding:20px 22px}
   .cost-body h3{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:19.5px;line-height:1.3;margin:0 0 8px;color:var(--navy)}
-  .cost-body p{margin:0 0 9px;font-size:17px;line-height:1.68;color:#2b2b2b}
-  .cost-body .resp{border-left:6px solid var(--gold);background:rgba(201,168,106,.14);padding:10px 14px;font-size:16px;line-height:1.65;color:#2b2b2b;margin:10px 0 0}
+  .cost-body p{margin:0 0 9px;font-size:17px;line-height:1.68;color:#232833}
+  .cost-body .resp{border-left:6px solid var(--gold);background:rgba(201,141,84,.14);padding:10px 14px;font-size:16px;line-height:1.65;color:#232833;margin:10px 0 0}
   .cost-body .resp b{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:12px;color:#7a5c14;display:block;margin-bottom:3px}
   @media (max-width:860px){.cost-entry{grid-template-columns:1fr}.cost-date{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:13px 16px}}
 
@@ -1486,20 +1486,20 @@
   .rearrest-box{max-width:900px;margin:26px auto 0;border:4px solid var(--red);background:var(--navy-deep);color:var(--cream);padding:26px 28px;text-align:center}
   .rearrest-box .rb-num{font-family:"Alfa Slab One",serif;font-size:clamp(44px,7vw,72px);color:#fff;line-height:1}
   .rearrest-box .rb-num em{font-style:normal;color:var(--red-bright)}
-  .rearrest-box h3{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:20px;color:#ffe9a8;margin:10px 0 8px}
-  .rearrest-box p{margin:0 auto;font-size:16.5px;line-height:1.7;color:#e6dcbf;max-width:64ch}
+  .rearrest-box h3{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:20px;color:#f5ddba;margin:10px 0 8px}
+  .rearrest-box p{margin:0 auto;font-size:16.5px;line-height:1.7;color:#ddd6c6;max-width:64ch}
   .rearrest-box .src{color:#a99e7d;margin-top:10px}
-  .rearrest-box .src a{color:#f0b1b1}
+  .rearrest-box .src a{color:#f2c9ae}
 
   /* --- HOW WE VERIFY + LAST UPDATED (Library) --- */
   .verify-box{max-width:900px;margin:0 auto;border:3px solid var(--navy);background:var(--paper);padding:26px 28px}
   .verify-box h3{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:19px;color:var(--navy);margin:22px 0 8px}
   .verify-box h3:first-of-type{margin-top:4px}
-  .verify-box p,.verify-box li{font-size:17px;line-height:1.7;color:#2b2b2b}
+  .verify-box p,.verify-box li{font-size:17px;line-height:1.7;color:#232833}
   .verify-box ul{margin:6px 0 0;padding-left:22px}
   .verify-box li{margin-bottom:9px}
-  .updated-stamp{display:inline-block;font-family:"Alfa Slab One",serif;color:var(--navy);border:4px solid var(--navy);padding:8px 20px;font-size:clamp(17px,3vw,23px);letter-spacing:.04em;transform:rotate(-2deg);text-transform:uppercase;background:rgba(246,239,219,.8);box-shadow:inset 0 0 0 2px rgba(22,38,63,.2)}
-  .ex-meta{display:block;font-family:"Oswald",sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#f0b1b1;margin-top:2px}
+  .updated-stamp{display:inline-block;font-family:"Alfa Slab One",serif;color:var(--navy);border:4px solid var(--navy);padding:8px 20px;font-size:clamp(17px,3vw,23px);letter-spacing:.04em;transform:rotate(-2deg);text-transform:uppercase;background:rgba(241,238,232,.8);box-shadow:inset 0 0 0 2px rgba(22,38,63,.2)}
+  .ex-meta{display:block;font-family:"Oswald",sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#f2c9ae;margin-top:2px}
 
   /* ============ SEARCH-TRENDS PACK: fact boxes, pardon Q&A, Epstein files, no-photo wall cards ============ */
   #pardons-h{white-space:normal;font-size:clamp(24px,3.6vw,40px)}
@@ -1507,57 +1507,57 @@
   .fact-item{background:var(--paper);border:2px solid var(--navy);border-top:8px solid var(--gold);padding:18px 20px}
   .fact-item .f-k{font-family:"Oswald",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
   .fact-item .f-v{font-family:"Alfa Slab One",serif;font-size:clamp(24px,3.4vw,34px);color:var(--navy);line-height:1.15;margin:6px 0 6px}
-  .fact-item p{margin:0;font-size:16.5px;line-height:1.6;color:#2b2b2b}
+  .fact-item p{margin:0;font-size:16.5px;line-height:1.6;color:#232833}
   .fact-item .src{margin-top:8px;display:block}
   @media (max-width:860px){.factbox{grid-template-columns:1fr}}
   .pardon-qa{max-width:900px;margin:26px auto 0;display:flex;flex-direction:column;gap:12px}
   .pardon-qa .pq{background:var(--paper);border:2px solid var(--navy);padding:18px 20px}
   .pardon-qa h3{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:19px;margin:0 0 6px;color:var(--navy)}
-  .pardon-qa p{margin:0;font-size:17px;line-height:1.65;color:#2b2b2b}
-  .pwall-card .pw-photos.pw-nophoto{display:flex;align-items:center;justify-content:center;background:var(--navy-deep);color:#ffe9a8}
+  .pardon-qa p{margin:0;font-size:17px;line-height:1.65;color:#232833}
+  .pwall-card .pw-photos.pw-nophoto{display:flex;align-items:center;justify-content:center;background:var(--navy-deep);color:#f5ddba}
   .pw-nophoto span{font-family:"Alfa Slab One",serif;font-size:19px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:14px;line-height:1.4}
   .epstein-box{max-width:900px;margin:0 auto;border:3px solid var(--navy);background:var(--paper);padding:26px 28px}
   .epstein-box h3{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:19px;color:var(--navy);margin:22px 0 8px}
   .epstein-box h3:first-of-type{margin-top:4px}
-  .epstein-box p,.epstein-box li{font-size:17px;line-height:1.7;color:#2b2b2b}
+  .epstein-box p,.epstein-box li{font-size:17px;line-height:1.7;color:#232833}
   .epstein-box ul{margin:6px 0 0;padding-left:22px}
   .epstein-box li{margin-bottom:9px}
 
   /* ============ THE WATCHLIST: forward-looking, predictions labelled as predictions ============ */
   .watch-banner{border:4px solid var(--red);background:var(--navy-deep);color:var(--cream);padding:24px 26px;text-align:center;box-shadow:7px 7px 0 rgba(22,38,63,.22)}
   .watch-banner .wb-t{font-family:"Alfa Slab One",serif;font-size:clamp(22px,4.4vw,36px);text-transform:uppercase;color:#fff;line-height:1.2;letter-spacing:.02em}
-  .watch-banner .wb-t em{font-style:normal;color:#f0b1b1}
-  .watch-banner p{margin:12px auto 0;max-width:74ch;font-size:17px;line-height:1.7;color:#e6dcbf}
-  .watch-banner p b{color:#ffe9a8}
+  .watch-banner .wb-t em{font-style:normal;color:#f2c9ae}
+  .watch-banner p{margin:12px auto 0;max-width:74ch;font-size:17px;line-height:1.7;color:#ddd6c6}
+  .watch-banner p b{color:#f5ddba}
   .watch-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
   .watch-card{padding:24px 24px 20px;display:flex;flex-direction:column;gap:11px;overflow:hidden}
   .watch-card.wide{grid-column:1/-1}
   .wc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-  .wc-topic{font-family:"Oswald",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6b5d3f;line-height:1.6}
+  .wc-topic{font-family:"Oswald",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6a707c;line-height:1.6}
   .wc-topic b{color:var(--navy);font-size:13.5px}
   .wc-pill{flex:none;font-family:"Oswald",sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--navy);padding:6px 11px;white-space:nowrap}
   .wc-pill.hot{background:var(--red)}
-  .wc-pill.open{background:#8a6d2f}
+  .wc-pill.open{background:#9a6a34}
   .watch-card h3{font-family:"Alfa Slab One",serif;font-weight:400;text-transform:uppercase;font-size:clamp(21px,3vw,27px);line-height:1.2;color:var(--navy);margin:0}
   .wc-block{border-top:2px solid var(--cream-2);padding-top:10px}
   .wc-block h4{font-family:"Oswald",sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 5px;color:var(--red)}
   .wc-block.trig h4{color:var(--navy)}
-  .wc-block p{margin:0;font-size:17px;line-height:1.68;color:#2b2b2b}
+  .wc-block p{margin:0;font-size:17px;line-height:1.68;color:#232833}
   .wc-status{margin-top:auto;border-top:3px solid var(--navy);padding-top:11px;font-family:"Oswald",sans-serif;font-size:14.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);line-height:1.6}
   .wc-status b{color:var(--red)}
   .wc-src{font-size:13.5px;color:#555}
   .wc-src a{color:var(--navy);text-decoration:underline}
   .short-watch{max-width:980px;margin:26px auto 0;border:3px dashed var(--navy);background:var(--paper);padding:22px 24px}
   .short-watch h3{font-family:"Alfa Slab One",serif;font-weight:400;text-transform:uppercase;color:var(--navy);margin:0 0 10px;font-size:20px}
-  .short-watch p{font-size:16.5px;line-height:1.7;color:#2b2b2b;margin:0 0 10px}
+  .short-watch p{font-size:16.5px;line-height:1.7;color:#232833;margin:0 0 10px}
   .short-watch p:last-child{margin-bottom:0}
   .short-watch .badge{margin-left:6px}
   @media (max-width:860px){.watch-grid{grid-template-columns:1fr}}
 
   /* ============ BREAKING NEWS: top bar, home strip, news & memes page ============ */
   nav.main a.nav-breaking{background:#fff;color:var(--red-dark);box-shadow:inset 0 0 0 2px #fff}
-  nav.main a.nav-breaking:hover{background:var(--navy-deep);color:#ffe9a8}
-  nav.main a.nav-breaking.active{background:var(--navy-deep);color:#ffe9a8}
+  nav.main a.nav-breaking:hover{background:var(--navy-deep);color:#f5ddba}
+  nav.main a.nav-breaking.active{background:var(--navy-deep);color:#f5ddba}
   .bb-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:7px;animation:bbPulse 1.6s ease-in-out infinite;vertical-align:1px}
   @keyframes bbPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
   .breaking-bar{background:var(--navy-deep);color:var(--cream);border-bottom:5px solid var(--gold)}
@@ -1565,39 +1565,39 @@
   .bb-label{flex:none;font-family:"Alfa Slab One",serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--red);padding:9px 13px 8px;transform:rotate(-1.2deg);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
   .bb-links{display:flex;flex-wrap:wrap;gap:6px 22px;flex:1;min-width:min(520px,100%)}
   .bb-links a{font-family:"Oswald",sans-serif;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--cream);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-  .bb-links a:hover{color:#ffe9a8;border-bottom-color:var(--red-bright)}
-  .bb-links a b{color:#f0b1b1;font-weight:700}
-  .bb-all{flex:none;font-family:"Oswald",sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-deep);background:#ffe9a8;text-decoration:none;padding:12px 16px;min-height:44px;display:inline-flex;align-items:center}
+  .bb-links a:hover{color:#f5ddba;border-bottom-color:var(--red-bright)}
+  .bb-links a b{color:#f2c9ae;font-weight:700}
+  .bb-all{flex:none;font-family:"Oswald",sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-deep);background:#f5ddba;text-decoration:none;padding:12px 16px;min-height:44px;display:inline-flex;align-items:center}
   .bb-all:hover{background:#fff}
   .breaking-strip{padding-top:30px}
   .bs-more{text-align:center;margin-top:20px}
   /* news page */
-  .news-updated{text-align:center;font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6b5d3f;margin:-12px auto 26px}
+  .news-updated{text-align:center;font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6a707c;margin:-12px auto 26px}
   .news-updated b{color:var(--red)}
   .news-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .news-card{background:var(--paper);border:2px solid var(--navy);border-top:8px solid var(--red);padding:20px 22px;display:flex;flex-direction:column;gap:9px}
   .news-card:nth-child(even){border-top-color:var(--navy)}
   .news-card.lead{grid-column:1/-1;border-top-color:var(--red);background:var(--navy-deep);color:var(--cream)}
   .news-card.lead h3{color:#fff;font-size:clamp(24px,3.6vw,34px)}
-  .news-card.lead p{color:#e6dcbf}
-  .news-card.lead .nc-date{color:#f0b1b1}
-  .news-card.lead a{color:#ffe9a8}
+  .news-card.lead p{color:#ddd6c6}
+  .news-card.lead .nc-date{color:#f2c9ae}
+  .news-card.lead a{color:#f5ddba}
   .nc-date{font-family:"Oswald",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
   .news-card h3{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;font-size:20px;line-height:1.3;margin:0;color:var(--navy)}
-  .news-card p{margin:0;font-size:17px;line-height:1.65;color:#2b2b2b;flex:1}
+  .news-card p{margin:0;font-size:17px;line-height:1.65;color:#232833;flex:1}
   .news-card a{font-family:"Oswald",sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
   .news-card .src{margin-top:2px}
   /* memes */
   .meme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .meme-card{margin:0;border:2px solid var(--navy);background:#fffdf6;padding:10px;display:flex;flex-direction:column}
-  .meme-card img{width:100%;height:250px;object-fit:cover;object-position:top center;display:block;border:1px solid #d8cba6;background:var(--cream-2)}
+  .meme-card{margin:0;border:2px solid var(--navy);background:#faf7f1;padding:10px;display:flex;flex-direction:column}
+  .meme-card img{width:100%;height:250px;object-fit:cover;object-position:top center;display:block;border:1px solid #d9d2c2;background:var(--cream-2)}
   .meme-card img.contain{object-fit:contain}
   .meme-card figcaption{padding:13px 6px 8px;display:flex;flex-direction:column;gap:7px;flex:1}
   .meme-tag{align-self:flex-start;font-family:"Oswald",sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--red);padding:4px 9px}
   .meme-tag.navy{background:var(--navy)}
-  .meme-tag.gold{background:#8a6d2f}
+  .meme-tag.gold{background:#9a6a34}
   .meme-card figcaption b{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:17.5px;line-height:1.3;color:var(--navy)}
-  .meme-card figcaption span{font-size:15.5px;line-height:1.6;color:#2b2b2b}
+  .meme-card figcaption span{font-size:15.5px;line-height:1.6;color:#232833}
   .meme-note{max-width:72ch;margin:18px auto 0;text-align:center;font-size:15.5px;line-height:1.65;color:#444;font-style:italic}
   @media (max-width:860px){
     .news-grid,.meme-grid{grid-template-columns:1fr}
@@ -1695,7 +1695,7 @@
   .cell-door{position:absolute;inset:0;z-index:5;transform:translateX(-108%);background:repeating-linear-gradient(180deg,transparent 0 44px,rgba(18,25,36,.96) 44px 53px),repeating-linear-gradient(90deg,#2b3543 0 11px,#4a5a70 11px 14px,transparent 14px 44px);border-right:12px solid #1c242f;box-shadow:inset 0 0 0 3px rgba(0,0,0,.3)}
   .cell-door .cd-lock{position:absolute;right:15px;top:50%;width:25px;height:33px;margin-top:-16px;background:#151d28;border:2px solid #71808f;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
   .cell-door .cd-lock::after{content:"";position:absolute;left:50%;top:8px;width:7px;height:7px;margin-left:-4px;border-radius:50%;background:var(--gold);box-shadow:0 9px 0 -1px var(--gold)}
-  .scene-cap{position:absolute;left:0;right:0;bottom:0;z-index:6;background:rgba(13,22,38,.94);color:#ffe9a8;font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.13em;text-transform:uppercase;text-align:center;padding:6px 4px;border-top:2px solid var(--red)}
+  .scene-cap{position:absolute;left:0;right:0;bottom:0;z-index:6;background:rgba(13,22,38,.94);color:#f5ddba;font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.13em;text-transform:uppercase;text-align:center;padding:6px 4px;border-top:2px solid var(--red)}
   .rail-figure.slam{animation:doorSlam .38s ease-out}
   @keyframes doorSlam{0%{transform:translateX(0)}18%{transform:translateX(-5px)}38%{transform:translateX(4px)}58%{transform:translateX(-3px)}78%{transform:translateX(2px)}100%{transform:translateX(0)}}
   @media (max-width:860px){
@@ -1781,7 +1781,7 @@
   .fig-burst{position:absolute;z-index:7;color:var(--gold);font-size:16px;pointer-events:none;transform:translate(-50%,-50%);animation:figBurst .6s ease-out forwards;text-shadow:0 1px 0 rgba(0,0,0,.35)}
   @keyframes figBurst{from{opacity:1;scale:.5}to{opacity:0;translate:0 -34px;scale:1.5;rotate:50deg}}
   /* the track is a chain now, not a checklist */
-  .shackle-track{background:linear-gradient(180deg,#f8f1da,#eee1bd)}
+  .shackle-track{background:linear-gradient(180deg,#f1eee8,#eee1bd)}
   #st-fill,.st-stages{display:none!important}
   .chain-strip{position:absolute;left:50%;top:8px;bottom:8px;width:28px;transform:translateX(-50%);background-image:radial-gradient(ellipse 13px 19px at 50% 50%,transparent 55%,rgba(22,38,63,.30) 59%,rgba(22,38,63,.30) 76%,transparent 79%);background-size:28px 36px;background-repeat:repeat-y}
   .chain-strip.lit{background-image:radial-gradient(ellipse 13px 19px at 50% 50%,transparent 51%,#7d8ea3 56%,#2b3543 74%,transparent 78%)}
@@ -1812,10 +1812,10 @@
      rattle once he is locked, and a squash-and-stretch reaction when
      tapped. The stage is square because the frames are square. */
   #inmate{position:fixed;right:0;top:var(--navh,72px);bottom:auto;width:212px;height:auto;z-index:140;display:flex;flex-direction:column;background:var(--navy-deep);border-left:3px solid var(--navy);border-bottom:3px solid var(--navy);box-shadow:-6px 6px 18px rgba(10,18,32,.3);pointer-events:none;filter:none}
-  .rail-stage{position:relative;flex:none;width:100%;aspect-ratio:1/1;background:#f3ead3;overflow:hidden;cursor:pointer;pointer-events:auto}
+  .rail-stage{position:relative;flex:none;width:100%;aspect-ratio:1/1;background:#eae5da;overflow:hidden;cursor:pointer;pointer-events:auto}
   #rail-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .rail-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--navy-deep);padding:8px 12px 9px;border-top:3px solid var(--red)}
-  .rail-foot-name{font-family:"Oswald",sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#f0b1b1;white-space:nowrap}
+  .rail-foot-name{font-family:"Oswald",sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#f2c9ae;white-space:nowrap}
   .rail-foot b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
   .shackle-track,.tear-res,.tear-glass{display:none!important}
   @media (max-width:860px){
@@ -1858,7 +1858,7 @@
   #toTop{width:44px;height:44px;font-size:10px}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   /* music control in the bar */
-  #tb-song{flex:none;display:flex;align-items:center;gap:7px;background:var(--red);color:#fff;border:2px solid #f2e8d0;font-family:"Oswald",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .15s,background .15s}
+  #tb-song{flex:none;display:flex;align-items:center;gap:7px;background:var(--red);color:#fff;border:2px solid #eae5da;font-family:"Oswald",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .15s,background .15s}
   #tb-song:hover{background:var(--red-bright)}
   #tb-song:active{transform:translateY(2px);box-shadow:none}
   #tb-song .tb-notes{font-size:15px;line-height:1;display:inline-block}
@@ -1927,18 +1927,18 @@
 /* ============================================================
    THE MORNING EDITION: redesign layer (approved mockup, 2026-12-19)
    Design only. Content, hooks and machinery below are untouched.
-   Palette per mockup: red #8f161b, navy #14213d, cream #f6efdb.
+   Palette per mockup: red #c2521e, navy #141821, cream #f1eee8.
    ============================================================ */
-  :root{ --rd-red:#8f161b; --rd-red-bright:#b91c22; --rd-navy:#14213d; --rd-navy-2:#0e1830;
-         --rd-cream:#f6efdb; --rd-cream-2:#efe6c8; --rd-paper:#fbf7e9; --rd-ink:#1a1710;
-         --rd-muted:#6b6350; --rd-gold:#f0b429; }
+  :root{ --rd-red:#c2521e; --rd-red-bright:#d96a35; --rd-navy:#141821; --rd-navy-2:#0d1017;
+         --rd-cream:#f1eee8; --rd-cream-2:#e7e1d3; --rd-paper:#faf7f1; --rd-ink:#141821;
+         --rd-muted:#6a707c; --rd-gold:#d98a3a; }
 
   /* Chain link scroll progress: navy track + pct, #progress becomes the links */
   #rd-chain-track{position:fixed;top:0;left:0;right:0;height:12px;background:var(--rd-navy-2);
     z-index:199;display:flex;align-items:center;justify-content:flex-end;padding:0 6px;overflow:hidden}
   #rd-chain-pct{font-family:"Oswald",sans-serif;font-size:9px;letter-spacing:.14em;font-weight:600;color:var(--rd-cream)}
-  #progress{height:12px;background:repeating-linear-gradient(90deg,var(--rd-red-bright) 0 15px, rgba(14,24,48,0) 15px 21px);
-    box-shadow:none;border-bottom:1px solid rgba(246,239,219,.35)}
+  #progress{height:12px;background:repeating-linear-gradient(90deg,var(--rd-red-bright) 0 15px, rgba(13,16,23,0) 15px 21px);
+    box-shadow:none;border-bottom:1px solid rgba(241,238,232,.35)}
 
   /* ============ FIX PASS: the shared top bar (defect 4) ============
      One bar on every page: medallion + short title, then every
@@ -1952,7 +1952,7 @@
   .rd-bar-inner{max-width:1240px;margin:0 auto;display:flex;align-items:stretch;
     padding:0 clamp(8px,2vw,20px)}
   .rd-bar-brand{flex:0 0 auto;display:flex;align-items:center;gap:9px;text-decoration:none;
-    padding:6px 12px 6px 2px;border-right:1px solid rgba(246,239,219,.25)}
+    padding:6px 12px 6px 2px;border-right:1px solid rgba(241,238,232,.25)}
   .rd-bar-brand .rd-medallion{width:34px;height:34px;flex:0 0 auto}
   .rd-bar-name{font-family:"Alfa Slab One",serif;font-size:15px;line-height:1;
     color:var(--rd-cream);letter-spacing:.02em;white-space:nowrap}
@@ -1963,7 +1963,7 @@
   .topbar.rd-bar nav.main::-webkit-scrollbar{display:none}
   .topbar.rd-bar nav.main a{flex:none;font-size:12.5px;letter-spacing:.09em;
     padding:8px 9px;min-height:38px;color:var(--rd-cream);border-radius:3px}
-  .topbar.rd-bar nav.main a:hover{background:rgba(246,239,219,.14)}
+  .topbar.rd-bar nav.main a:hover{background:rgba(241,238,232,.14)}
   .topbar.rd-bar nav.main a.active{background:var(--rd-red);color:#fff}
   .topbar.rd-bar nav.main a.active::after{background:var(--rd-gold)}
   .topbar.rd-bar nav.main .rd-sep{flex:none;color:var(--rd-gold);font-size:10px;padding:0 2px}
@@ -1982,7 +1982,7 @@
   .rd-mast-main{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,26px);
     padding:14px 0 6px;flex-wrap:wrap}
   .rd-mast-main .rd-medallion{width:clamp(64px,10vw,96px);height:clamp(64px,10vw,96px);flex:0 0 auto;
-    filter:drop-shadow(0 4px 0 rgba(143,22,27,.18))}
+    filter:drop-shadow(0 4px 0 rgba(194,82,30,.18))}
   .rd-mast-title{font-family:"Alfa Slab One",serif;font-weight:400;color:var(--rd-navy);
     font-size:clamp(34px,8.6vw,84px);line-height:.98;letter-spacing:.005em;text-transform:uppercase}
   .rd-mast-title em{font-style:normal;color:var(--rd-red)}
@@ -1998,10 +1998,10 @@
 
   /* Receipts Wire ticker */
   .rd-ticker{background:var(--rd-red);color:var(--rd-cream);overflow:hidden;display:flex;align-items:stretch;
-    border-top:2px solid #6d0f13;border-bottom:2px solid #6d0f13}
+    border-top:2px solid #8f3a12;border-bottom:2px solid #8f3a12}
   .rd-ticker-label{flex:0 0 auto;background:var(--rd-navy);color:#fff;font-family:"Oswald",sans-serif;font-weight:700;
     letter-spacing:.16em;font-size:12px;text-transform:uppercase;display:flex;align-items:center;padding:10px 14px;gap:8px;z-index:2}
-  .rd-dot{width:8px;height:8px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 4px rgba(255,90,90,.22);animation:rd-pulse 1.6s infinite}
+  .rd-dot{width:8px;height:8px;border-radius:50%;background:#d96a35;box-shadow:0 0 0 4px rgba(255,90,90,.22);animation:rd-pulse 1.6s infinite}
   @keyframes rd-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
   .rd-ticker-track{overflow:hidden;flex:1;display:flex;align-items:center}
   .rd-ticker-move{display:flex;white-space:nowrap;will-change:transform;animation:rd-ticker 28s linear infinite;
@@ -2012,7 +2012,7 @@
   @keyframes rd-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* Front page photograph: plate frame inside the hero photo panel */
-  .hero-photo{box-shadow:inset 0 0 0 3px rgba(246,239,219,.9), inset 0 0 0 6px rgba(20,33,61,.85), inset 0 0 90px rgba(10,18,32,.45)}
+  .hero-photo{box-shadow:inset 0 0 0 3px rgba(241,238,232,.9), inset 0 0 0 6px rgba(20,24,33,.85), inset 0 0 90px rgba(10,18,32,.45)}
 
   /* The Daily Update as the lead story: offset press shadow + lead tag.
      Only the section's outer box is styled; its inner markup is untouched. */
@@ -2034,7 +2034,7 @@
   .rd-stamp{position:absolute;top:14px;right:14px;font-family:"Oswald",sans-serif;font-weight:700;
     letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--rd-red);
     border:3px solid var(--rd-red);border-radius:4px;padding:7px 10px;text-align:center;line-height:1.2;
-    transform:rotate(-9deg);background:rgba(143,22,27,.04);pointer-events:none;max-width:46%}
+    transform:rotate(-9deg);background:rgba(194,82,30,.04);pointer-events:none;max-width:46%}
   .rd-stamp.pre{opacity:0;transform:rotate(-9deg) scale(2.4)}
   .rd-stamp.landed{opacity:1;transform:rotate(-9deg) scale(1)}
   @media (max-width:640px){
@@ -2057,16 +2057,16 @@ html,body{overflow-x:clip}
    NX SHELL: the approved redesign (mockup v5, approved
    2026-12-21). Combo navigation, one shared destination list,
    footer Site Index, thin progress thread. Vintage identity:
-   red #8f161b, navy, cream #f6efdb; Alfa Slab One / Oswald /
+   red #c2521e, navy, cream #f1eee8; Alfa Slab One / Oswald /
    Lora (the site's own families; none added).
    ============================================================ */
-  :root{ --nx-red:#8f161b; --nx-red2:#b91c22; --nx-navy:#14213d; --nx-navy2:#0d1730;
-         --nx-cream:#f6efdb; --nx-paper:#fdfaf0; --nx-ink:#1a1710; --nx-soft:#454033;
-         --nx-muted:#6f6753; --nx-gold:#c9a86a; --nx-line:#ddd2ab; }
+  :root{ --nx-red:#c2521e; --nx-red2:#d96a35; --nx-navy:#141821; --nx-navy2:#0d1017;
+         --nx-cream:#f1eee8; --nx-paper:#faf7f1; --nx-ink:#141821; --nx-soft:#3a3f47;
+         --nx-muted:#6a707c; --nx-gold:#c98d54; --nx-line:#d9d2c2; }
 
   /* thin gold-to-red progress thread at the very top */
   .nx-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:210;
-    background:rgba(20,33,61,.18);pointer-events:none}
+    background:rgba(20,24,33,.18);pointer-events:none}
   .nx-progress i{display:block;height:100%;width:0%;
     background:linear-gradient(90deg,var(--nx-gold),var(--nx-red2))}
 
@@ -2084,9 +2084,9 @@ html,body{overflow-x:clip}
   .nx-wordmark{line-height:.95}
   .nx-wordmark b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:19px;letter-spacing:.02em;
     text-transform:uppercase;display:block;white-space:nowrap;color:var(--nx-cream)}
-  .nx-wordmark b span{color:#ff8a8a}
+  .nx-wordmark b span{color:#f0a97e}
   .nx-wordmark small{font-family:"Oswald",sans-serif;letter-spacing:.28em;font-size:9.5px;
-    text-transform:uppercase;color:rgba(246,239,219,.75);display:block;margin-top:3px}
+    text-transform:uppercase;color:rgba(241,238,232,.75);display:block;margin-top:3px}
   .nx-top-links{display:flex;gap:2px;margin-left:10px}
   .nx-top-links a{font-family:"Oswald",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.08em;
     text-transform:uppercase;color:var(--nx-cream);text-decoration:none;padding:10px 9px;white-space:nowrap}
@@ -2094,7 +2094,7 @@ html,body{overflow-x:clip}
   .nx-spacer{flex:1}
   a.nx-cta{background:var(--nx-red2);color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;
     font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:11px 14px;
-    border:1px solid #ff9a9a;white-space:nowrap}
+    border:1px solid #f0a97e;white-space:nowrap}
   #menuBtn{background:#fff;color:var(--nx-navy);border:2px solid #fff;font-family:"Oswald",sans-serif;
     font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:10px 14px;
     display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;cursor:pointer}
@@ -2113,11 +2113,11 @@ html,body{overflow-x:clip}
   .nx-nav-grid a:hover,.nx-nav-grid a:focus-visible{background:var(--nx-red);border-color:var(--nx-red)}
   .nx-nav-grid a b{font-family:"Oswald",sans-serif;font-size:16px;letter-spacing:.04em;
     text-transform:uppercase;display:block;color:var(--nx-cream)}
-  .nx-nav-grid a span{font-size:13px;line-height:1.45;color:rgba(246,239,219,.82);display:block;margin-top:4px}
+  .nx-nav-grid a span{font-size:13px;line-height:1.45;color:rgba(241,238,232,.82);display:block;margin-top:4px}
   .nx-nav-grid a em{font-style:normal;font-family:"Oswald",sans-serif;font-size:10px;
     letter-spacing:.18em;color:var(--nx-gold);text-transform:uppercase}
-  .nx-nav-grid a.action{background:var(--nx-red);border-color:#ff9a9a}
-  .nx-nav-grid a.action em{color:#ffd9a8}
+  .nx-nav-grid a.action{background:var(--nx-red);border-color:#f0a97e}
+  .nx-nav-grid a.action em{color:#f5ddba}
   .nx-nav-grid a.nx-here,.nx-sitemap-grid a.nx-here{outline:3px solid var(--nx-gold);outline-offset:-3px}
 
   /* ============ FOOTER with Site Index ============ */
@@ -2185,22 +2185,22 @@ html,body{overflow-x:clip}
   footer{padding-right:0}
 
   /* Breaking line: a static red tag, not a scrolling ticker */
-  .breaking-bar{background:var(--nx-red);border-top:2px solid #6d0f13;border-bottom:2px solid #6d0f13}
+  .breaking-bar{background:var(--nx-red);border-top:2px solid #8f3a12;border-bottom:2px solid #8f3a12}
   .breaking-bar .bb-label{background:#fff;color:var(--nx-red)}
   .breaking-bar .bb-links a{color:var(--nx-cream)}
   .breaking-bar .bb-all{color:var(--nx-navy)}
 
   /* Headline-only supporters beside the lead (BBC / Guardian pattern) */
-  .nx-supporters{border-top:2px solid rgba(246,239,219,.55);margin-top:20px;padding-top:10px}
+  .nx-supporters{border-top:2px solid rgba(241,238,232,.55);margin-top:20px;padding-top:10px}
   .nx-supporters h2{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.2em;
-    text-transform:uppercase;color:rgba(246,239,219,.75);margin:0 0 6px}
+    text-transform:uppercase;color:rgba(241,238,232,.75);margin:0 0 6px}
   .nx-supporters a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;
-    text-decoration:none;padding:9px 0;border-bottom:1px solid rgba(246,239,219,.25)}
+    text-decoration:none;padding:9px 0;border-bottom:1px solid rgba(241,238,232,.25)}
   .nx-supporters a b{font-family:"Oswald",sans-serif;font-size:16.5px;text-transform:uppercase;
     line-height:1.25;color:var(--nx-cream)}
   .nx-supporters a:hover b{color:#ffb3b3}
   .nx-supporters a span{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.1em;
-    text-transform:uppercase;color:#f0b429;white-space:nowrap;font-weight:700}
+    text-transform:uppercase;color:#d98a3a;white-space:nowrap;font-weight:700}
 
   /* ============ SITE INDEX: the full list, visible on the page ============ */
   .nx-sitemap{background:var(--nx-paper);border:2px solid var(--nx-ink);padding:18px;
@@ -2218,7 +2218,7 @@ html,body{overflow-x:clip}
   .nx-sitemap-grid a b{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.05em;
     font-size:15px;display:flex;justify-content:space-between;align-items:center;color:inherit}
   .nx-sitemap-grid a .dsc{font-size:12.5px;line-height:1.45;color:var(--nx-soft);display:block;margin-top:5px}
-  .nx-sitemap-grid a:hover .dsc{color:rgba(246,239,219,.85)}
+  .nx-sitemap-grid a:hover .dsc{color:rgba(241,238,232,.85)}
   .nx-sitemap-grid a.action{background:var(--nx-red);color:#fff;border-color:var(--nx-red)}
   .nx-sitemap-grid a.action .dsc{color:rgba(255,255,255,.88)}
 
@@ -2238,9 +2238,9 @@ html,body{overflow-x:clip}
   .nx-jail-hint{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--nx-navy);
     color:var(--nx-cream);margin:14px 18px 0;padding:10px 14px;font-family:"Oswald",sans-serif;
     font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-  .nx-jail-hint .dot{width:9px;height:9px;border-radius:50%;background:#f0b429;flex:0 0 auto}
-  .nx-jail-hint em{font-style:normal;color:#f0b429}
-  .nx-jail-scrub{height:6px;background:rgba(20,33,61,.14);margin:10px 18px 0}
+  .nx-jail-hint .dot{width:9px;height:9px;border-radius:50%;background:#d98a3a;flex:0 0 auto}
+  .nx-jail-hint em{font-style:normal;color:#d98a3a}
+  .nx-jail-scrub{height:6px;background:rgba(20,24,33,.14);margin:10px 18px 0}
   .nx-jail-scrub i{display:block;height:100%;width:0%;background:var(--nx-red)}
   .nx-jail-track #inmate{position:relative;top:auto;right:auto;bottom:auto;left:auto;
     width:min(440px,92%);height:auto;max-height:none;margin:16px auto 0;z-index:1;
@@ -2280,14 +2280,14 @@ html,body{overflow-x:clip}
     grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
   .nx-newsletter h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:24px;margin:0 0 6px;
     text-transform:uppercase;color:var(--nx-cream)}
-  .nx-newsletter p{margin:0;font-size:14px;line-height:1.6;color:rgba(246,239,219,.85)}
+  .nx-newsletter p{margin:0;font-size:14px;line-height:1.6;color:rgba(241,238,232,.85)}
   .nx-newsletter form{display:flex;gap:8px;flex-wrap:wrap}
   .nx-newsletter input[type=email]{flex:1 1 200px;min-height:50px;padding:12px 14px;font:inherit;
     font-size:15px;border:2px solid var(--nx-cream);background:#fff;color:var(--nx-ink)}
   .nx-newsletter button{background:var(--nx-red2);color:#fff;border:0;min-height:50px;padding:12px 18px;
     font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
     font-size:13px;cursor:pointer}
-  .nx-newsletter .nx-note{flex:1 1 100%;font-size:12.5px;color:rgba(246,239,219,.7);
+  .nx-newsletter .nx-note{flex:1 1 100%;font-size:12.5px;color:rgba(241,238,232,.7);
     font-style:italic;margin:0;min-height:16px}
 
   /* reveal-on-scroll for the new blocks: transform + opacity only */
@@ -2313,6 +2313,7 @@ html,body{overflow-x:clip}
   }
 
 </style>
+<link rel="stylesheet" href="wi-theme.css">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -2323,32 +2324,33 @@ html,body{overflow-x:clip}
 <header class="topbar nx-header" id="nxHeader">
   <div class="nx-header-in">
     <a class="nx-brand" href="#/home" aria-label="Trump for Prison 2028, home"><svg class="rd-medallion" viewBox="0 0 120 120" role="img" aria-label="Medallion mark, a receipt in front of prison bars">
-        <circle cx="60" cy="60" r="56" fill="#f6efdb" stroke="#14213d" stroke-width="3"/>
-        <circle cx="60" cy="60" r="49" fill="none" stroke="#8f161b" stroke-width="1.5" stroke-dasharray="3 4"/>
-        <g stroke="#14213d" stroke-width="5" stroke-linecap="round">
+        <circle cx="60" cy="60" r="56" fill="#f1eee8" stroke="#141821" stroke-width="3"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="#c2521e" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g stroke="#141821" stroke-width="5" stroke-linecap="round">
           <line x1="28" y1="22" x2="28" y2="98"/><line x1="44" y1="18" x2="44" y2="102"/>
           <line x1="76" y1="18" x2="76" y2="102"/><line x1="92" y1="22" x2="92" y2="98"/>
         </g>
-        <path d="M48 32 L72 32 L72 86 L68 82 L64 86 L60 82 L56 86 L52 82 L48 86 Z" fill="#fbf7e9" stroke="#1a1710" stroke-width="2"/>
-        <line x1="53" y1="42" x2="67" y2="42" stroke="#8f161b" stroke-width="2.5"/>
-        <line x1="53" y1="50" x2="67" y2="50" stroke="#1a1710" stroke-width="1.6"/>
-        <line x1="53" y1="57" x2="63" y2="57" stroke="#1a1710" stroke-width="1.6"/>
-        <line x1="53" y1="64" x2="67" y2="64" stroke="#1a1710" stroke-width="1.6"/>
-        <text x="60" y="78" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="9" fill="#8f161b" letter-spacing="1">34</text>
+        <path d="M48 32 L72 32 L72 86 L68 82 L64 86 L60 82 L56 86 L52 82 L48 86 Z" fill="#faf7f1" stroke="#141821" stroke-width="2"/>
+        <line x1="53" y1="42" x2="67" y2="42" stroke="#c2521e" stroke-width="2.5"/>
+        <line x1="53" y1="50" x2="67" y2="50" stroke="#141821" stroke-width="1.6"/>
+        <line x1="53" y1="57" x2="63" y2="57" stroke="#141821" stroke-width="1.6"/>
+        <line x1="53" y1="64" x2="67" y2="64" stroke="#141821" stroke-width="1.6"/>
+        <text x="60" y="78" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="9" fill="#c2521e" letter-spacing="1">34</text>
       </svg><span class="nx-wordmark"><b>Trump <span>for Prison</span> 2028</b><small>The Morning Edition</small></span></a>
     <nav class="nx-top-links" aria-label="Top sections">
       <a href="#/record">The Record</a>
       <a href="/pardons/">Pardons</a>
       <a href="/rap-sheet/">Rap Sheet</a>
-      <a href="/epstein/">Epstein Files</a>
+      <a href="/epstein/">Epstein Files</a>       <a href="/claims/">Claims Ledger</a>       <a href="/books/">Books</a>
     </nav>
     <div class="nx-spacer"></div>
-    <a class="nx-cta" href="/contact-reps/">Take Action &#8594;</a>
+    <a class="nx-cta" href="/contact-reps/">Contact Your Reps &#8594;</a>
     <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navPanel"><span class="nx-bars" aria-hidden="true">&#9776;</span> Sections</button>
   </div>
   <nav id="navPanel" aria-label="All pages">
     <div class="nx-panel-in">
-      <p>Nine pages, plus the Road to Jail on this page &#8212; no scrolling sideways, nothing hidden</p>
+      <input class="wi-panel-filter" id="wi-panel-filter" type="search" placeholder="Find a page..." aria-label="Filter the list of pages">
+      <p>Every destination on the site, in one list. Nothing hidden.</p>
       <div class="nx-nav-grid" id="navGrid"></div>
     </div>
   </nav>
@@ -2370,7 +2372,7 @@ html,body{overflow-x:clip}
         <a href="#/news/news-latest"><b>Dec 4:</b> John Bolton sentenced to six months</a>
         <a href="#/news/news-latest"><b>Dec 5:</b> Press secretary pick reported, Waltz to start Jan 1</a>
       </div>
-      <a class="bb-all" href="#/news">All breaking news &amp; memes →</a>
+      <a class="bb-all" href="#/news">All Breaking News &amp; Memes →</a>
     </div>
   </div>
 
@@ -2408,7 +2410,8 @@ html,body{overflow-x:clip}
     </div>
   </div>
 
-  <!-- LOCK HIM UP: the chant, up top where it belongs -->
+  <div class="wi-values-strip">Rule of Law <span aria-hidden="true">·</span> Due Process <span aria-hidden="true">·</span> Consequences</div>
+   <!-- LOCK HIM UP: the chant, up top where it belongs -->
   <div class="lockup" role="region" aria-label="Lock him up">
     <span class="lockup-stars" aria-hidden="true">★ ★ ★ ★ ★</span>
     <span class="lockup-big">Lock Him Up!</span>
@@ -2419,9 +2422,9 @@ html,body{overflow-x:clip}
 
   <!-- THE DAILY UPDATE: swapped every day with the day's lead receipt, approval-gated in chat -->
   <section class="wrap" id="daily-update" aria-labelledby="daily-h">
-    <div style="background:#f6efdb;border:4px solid var(--navy,#0d1b3e);border-top:10px solid var(--red);padding:20px 22px 18px;margin:26px 0 6px">
+    <div style="background:#f1eee8;border:4px solid var(--navy,#0d1017);border-top:10px solid var(--red);padding:20px 22px 18px;margin:26px 0 6px">
       <p style="font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.22em;font-size:13px;color:var(--red);text-transform:uppercase;margin:0 0 8px">The Daily Update · Monday, December 21, 2026</p>
-      <h2 id="daily-h" style="font-family:'Alfa Slab One',serif;font-size:clamp(24px,4.4vw,36px);line-height:1.15;color:var(--navy,#0d1b3e);margin:0 0 10px">23 states sued. One judge read the law.</h2>
+      <h2 id="daily-h" style="font-family:'Alfa Slab One',serif;font-size:clamp(24px,4.4vw,36px);line-height:1.15;color:var(--navy,#0d1017);margin:0 0 10px">23 states sued. One judge read the law.</h2>
       <p style="font-size:17px;line-height:1.55;margin:0 0 10px">On December 21, 2026, U.S. District Judge Deborah Boardman (D. Md.) blocked the administration from cutting family planning funds, ruling that the Department of Health and Human Services' new conditions on Title X funding conflict with federal law. She agreed with the 23 states that sued, writing that the conditions narrow the medically approved methods covered rather than encourage a broad range of options.</p>
       <p style="font-size:16px;line-height:1.55;margin:0 0 12px"><b>On the record, as of December 21, 2026:</b> Title X provides about $286 million in annual grants for family planning and related health services. The administration has maintained that the rule does not conflict with federal law and that the states lacked the ability to sue. HHS did not immediately respond, per Reuters.</p>
       <p style="font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;margin:0">Source: Reuters, Dec 21, 2026 &nbsp;·&nbsp; <a href="#/home/this-week" style="color:var(--red);font-weight:700">The full record: This Week in the Record →</a></p>
@@ -2449,7 +2452,7 @@ html,body{overflow-x:clip}
     <div class="stat"><div class="stat-num"><span data-count="249">0</span></div><div class="stat-lab">Reported killed in boat strikes<br>Caribbean &amp; Pacific · Alleged</div><span class="stat-src">Source: WOLA tracker, Nov 30, 2026</span></div>
     <div class="stat"><div class="stat-num"><span data-count="22">0</span></div><div class="stat-lab">Associates on the roster<br>Arrested, charged, or convicted</div><span class="stat-src">Source: court records, on The Circle page</span></div>
   </div>
-  <p class="updated-line">★ Scoreboard last updated <b>December 6, 2026</b> · Numbers change as courts and trackers update · <a href="#/library/verify" style="color:#ffe9a8">How we verify →</a></p>
+  <p class="updated-line">★ Scoreboard last updated <b>December 6, 2026</b> · Numbers change as courts and trackers update · <a href="#/library/verify" style="color:#f5ddba">How we verify →</a></p>
   <section class="wrap" style="padding-top:26px" aria-labelledby="factbox-h">
     <h2 id="factbox-h" class="sr-only" style="position:absolute;left:-9999px">Trump fact box: age and net worth</h2>
     <div class="factbox">
@@ -2458,13 +2461,24 @@ html,body{overflow-x:clip}
       <div class="fact-item"><div class="f-k">What is Trump's net worth?</div><div class="f-v">About $7 billion</div><p>Forbes' estimate: $7.0 billion in the Forbes 400, September 15, 2026 (No. 245); $6.8 billion on Forbes' real-time tracker, October 15, 2026. An estimate, not an audit: it moves with crypto and Trump Media.</p><span class="src">Source: Forbes, via the search-trends research, Dec 6, 2026</span></div>
     </div>
   </section>
-  <!-- SITE INDEX: the full list, visible on the page itself. Second of
+  
+  <!-- WI RETHEME: parallax band, walk-in frame 1 -->
+  <div class="wi-band" aria-hidden="true">
+    <img class="plx" src="assets-walkin/walk1-steps.webp" alt="" loading="lazy">
+    <div class="wi-shade"></div>
+    <div class="wi-cap">
+      <div class="wi-kicker">The Walk In</div>
+      <div class="wi-head">Every road starts at the courthouse</div>
+      <p class="wi-sub">Keep scrolling. He walks the rest himself.</p>
+    </div>
+  </div>
+<!-- SITE INDEX: the full list, visible on the page itself. Second of
        the three redundant routes (Sections panel, this index, footer). -->
   <section class="wrap" id="nx-pages" aria-label="All pages on this site">
     <div class="nx-sitemap">
       <div class="nx-sitemap-head">
         <h2>Everything on this site, <span>right here</span></h2>
-        <p>Nine pages, no hidden tabs, and the Road to Jail feature on this page. Tap any box.</p>
+        <p>Every page on one index, no hidden tabs, and the Road to Jail feature on this page. Tap any box.</p>
       </div>
       <div class="nx-sitemap-grid" id="sitemapGrid"></div>
     </div>
@@ -2479,7 +2493,7 @@ html,body{overflow-x:clip}
         <h2>Watch him <span>go to jail</span></h2>
         <p><strong>Keep scrolling</strong> and he walks it himself: up from behind the desk, the suit off, cuffs and shackles on, behind the bars. The scene is pinned to your scroll. Prefer buttons? Play, Pause and the slider still work too.</p>
       </div>
-      <div class="nx-jail-hint" role="note"><span class="dot" aria-hidden="true"></span><span>Scroll-driven &#8212; <em>keep scrolling, he walks &#8595;</em></span></div>
+      <div class="nx-jail-hint" role="note"><span class="dot" aria-hidden="true"></span><span>Scroll-driven: <em>keep scrolling, he walks &#8595;</em></span></div>
       <div class="nx-jail-scrub" aria-hidden="true"><i id="jail-scrub-fill"></i></div>
 <div id="inmate">
   <div class="rail-cap-bar">Coming Attractions · 2029</div>
@@ -2488,11 +2502,20 @@ html,body{overflow-x:clip}
   </div>
   <div class="rail-foot"><span class="rail-foot-name">Shackle-O-Meter</span><b id="inmate-pct">0%</b></div>
 </div>
-      <div class="nx-jail-controls">
+      
+      <!-- WI RETHEME: walk-in stop plan for the Road to Jail scene -->
+      <div class="wi-stops" id="wi-stops" aria-live="polite">
+        <div class="wi-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="wi-stop-kicker">Stop 1 of 6 · The Desk</div>
+        <div class="wi-stop-head">Behind the desk</div>
+        <p class="wi-stop-sub">It starts where it always starts: the big chair, the flags, the grievance.</p>
+        <a class="wi-stop-cta" href="rap-sheet/">Read the Rap Sheet</a>
+      </div>
+<div class="nx-jail-controls">
         <label for="jail-range">Drag to send him to jail &#8594;</label>
         <input type="range" id="jail-range" min="0" max="100" value="0" step="1" aria-label="Drag to move him from the desk to the cell">
         <div class="nx-jail-row">
-          <button id="jail-play" type="button">&#9654; &nbsp;Play &#8212; Send Him to Jail</button>
+          <button id="jail-play" type="button">&#9654; &nbsp;Play: Send Him to Jail</button>
           <button id="jail-reset" type="button">&#8635; Back to Desk</button>
           <span class="nx-jail-note">Scroll to walk him in, or Play for the run. Pause stops it mid-walk.</span>
         </div>
@@ -2579,16 +2602,16 @@ html,body{overflow-x:clip}
 <section class="wrap" id="theme-song" aria-labelledby="song-h">
     <div class="section-head"><h2 id="song-h"><span class="song-note" aria-hidden="true">&#9834;</span> <span class="song-note n2" aria-hidden="true">&#9835;</span> Lock Him Up: The Musical <span class="song-note n2" aria-hidden="true">&#9835;</span> <span class="song-note" aria-hidden="true">&#9834;</span></h2></div>
     <p class="section-intro"><b>“Pokazhi Cheki (Show Me the Receipts)”</b> · The Meet the Receipts theme. Pokazhi cheki is Russian for “show me the receipts,” which is the whole campaign in two words. Press play, then take it with you.</p>
-    <div style="background:var(--navy,#0d1b3e);border:4px solid var(--red);padding:22px 18px;text-align:center">
+    <div style="background:var(--navy,#0d1017);border:4px solid var(--red);padding:22px 18px;text-align:center">
       <p style="font-family:'Alfa Slab One',serif;color:#fff;font-size:26px;letter-spacing:.03em;margin:0 0 6px"><span class="song-note" aria-hidden="true">&#9834;</span> POKAZHI CHEKI, DONALD! <span class="song-note" aria-hidden="true">&#9834;</span></p>
-      <p style="color:#f6efdb;margin:0 0 16px">Thirty-four counts, ninety-one charges, fifteen hundred pardons, every one of them with a receipt.</p>
+      <p style="color:#f1eee8;margin:0 0 16px">Thirty-four counts, ninety-one charges, fifteen hundred pardons, every one of them with a receipt.</p>
       <audio id="song-audio" preload="metadata" src="assets/pokazhi-cheki.mp3"></audio>
       <div style="max-width:520px;margin:0 auto">
-        <button id="song-toggle" class="btn btn-red" type="button" style="font-size:19px;padding:12px 26px">&#9654; READ THE RECEIPTS</button>
-        <div id="song-bar" role="progressbar" aria-label="Song progress" style="height:12px;background:#22325e;border:1px solid #f6efdb;margin:16px 0 6px;cursor:pointer;text-align:left">
+        <button id="song-toggle" class="btn btn-red" type="button" style="font-size:19px;padding:12px 26px">&#9654; Play the Theme Song</button>
+        <div id="song-bar" role="progressbar" aria-label="Song progress" style="height:12px;background:#141821;border:1px solid #f1eee8;margin:16px 0 6px;cursor:pointer;text-align:left">
           <div id="song-fill" style="height:100%;width:0%;background:var(--red)"></div>
         </div>
-        <p id="song-time" style="color:#cbbf9f;font-size:13px;margin:0">0:00 / 2:00</p>
+        <p id="song-time" style="color:#cfc8b4;font-size:13px;margin:0">0:00 / 2:00</p>
       </div>
       <script>
       (function(){
@@ -2596,7 +2619,7 @@ html,body{overflow-x:clip}
             bar=document.getElementById('song-bar'), fill=document.getElementById('song-fill'),
             t=document.getElementById('song-time'), started=false;
         function fmt(s){ if(!isFinite(s)) s=0; s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
-        function label(){ b.innerHTML = a.paused ? (started ? '&#9654; RESUME THE RECORD' : '&#9654; READ THE RECEIPTS') : 'STOP THE COUNT!'; }
+        function label(){ b.innerHTML = a.paused ? (started ? '&#9654; Resume the Theme Song' : '&#9654; Play the Theme Song') : 'STOP THE COUNT!'; }
         b.addEventListener('click', function(){ if(a.paused){ a.play(); started=true; } else { a.pause(); } label(); });
         a.addEventListener('play', label); a.addEventListener('pause', label);
         a.addEventListener('ended', function(){ started=false; label(); });
@@ -2608,9 +2631,9 @@ html,body{overflow-x:clip}
       </script>
       <p style="margin:18px 0 4px">
         <a class="btn btn-red" href="assets/pokazhi-cheki.mp3" download="Pokazhi-Cheki-Show-Me-The-Receipts.mp3">Download the song</a>
-        <a class="btn btn-navy" href="sms:?&amp;body=Pokazhi%20cheki%2C%20Donald!%20The%20Trump%20for%20Prison%202028%20theme%20song%3A%20https%3A%2F%2Ftrumpforprison2028.com%2Fassets%2Fpokazhi-cheki.mp3">Text it to someone</a>
+        <a class="btn btn-navy" href="sms:?&amp;body=Pokazhi%20cheki%2C%20Donald!%20The%20Trump%20for%20Prison%202028%20theme%20song%3A%20https%3A%2F%2Ftrumpforprison2028.com%2Fassets%2Fpokazhi-cheki.mp3">Text the Song to a Friend</a>
       </p>
-      <p style="color:#cbbf9f;font-size:14px;margin:6px 0 0">Downloads as an MP3, ready to attach in any message.</p>
+      <p style="color:#cfc8b4;font-size:14px;margin:6px 0 0">Downloads as an MP3, ready to attach in any message.</p>
     </div>
   </section>
   <!-- THIS WEEK'S TO-DOS: three actions, no more, each tied to a story
@@ -2748,26 +2771,7 @@ html,body{overflow-x:clip}
   </section>
 
   <!-- CORE VALUES (kept with the Platform, in the Library) -->
-  <section class="wrap" data-view="library" aria-labelledby="values-h">
-    <div class="section-head"><h2 id="values-h">Our Core Values</h2></div>
-    <div class="values">
-      <article class="value red">
-        <h3>Rule of Law</h3>
-        <div class="slogan">— Not above it. —</div>
-        <p>The law is either for everyone or it becomes branding. Titles, wealth, and fame do not come with an exemption clause.</p>
-      </article>
-      <article class="value navy">
-        <h3>Due Process</h3>
-        <div class="slogan">— Facts matter. —</div>
-        <p>Evidence matters. Courtrooms matter. The boring parts keep democracies functioning, and everyone gets their day in court.</p>
-      </article>
-      <article class="value red">
-        <h3>Consequences</h3>
-        <div class="slogan">— Do the time. —</div>
-        <p>If a regular person did it, they would already be hiring a lawyer. Accountability is not persecution. It is the system working.</p>
-      </article>
-    </div>
-  </section>
+  
 
   <!-- FEATURED QUOTE ROTATOR (Main keeps ONE quote at a time) -->
   <section class="wrap" id="featured-quote" aria-labelledby="fq-h">
@@ -2854,6 +2858,22 @@ html,body{overflow-x:clip}
         <a href="/rap-sheet/">The full rap sheet →</a>
       </article>
     </div>
+        <div class="wi-chart" role="img" aria-label="Bar chart: 34 felony counts convicted, 88.3 million dollars in Carroll judgments, 3 cases ended without a verdict">
+        <svg viewBox="0 0 380 190" width="100%" height="auto" aria-hidden="true">
+        <text x="0" y="19" font-family="Oswald, sans-serif" font-size="12" font-weight="700" letter-spacing=".06em" fill="#141821">FELONY COUNTS, CONVICTED ON ALL</text>
+        <rect x="0" y="26" width="288" height="17" fill="#eae5da"/>
+        <rect x="0" y="26" width="111" height="17" fill="#c2521e"/>
+        <text x="119" y="40" font-family="Oswald, sans-serif" font-size="13" font-weight="700" fill="#141821">34</text>
+        <text x="0" y="71" font-family="Oswald, sans-serif" font-size="12" font-weight="700" letter-spacing=".06em" fill="#141821">CARROLL JUDGMENTS, BOTH JURIES</text>
+        <rect x="0" y="78" width="288" height="17" fill="#eae5da"/>
+        <rect x="0" y="78" width="288" height="17" fill="#141821"/>
+        <text x="296" y="92" font-family="Oswald, sans-serif" font-size="13" font-weight="700" fill="#141821">$88.3M</text>
+        <text x="0" y="123" font-family="Oswald, sans-serif" font-size="12" font-weight="700" letter-spacing=".06em" fill="#141821">CASES ENDED, NONE ON THE MERITS</text>
+        <rect x="0" y="130" width="288" height="17" fill="#eae5da"/>
+        <rect x="0" y="130" width="10" height="17" fill="#c98d54"/>
+        <text x="18" y="144" font-family="Oswald, sans-serif" font-size="13" font-weight="700" fill="#141821">3</text>
+        </svg>
+        <p class="wi-chart-note">Bars scaled to the largest figure. Every number above is on the Rap Sheet, with its receipt.</p></div>
   </section>
 
   <!-- JANUARY 6: THE DAY, IN FULL -->
@@ -2922,7 +2942,7 @@ html,body{overflow-x:clip}
 
   <!-- ROAD TO JUSTICE -->
   <section class="wrap" data-view="record" aria-labelledby="road-h">
-    <div class="section-head"><h2 id="road-h">Road to Justice</h2></div>
+    <div class="section-head"><h2 id="road-h">Road to Jail</h2></div>
     <div class="steps">
       <div class="step">
         <div class="s-num"><span>STEP 1</span><span aria-hidden="true">★</span></div>
@@ -2967,7 +2987,7 @@ html,body{overflow-x:clip}
               <div class="bubble-when">Private message to his former Yale Law roommate Josh McLaurin · February 2016 · Made public by McLaurin in 2022</div>
             </div>
           </div>
-          <div class="tenure"><span>Vice President since Jan 20, 2025</span><b data-start="2025-01-20">Day —</b><span>and counting</span></div>
+          <div class="tenure"><span>Vice President since Jan 20, 2025</span><b data-start="2025-01-20">Day 1</b><span>and counting</span></div>
           <p class="bubble-note">Vance has addressed it head on. Asked about the message in 2024, he said “I don't hide from that,” and that Trump's presidency changed his mind. In the same 2016 messages he also called Trump “noxious.” He then accepted the job of Trump's running mate, and won it.</p>
         </article>
       </div>
@@ -2986,7 +3006,7 @@ html,body{overflow-x:clip}
             <div class="bubble-when">Meet the Press · May 4, 2025</div>
           </div>
         </div>
-        <div class="tenure"><span>Second term since Jan 20, 2025</span><b data-start="2025-01-20">Day —</b><span>and counting</span></div>
+        <div class="tenure"><span>Second term since Jan 20, 2025</span><b data-start="2025-01-20">Day 1</b><span>and counting</span></div>
         <p class="bubble-note">The presidential oath, which he has now taken twice, is a promise to “preserve, protect and defend the Constitution of the United States.” The correct answer was available in writing.</p>
       </article>
 
@@ -3029,7 +3049,7 @@ html,body{overflow-x:clip}
             <div class="bubble-when">To reporters on arrival in Hawaii · March 24, 2025</div>
           </div>
         </div>
-        <div class="tenure"><span>Still in the job</span><b data-start="2025-01-25">Day —</b><span>and counting</span></div>
+        <div class="tenure"><span>Still in the job</span><b data-start="2025-01-25">Day 1</b><span>and counting</span></div>
         <p class="bubble-note">Hours earlier, The Atlantic had reported that Hegseth posted Yemen strike timings in a Signal chat that included the magazine's editor-in-chief. The Atlantic published the messages two days later. They contained targets, weapons, and timing.</p>
       </article>
 
@@ -3076,7 +3096,7 @@ html,body{overflow-x:clip}
             <div class="bubble-when">House Appropriations hearing · May 14, 2025</div>
           </div>
         </div>
-        <div class="tenure"><span>Still in the job</span><b data-start="2025-02-13">Day —</b><span>and counting</span></div>
+        <div class="tenure"><span>Still in the job</span><b data-start="2025-02-13">Day 1</b><span>and counting</span></div>
         <p class="bubble-note">The Secretary of Health and Human Services, whose department's entire output includes medical advice, declining to give any. On this one occasion, the campaign agrees with the secretary completely.</p>
       </article>
 
@@ -3123,7 +3143,7 @@ html,body{overflow-x:clip}
             <div class="bubble-when">CNN News Central · October 6, 2025</div>
           </div>
         </div>
-        <div class="tenure"><span>Moved up Nov 9, 2026: Deputy Chief of Staff → Chief of Staff</span><b data-start="2025-01-20">Day —</b><span>in the building</span></div>
+        <div class="tenure"><span>Moved up Nov 9, 2026: Deputy Chief of Staff → Chief of Staff</span><b data-start="2025-01-20">Day 1</b><span>in the building</span></div>
         <p class="bubble-note">…and then silence. Miller froze on live television for several seconds after the word “plenary,” which means complete and unlimited. CNN blamed an audio glitch in his earpiece. The courts, meanwhile, kept ruling on the deployments anyway. See The Courts Said No.</p>
       </article>
 
@@ -3152,7 +3172,7 @@ html,body{overflow-x:clip}
             <div class="bubble-when">Press conference, Orem, Utah · September 12, 2025</div>
           </div>
         </div>
-        <div class="tenure"><span>Still in the job</span><b data-start="2025-02-21">Day —</b><span>and counting</span></div>
+        <div class="tenure"><span>Still in the job</span><b data-start="2025-02-21">Day 1</b><span>and counting</span></div>
         <p class="bubble-note">Closing a federal law-enforcement press conference announcing an arrest in the Kirk assassination. Valhalla is the Norse hall where slain warriors feast until the end of the world. The Director of the FBI is not, as far as any record shows, a Viking.</p>
       </article>
 
@@ -3168,7 +3188,7 @@ html,body{overflow-x:clip}
             <div class="bubble-when">ASU+GSV Summit · April 8, 2025</div>
           </div>
         </div>
-        <div class="tenure"><span>Still in the job</span><b data-start="2025-03-03">Day —</b><span>and counting</span></div>
+        <div class="tenure"><span>Still in the job</span><b data-start="2025-03-03">Day 1</b><span>and counting</span></div>
         <p class="bubble-note">She meant AI. A.1 is a steak sauce. The sauce company responded within days with a bottle labelled “For educational purposes only.” The Secretary of Education, on the subject of education technology, ordering off the wrong menu.</p>
       </article>
 
@@ -3183,7 +3203,7 @@ html,body{overflow-x:clip}
             <div class="bubble-when">On the Newark airport radar and radio outages · May 12, 2025</div>
           </div>
         </div>
-        <div class="tenure"><span>Still in the job</span><b data-start="2025-01-28">Day —</b><span>and counting</span></div>
+        <div class="tenure"><span>Still in the job</span><b data-start="2025-01-28">Day 1</b><span>and counting</span></div>
         <p class="bubble-note">Delivered four months into running the air-traffic system himself, while it was losing contact with planes over Newark on his watch. Accountability, like a delayed flight, was always arriving from somewhere else.</p>
       </article>
 
@@ -3270,7 +3290,7 @@ html,body{overflow-x:clip}
           <p class="p-meta">Donald Trump · Truth Social post addressed to Attorney General Pam Bondi · September 20, 2025 · Same post: “What about Comey, Adam ‘Shifty’ Schiff, Leticia??? They're all guilty as hell, but nothing is going to be done.”</p>
         </div>
       </div>
-      <div class="kicker" style="margin:16px 0 0"><b>Factual kicker</b>Five days after the September 20 post, James Comey was indicted. Letitia James was also indicted. A judge later dismissed the Comey case in November after finding prosecutor Lindsey Halligan had been unlawfully appointed, per the Al Jazeera summary read in the research. U.S. Attorney Erik Siebert, who had declined to recommend charges, was forced out in September. Sources: <a href="https://aljazeeranews-mggx1uo47w.edgeone.app/news/2026/10/26/us-court-rules-daughter-of-trump-critic-james-comey-was-illegally-fired" style="color:#ffe9a8" target="_blank" rel="noopener">Al Jazeera follow-up containing the Sep 20 post text</a></div>
+      <div class="kicker" style="margin:16px 0 0"><b>Factual kicker</b>Five days after the September 20 post, James Comey was indicted. Letitia James was also indicted. A judge later dismissed the Comey case in November after finding prosecutor Lindsey Halligan had been unlawfully appointed, per the Al Jazeera summary read in the research. U.S. Attorney Erik Siebert, who had declined to recommend charges, was forced out in September. Sources: <a href="https://aljazeeranews-mggx1uo47w.edgeone.app/news/2026/10/26/us-court-rules-daughter-of-trump-critic-james-comey-was-illegally-fired" style="color:#f5ddba" target="_blank" rel="noopener">Al Jazeera follow-up containing the Sep 20 post text</a></div>
     </div>
 
     <div class="subhead"><h3>Tariffs, Dolls, Eggs, and “Affordability”</h3></div>
@@ -3546,9 +3566,9 @@ html,body{overflow-x:clip}
       </article>
     </div>
 
-    <div class="subhead"><h3>What This Page Will Not Put in Quote Marks</h3></div>
+    <div class="subhead"><h3>No Quote Marks Without a Receipt</h3></div>
     <div class="dontuse">
-      <h3>★ The Do Not Use List ★</h3>
+      <h3>The Words We Will Not Print</h3>
       <p>Widely circulated lines that failed verification in the research. They do not appear anywhere on this page as quotes, for the reasons given. This box is the record of why.</p>
       <ul>
         <li><strong>The 1998 People magazine “dumbest group of voters” quote is fake.</strong> FactCheck.org and Full Fact: People searched its archives exhaustively, found no such quote and no Trump interview at all in 1998. The meme has circulated since about 2015. The photo used is from Oprah in 1988, where he said nothing like it. Sources: <a href="https://www.factcheck.org/2015/11/bogus-meme-targets-trump/" target="_blank" rel="noopener">FactCheck.org</a> · <a href="https://fullfact.org/online/fake-trump-quote-republican-voters-recirculating/" target="_blank" rel="noopener">Full Fact</a></li>
@@ -3591,7 +3611,7 @@ html,body{overflow-x:clip}
 
   <!-- CLAIMS LEDGER: the full ledger now lives on its own page -->
   <section class="wrap" id="ledger" aria-labelledby="ledger-h">
-    <div class="section-head"><h2 id="ledger-h">Trump's False Claims, Checked</h2></div>
+    <div class="section-head"><h2 id="ledger-h">The Claims Ledger</h2></div>
     <p class="section-intro">The short version, with the method printed: fifteen claims, each one already checked by a named fact-checker (FactCheck.org, PolitiFact, CNN, AP, Reuters), printed in his own words with a rating stamp and what the record shows, with the source on the same card. This site publishes <strong>no projected or estimated lie total</strong>: the Washington Post counted 30,573 false or misleading claims in the first term, then stopped, and no credible outlet is counting the second term claim by claim. What is checked is smaller, and every line of it can be sourced. The full ledger now lives on its own page.</p>
     <div class="pardon-summary">
       <p>Every claim with its date, its stamp, and its record, searchable and filterable by topic: the rigged election, counted at least 107 times in six months by Reuters; the eggs that never cost 35 cents a dozen; the eight wars that were not eight; DOGE's unverifiable billions; Springfield; and the classics, dated as classics.</p>
@@ -3651,22 +3671,22 @@ html,body{overflow-x:clip}
       <span class="cs-pct">0% colored</span>
     </div>
     <p class="color-cap"><b>The bathroom archive, page 40.</b> Same treatment: the campaign colored this one in as well, gold Ark, glowing chandelier and all. In the book it arrives uncolored, like every one of the 47 scenes.</p>
-    <p style="text-align:center;margin:22px 0 0"><a class="btn btn-navy" href="#/library/books">Browse the Library</a></p>
+    <p style="text-align:center;margin:22px 0 0"><a class="btn btn-navy" href="#/library/books">Browse the Books</a></p>
   </section>
 
   <!-- EXPLORE THE PAGES -->
   <section class="wrap" id="explore" aria-labelledby="ex-h">
-    <div class="section-head"><h2 id="ex-h">Go Deeper</h2></div>
+    <div class="section-head"><h2 id="ex-h">Every Section, One Index</h2></div>
     <p class="section-intro">Nine pages. One record, one breaking-news desk, and one page that looks forward. The cards below carry the running totals, not the content: pick a door and get the full treatment.</p>
     <div class="ex-grid">
       <a class="ex-card" href="#/news"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:#fff;background:var(--red);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;border:4px solid #fff">BREAKING ★ NEWS</span><span class="ex-k">New · Updated Dec 6, 2026</span><h3>Breaking News &amp; Memes</h3><p>Every breaking item on one page, newest first: the 63-pardon day, Bolton sentenced, the reported press-secretary pick, the boat-strike count and lawsuit 1,000, plus the meme gallery underneath.</p><span class="ex-meta">★ Latest: Dec 5, 2026 · Pardons, courts &amp; memes</span><span class="ex-go">Enter →</span></a>
       <a class="ex-card" href="#/quotes"><img width="960" height="641" class="ex-img" src="assets/faces/hegseth-hearing.jpg" alt="Real hearing photo of Pete Hegseth at a House committee table, nameplate in front of him" loading="lazy" /><span class="ex-k">Page 2</span><h3>In Their Own Words</h3><p>Trump and the administration, verbatim, dated and sourced: the Signal chat denials, the habeas corpus definition, “Your mom did,” all of it in speech bubbles with the speaker's photo. Plus the Do Not Use list of quotes too fake to print.</p><span class="ex-meta">★ Dozens of verified quotes · Latest: Dec 2, 2025</span><span class="ex-go">Enter →</span></a>
-      <a class="ex-card" href="#/ledger"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:var(--red);border:4px solid var(--red);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;background:rgba(246,239,219,.9)">CHECKED ★ FALSE</span><span class="ex-k">Page 3 · New</span><h3>The Lies Ledger</h3><p>Trump's false claims, checked: every entry carries the verbatim claim, the date, a rating stamp, and what the record shows, with its source. Searchable and filterable by topic. No projections, no invented totals.</p><span class="ex-meta">★ 15 sourced claims · Checked against the record</span><span class="ex-go">Enter →</span></a>
+      <a class="ex-card" href="#/ledger"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:var(--red);border:4px solid var(--red);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;background:rgba(241,238,232,.9)">CHECKED ★ FALSE</span><span class="ex-k">Page 3 · New</span><h3>The Claims Ledger</h3><p>Trump's false claims, checked: every entry carries the verbatim claim, the date, a rating stamp, and what the record shows, with its source. Searchable and filterable by topic. No projections, no invented totals.</p><span class="ex-meta">★ 15 sourced claims · Checked against the record</span><span class="ex-go">Enter →</span></a>
       <a class="ex-card" href="#/record"><img width="1280" height="1920" class="ex-img" src="assets/courthouse.webp" alt="Engraved illustration of a courthouse with columns and steps" loading="lazy" /><span class="ex-k">Page 4</span><h3>The Record</h3><p>Every case with its exact legal label: the 34 felony counts, the Carroll verdicts, the fraud finding, the dismissals, and the rap sheet timeline in the order the courts wrote it. Stamp the verdict yourself while you read, on the Rap Sheet page.</p><span class="ex-meta">★ 34 counts convicted · Researched as of Dec 5, 2026</span><span class="ex-go">Enter →</span></a>
       <a class="ex-card" href="#/circle"><img width="480" height="347" class="ex-img" src="assets/pardons/tarrio.jpg" alt="Photo of Enrique Tarrio at a rally in a Proud Boys cap and sunglasses" loading="lazy" /><span class="ex-k">Page 5</span><h3>The Circle &amp; Pardons</h3><p>The Trump pardons list, face by face: 22 associates arrested, charged or convicted, and the Pardon Wall, Tarrio, Ulbricht, Santos, Hernández and the rest, with the crime, the connection, and what the pen actually did about it.</p><span class="ex-meta">★ 1,500+ Jan 6 pardons · 486 named recipients</span><span class="ex-go">Enter →</span></a>
       <a class="ex-card" href="#/world"><img width="1344" height="1792" class="ex-img" src="assets/watchtower.webp" alt="Engraved illustration of a watchtower with a gavel and scales" loading="lazy" /><span class="ex-k">Page 6</span><h3>Wars &amp; The Law</h3><p>Gaza, Iran, the boat strikes and the Human Cost Ledger, plus the Trump administration lawsuits tracker in plain English: 1,000+ cases filed, tariffs struck down, Guard deployments blocked, the wrongful deportation.</p><span class="ex-meta">★ 249 reported killed at sea · WOLA, Nov 30, 2026</span><span class="ex-go">Enter →</span></a>
-      <a class="ex-card" href="#/watchlist"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:var(--navy);border:4px solid var(--navy);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;background:rgba(246,239,219,.9)">WHAT COMES NEXT ★ 2027</span><span class="ex-k">New · Forward-looking</span><h3>The Watchlist</h3><p>Democrats won the House and Senate. What does a Congress with subpoena and impeachment power do with this record in 2027? Nine watch items, impeachment to crypto to the boat strikes, each with its documented basis, its trigger, and its status. Predictions, not findings, and labelled that way on every card.</p><span class="ex-meta">★ 9 watch items · 26 impeachment articles already filed</span><span class="ex-go">Enter →</span></a>
-      <a class="ex-card" href="#/library/books"><img width="1200" height="1800" class="ex-img whole" src="assets/books/book1-knee-205.jpg" alt="Engraved plate from Book One: Trump kneeling before Christ enthroned in heaven, captioned Every Knee Shall Bow, shown whole and uncropped" loading="lazy" /><span class="ex-k">Page 7</span><h3>The Library</h3><p>Both books with a free taste of each: covers, back covers and a few pages inside, then the Amazon buttons for the other 220-plus pages. Plus the Platform, How We Verify, the Index of Sins, FAQ, Press and Contact.</p><span class="ex-meta">★ 2 books · 228 + 100 pages · Teasers only</span><span class="ex-go">Enter →</span></a>
+      <a class="ex-card" href="#/watchlist"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:var(--navy);border:4px solid var(--navy);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;background:rgba(241,238,232,.9)">WHAT COMES NEXT ★ 2027</span><span class="ex-k">New · Forward-looking</span><h3>The Watchlist</h3><p>Democrats won the House and Senate. What does a Congress with subpoena and impeachment power do with this record in 2027? Nine watch items, impeachment to crypto to the boat strikes, each with its documented basis, its trigger, and its status. Predictions, not findings, and labelled that way on every card.</p><span class="ex-meta">★ 9 watch items · 26 impeachment articles already filed</span><span class="ex-go">Enter →</span></a>
+      <a class="ex-card" href="#/library/books"><img width="1200" height="1800" class="ex-img whole" src="assets/books/book1-knee-205.jpg" alt="Engraved plate from Book One: Trump kneeling before Christ enthroned in heaven, captioned Every Knee Shall Bow, shown whole and uncropped" loading="lazy" /><span class="ex-k">Page 7</span><h3>The Books</h3><p>Both books with a free taste of each: covers, back covers and a few pages inside, then the Amazon buttons for the other 220-plus pages. Plus the Platform, How We Verify, the Index of Sins, FAQ, Press and Contact.</p><span class="ex-meta">★ 2 books · 228 + 100 pages · Teasers only</span><span class="ex-go">Enter →</span></a>
       <a class="ex-card" href="/contact-reps/"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:#fff;background:var(--navy);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;border:4px solid #fff">YOUR ★ THREE</span><span class="ex-k">New · Action page</span><h3>Contact Your Reps</h3><p>Your one House member and both Senators, found by ZIP or street address, with a letter written from this record: impeachment, the Epstein files law, the pardons, the boat strikes. One tap copies the letter and opens the official contact form.</p><span class="ex-meta">★ 539 members listed · 4 letters · Nothing stored</span><span class="ex-go">Enter →</span></a>
     </div>
   </section>
@@ -3949,7 +3969,7 @@ html,body{overflow-x:clip}
     <div class="watch-banner" role="note" aria-label="How to read this page: predictions, not findings">
       <div class="wb-t">★ Predictions, <em>not</em> findings ★</div>
       <p>Every other page on this site is the documented record. <b>This page is different, and it says so on every card:</b> these are watch items, the investigations and fights a new Congress is positioned to open in 2027, each one built only on what is already on the record. Nothing below is a charge, a finding, or a verdict. Where the record ends and the guessing starts, the card says <b>“Speculation, labelled.”</b></p>
-      <p><b>The premise:</b> Democrats won the House and the Senate in the November 3, 2026 midterms. A Democratic Congress holds the two tools the last one did not use against him: the subpoena and the impeachment power. What it does with them is the story of 2027. This page is the board to watch it on. When a trigger below actually happens, it leaves this page and becomes a dated entry in <a href="#/home/this-week" style="color:#ffe9a8"><b>This Week in the Record</b></a>, with its date on it.</p>
+      <p><b>The premise:</b> Democrats won the House and the Senate in the November 3, 2026 midterms. A Democratic Congress holds the two tools the last one did not use against him: the subpoena and the impeachment power. What it does with them is the story of 2027. This page is the board to watch it on. When a trigger below actually happens, it leaves this page and becomes a dated entry in <a href="#/home/this-week" style="color:#f5ddba"><b>This Week in the Record</b></a>, with its date on it.</p>
     </div>
     <p class="section-intro" style="margin-top:26px">How to read a watch card: <strong>THE BASIS</strong> is documented, with its source and date, and links back to the page where this site already keeps the receipts. <strong>THE TRIGGER</strong> is the specific event that would move the item from talk to process. <strong>STATUS</strong> is where it honestly stands as of December 6, 2026.</p>
     <div class="watch-grid">
@@ -4025,7 +4045,7 @@ html,body{overflow-x:clip}
           <h4>★ The trigger</h4>
           <p>An ethics and oversight hearing with subpoena power behind it: the disclosure filings, the memecoin's holder records, and the pardon file, tested under oath. The allegation, made by senators and ethics experts, is that the ventures let foreigners and executives pay the president in secret and that policy bent toward his holdings. The White House position, printed here as everywhere on this site: his assets sit in a trust managed by his children. A hearing is where those two accounts stop being press releases.</p>
         </div>
-        <p class="wc-src">Basis: <a href="https://casten.house.gov/imo/media/doc/letter_to_sec_on_justin_sun_september_2025.pdf" target="_blank" rel="noopener">House letter citing the disclosure (PDF)</a> · <a href="https://nationalsecurityjournal.org/conflict-of-interest-trump-is-personally-profiting-from-crypto-deals/" target="_blank" rel="noopener">National Security Journal, May 2025</a> · <a href="#/world/courts">Wars &amp; Law: crypto, the jet, and the conflicts file</a> · <a href="#/ledger">The Lies Ledger: “Not profiting from anything”</a></p>
+        <p class="wc-src">Basis: <a href="https://casten.house.gov/imo/media/doc/letter_to_sec_on_justin_sun_september_2025.pdf" target="_blank" rel="noopener">House letter citing the disclosure (PDF)</a> · <a href="https://nationalsecurityjournal.org/conflict-of-interest-trump-is-personally-profiting-from-crypto-deals/" target="_blank" rel="noopener">National Security Journal, May 2025</a> · <a href="#/world/courts">Wars &amp; Law: crypto, the jet, and the conflicts file</a> · <a href="#/ledger">The Claims Ledger: “Not profiting from anything”</a></p>
         <p class="wc-status">Status · Dec 6, 2026: <b>Alleged · No court has ruled</b> · Watch level: high</p>
       </article>
 
@@ -4371,6 +4391,19 @@ html,body{overflow-x:clip}
   </section>
 
   <!-- FINE PRINT -->
+
+  <!-- WI RETHEME: end band, walk-in frame 6, end action -->
+  <div class="wi-band wi-band-last" style="height:380px">
+    <img class="plx" src="assets-walkin/walk6-cell.webp" alt="Editorial cartoon illustration of the end of the road: a cell, in the campaign illustration style" loading="lazy">
+    <div class="wi-shade"></div>
+    <div class="wi-cap">
+      <div class="wi-kicker">End of the Road</div>
+      <div class="wi-head">Home, at last</div>
+      <p class="wi-sub">Orange is the new everything. The record that gets him here is one page over.</p>
+      <a class="wi-cta" href="rap-sheet/">Read the Rap Sheet</a>
+    </div>
+  </div>
+
   <div class="fineprint" id="legal">
     <div class="wrap">
       <h2>★ Read the Fine Print ★</h2>
@@ -4393,9 +4426,10 @@ html,body{overflow-x:clip}
 
 </main>
 
+
 <footer class="nx-footer">
   <div class="nx-footer-index">
-    <h2>Site Index &#8212; All Sections</h2>
+    <h2>Site Index · All Sections</h2>
     <nav id="footerIndex" aria-label="Site index"></nav>
   </div>
   <div class="nx-fine">
@@ -4415,7 +4449,7 @@ html,body{overflow-x:clip}
     <span><b id="tb-m">00</b><i>Mins</i></span>
     <span><b id="tb-s">00</b><i>Secs</i></span>
   </span>
-  <a class="tb-link" href="#/home/countdown">Election Day clock too →</a>
+  <a class="tb-link" href="#/home/countdown">The Countdown →</a>
 </div>
 
 <script>
@@ -4498,7 +4532,7 @@ html,body{overflow-x:clip}
     if(txt) txt.textContent = playing ? 'Stop the Count!' : shortLabel();
     /* the big player in the Theme Song section says the same thing, whichever
        button was pressed (this listener registered last, so its label wins) */
-    if(mainBtn) mainBtn.innerHTML = playing ? 'STOP THE COUNT!' : (started ? '&#9654; RESUME THE RECORD' : '&#9654; READ THE RECEIPTS');
+    if(mainBtn) mainBtn.innerHTML = playing ? 'STOP THE COUNT!' : (started ? '&#9654; Resume the Theme Song' : '&#9654; Play the Theme Song');
   }
   btn.addEventListener('click', function(){
     if(audio.paused){ var p = audio.play(); if(p && p.catch) p.catch(function(){}); }
@@ -4535,13 +4569,13 @@ html,body{overflow-x:clip}
                     contact:"library", sources:"library", legal:"library", index:"library", verify:"library",
                     countdown:"home"};
   var ORDER = ["home","news","quotes","ledger","record","circle","world","watchlist","library"];
-  var LABEL = {home:"Campaign HQ", news:"Breaking News & Memes · The Daily Desk", quotes:"Page 2 · In Their Own Words", ledger:"Page 3 · The Lies Ledger: Trump's False Claims, Checked", record:"Page 4 · The Record", circle:"Page 5 · The Circle & The Pardons",
+  var LABEL = {home:"Campaign HQ", news:"Breaking News & Memes · The Daily Desk", quotes:"Page 2 · In Their Own Words", ledger:"Page 3 · The Claims Ledger", record:"Page 4 · The Record", circle:"Page 5 · The Circle & The Pardons",
                world:"Page 6 · Wars, Strikes & The Law", watchlist:"The Watchlist · What Comes Next: Predictions, Not Findings", library:"Page 7 · The Library: Books, Platform, FAQ, Press & The Fine Print"};
   var TITLES = {
     home: "Trump for Prison 2028 | Make Accountability Great Again",
     news: "Breaking News & Memes | Trump for Prison 2028",
     quotes: "In Their Own Words: Trump Quotes, Verbatim & Sourced | Trump for Prison 2028",
-    ledger: "Trump's False Claims, Checked: The Lies Ledger | Trump for Prison 2028",
+    ledger: "The Claims Ledger | Trump for Prison 2028",
     record: "Trump Convicted: 34 Felony Counts & The Full Legal Record | Trump for Prison 2028",
     circle: "How Many People Has Trump Pardoned? The Full List, Updated December 6, 2026 | Trump for Prison 2028",
     world: "Boat Strikes, Gaza, Iran & The Trump Administration Lawsuits Tracker | Trump for Prison 2028",
@@ -4778,7 +4812,7 @@ html,body{overflow-x:clip}
   }
   function drawSpark(c, x, y, r, rot, alpha){
     c.save(); c.translate(x, y); c.rotate(rot); c.globalAlpha = alpha;
-    c.fillStyle = "#c9a86a"; c.beginPath();
+    c.fillStyle = "#c98d54"; c.beginPath();
     for(var i = 0; i < 8; i++){
       var ang = i * Math.PI / 4, rad = (i % 2 === 0) ? r : r * 0.38;
       var px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
@@ -4810,7 +4844,7 @@ html,body{overflow-x:clip}
     }
     var img = frameFor(show);
     c.clearRect(0, 0, W, H);
-    c.fillStyle = "#f3ead3"; c.fillRect(0, 0, W, H);
+    c.fillStyle = "#eae5da"; c.fillRect(0, 0, W, H);
     if(!img) return;
     /* grounded shadow, breathing with him */
     var t = now / 1000;
@@ -5526,5 +5560,6 @@ html,body{overflow-x:clip}
 })();
 </script>
 
+<script src="wi-anim.js" defer></script>
 </body>
 </html>
