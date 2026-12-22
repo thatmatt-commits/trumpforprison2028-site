@@ -150,6 +150,7 @@
 .nx-footer-index a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px}
 .nx-top-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px}
 .bb-links a{display:inline-flex;align-items:center;min-height:44px}
+.bb-links a b{white-space:nowrap;flex:none}
 #termbar #tb-song,#termbar #tb-dl{min-height:44px !important}
 
 /* ---------- A7: cap the desktop measure on long-form text ---------- */
