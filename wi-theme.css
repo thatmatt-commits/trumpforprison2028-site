@@ -139,7 +139,7 @@
 
 /* ---------- A3: small type floors ---------- */
 .page-sub{font-size:17px !important}
-.stat span{font-size:12px !important}
+.stat .stat-src{font-size:12px !important}
 .inmate-meter .im-name{font-size:10.5px !important}
 #inmate-status{font-size:10.5px !important}
 #rd-chain-pct{font-size:10.5px !important}
