@@ -2082,7 +2082,7 @@ html,body{overflow-x:clip}
   .nx-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--nx-cream);flex:0 0 auto}
   .nx-brand svg{width:38px;height:38px;flex:0 0 auto}
   .nx-wordmark{line-height:.95}
-  .nx-wordmark b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px;letter-spacing:.02em;
+  .nx-wordmark b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:20px;letter-spacing:.02em;
     text-transform:uppercase;display:block;white-space:nowrap;color:var(--nx-cream)}
   .nx-wordmark b span{color:#f0a97e}
   .nx-wordmark small{font-family:"Oswald",sans-serif;letter-spacing:.28em;font-size:9.5px;
@@ -2138,14 +2138,22 @@ html,body{overflow-x:clip}
   .nx-f-links span{color:var(--nx-muted)}
 
   @media(max-width:1080px){ .nx-top-links a:nth-child(3),.nx-top-links a:nth-child(4){display:none} }
+  @media(min-width:901px) and (max-width:1200px){
+    .nx-wordmark b{font-size:18px}
+    .nx-top-links a{padding:10px 6px;font-size:12px}
+    a.nx-cta{font-size:12px;padding:10px 11px}
+    #menuBtn{font-size:12px;padding:10px 11px}
+  }
   @media(max-width:900px){
     .nx-nav-grid{grid-template-columns:1fr 1fr}
     .nx-top-links{display:none}
     a.nx-cta{display:inline-flex;align-items:center;min-height:44px}
   }
-  /* Phone masthead (2026-12-23, courthouse opening build): the name gets its
-     own row at full size, both buttons full size beneath it. Nothing shrinks. */
-  @media(max-width:640px){
+  /* Phone and mid-width masthead (2026-12-23, courthouse opening build;
+     widened to 900px the same day after a Duo-width screenshot showed the
+     Sections button clipped in the 641-900 band): the name gets its own
+     row at full size, both buttons full size beneath it. Nothing shrinks. */
+  @media(max-width:900px){
     .nx-header-in{flex-wrap:wrap;gap:8px 10px;padding:10px 14px 12px}
     .nx-brand{flex:1 1 100%;gap:10px}
     .nx-brand svg{width:34px;height:34px}
@@ -2320,7 +2328,7 @@ html,body{overflow-x:clip}
    frames, captions, stop counter, progress line and the Shackle-O-Meter.
    Track 380vh, film completes at 86%, final frame holds. */
 :root{--cw-hdr:99px}
-@media(max-width:640px){:root{--cw-hdr:131px}}
+@media(max-width:900px){:root{--cw-hdr:131px}}
 .cw-track{height:380vh;position:relative;background:#0d1017}
 .cw-stage{position:sticky;top:var(--cw-hdr);height:calc(100vh - var(--cw-hdr));height:calc(100dvh - var(--cw-hdr));overflow:hidden;background:#0d1017 url("assets/walk1-steps.jpg") center/cover no-repeat}
 body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
