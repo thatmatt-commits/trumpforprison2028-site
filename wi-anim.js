@@ -51,12 +51,20 @@
 
   var io = null;
   if ("IntersectionObserver" in window && !reduce) {
-    io = new IntersectionObserver(function (entries) {
+    var reveal = function (entries, obs) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("wi-in"); io.unobserve(e.target); }
+        if (e.isIntersecting) { e.target.classList.add("wi-in"); obs.unobserve(e.target); }
       });
-    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
-    document.querySelectorAll(".wi-rv").forEach(function (el) { io.observe(el); });
+    };
+    io = new IntersectionObserver(reveal, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    /* Tall sections (2026-12-23 fix): an element much taller than the
+       viewport can never reach 10 percent visibility, so the old single
+       threshold left the 8,500px This Week section at opacity 0 forever
+       on phones. Tall elements reveal at 2 percent instead. */
+    var ioTall = new IntersectionObserver(reveal, { threshold: 0.02, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(".wi-rv").forEach(function (el) {
+      if (el.offsetHeight > window.innerHeight * 1.2) ioTall.observe(el); else io.observe(el);
+    });
   } else {
     document.querySelectorAll(".wi-rv").forEach(function (el) { el.classList.add("wi-in"); });
   }
