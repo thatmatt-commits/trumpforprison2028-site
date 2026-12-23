@@ -2322,9 +2322,10 @@ html,body{overflow-x:clip}
 :root{--cw-hdr:99px}
 @media(max-width:640px){:root{--cw-hdr:131px}}
 .cw-track{height:380vh;position:relative;background:#0d1017}
-.cw-stage{position:sticky;top:var(--cw-hdr);height:calc(100vh - var(--cw-hdr));height:calc(100dvh - var(--cw-hdr));overflow:hidden;background:#0d1017 url("assets/walk1-steps.webp") center/cover no-repeat}
+.cw-stage{position:sticky;top:var(--cw-hdr);height:calc(100vh - var(--cw-hdr));height:calc(100dvh - var(--cw-hdr));overflow:hidden;background:#0d1017 url("assets/walk1-steps.jpg") center/cover no-repeat}
 body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
-canvas.cw-film{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cw-film{position:absolute;inset:0}
+.cw-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;display:block}
 .cw-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top, rgba(8,10,15,.88) 0%, rgba(8,10,15,.34) 40%, rgba(8,10,15,0) 62%),linear-gradient(to bottom, rgba(8,10,15,.45) 0%, rgba(8,10,15,0) 22%)}
 .cw-progress{position:absolute;top:0;left:0;height:3px;background:#c2521e;width:0%;z-index:6}
 .cw-topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;z-index:5;pointer-events:none}
@@ -2410,7 +2411,14 @@ canvas.cw-film{position:absolute;inset:0;width:100%;height:100%;display:block}
        page. Audited storyboard: mockups/courthouse-opening/. -->
   <div class="cw-track" id="courthouse-walk">
     <div class="cw-stage" id="cw-stage">
-      <canvas class="cw-film" id="cw-film"></canvas>
+      <div class="cw-film" id="cw-film">
+        <img class="cw-frame" data-frame="0" src="assets/walk1-steps.jpg" srcset="assets/walk1-steps-960.jpg 960w, assets/walk1-steps.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" loading="eager">
+        <img class="cw-frame" data-frame="1" src="assets/walk2-lobby.jpg" srcset="assets/walk2-lobby-960.jpg 960w, assets/walk2-lobby.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%">
+        <img class="cw-frame" data-frame="2" src="assets/walk3-hallway.jpg" srcset="assets/walk3-hallway-960.jpg 960w, assets/walk3-hallway.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%">
+        <img class="cw-frame" data-frame="3" src="assets/walk4-door.jpg" srcset="assets/walk4-door-960.jpg 960w, assets/walk4-door.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:42% 50%">
+        <img class="cw-frame" data-frame="4" src="assets/walk5-corridor.jpg" srcset="assets/walk5-corridor-960.jpg 960w, assets/walk5-corridor.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%">
+        <img class="cw-frame" data-frame="5" src="assets/walk6-cell.jpg" srcset="assets/walk6-cell-960.jpg 960w, assets/walk6-cell.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%">
+      </div>
       <div class="cw-shade"></div>
       <div class="cw-progress" id="cw-progress"></div>
       <div class="cw-topbar">
@@ -2460,12 +2468,12 @@ canvas.cw-film{position:absolute;inset:0;width:100%;height:100%;display:block}
   </div>
 
   <div id="cw-stacked" aria-label="The Road to Jail, stacked version">
-    <figure><img src="assets/walk1-steps.webp" alt="The courthouse from the bottom of the steps" width="1280" height="720"><figcaption><div class="cw-kicker">Stop 1 · The Courthouse Steps</div><h2>Every road starts somewhere</h2><p>This one starts at the courthouse.</p></figcaption></figure>
-    <figure><img src="assets/walk2-lobby.webp" alt="Just inside the doors, the marble lobby" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 2 · Through the Doors</div><h2>Step inside</h2><p>Inside, the marble is cold and the docket is long.</p></figcaption></figure>
-    <figure><img src="assets/walk3-hallway.webp" alt="Down the marble hall toward the courtroom door" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 3 · The Long Hall</div><h2>Down the hall</h2><p>The charges walk down this hall ahead of him.</p></figcaption></figure>
-    <figure><img src="assets/walk4-door.webp" alt="Close on the courtroom door, ajar, light through the gap" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 4 · Courtroom 4</div><h2>The verdict door</h2><p>Behind this door, the verdict gets read out loud.</p></figcaption></figure>
-    <figure><img src="assets/walk5-corridor.webp" alt="The corridor of barred cell doors" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 5 · The Cell Block</div><h2>The hallway changes</h2><p>Past the courtroom, so does the tailoring.</p></figcaption></figure>
-    <figure><img src="assets/walk6-cell.webp" alt="Inside the cell" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 6 · End of the Road</div><h2>Home, at last</h2><p>Orange is the new everything.</p></figcaption></figure>
+    <figure><img src="assets/walk1-steps.jpg" alt="The courthouse from the bottom of the steps" width="1280" height="720"><figcaption><div class="cw-kicker">Stop 1 · The Courthouse Steps</div><h2>Every road starts somewhere</h2><p>This one starts at the courthouse.</p></figcaption></figure>
+    <figure><img src="assets/walk2-lobby.jpg" alt="Just inside the doors, the marble lobby" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 2 · Through the Doors</div><h2>Step inside</h2><p>Inside, the marble is cold and the docket is long.</p></figcaption></figure>
+    <figure><img src="assets/walk3-hallway.jpg" alt="Down the marble hall toward the courtroom door" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 3 · The Long Hall</div><h2>Down the hall</h2><p>The charges walk down this hall ahead of him.</p></figcaption></figure>
+    <figure><img src="assets/walk4-door.jpg" alt="Close on the courtroom door, ajar, light through the gap" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 4 · Courtroom 4</div><h2>The verdict door</h2><p>Behind this door, the verdict gets read out loud.</p></figcaption></figure>
+    <figure><img src="assets/walk5-corridor.jpg" alt="The corridor of barred cell doors" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 5 · The Cell Block</div><h2>The hallway changes</h2><p>Past the courtroom, so does the tailoring.</p></figcaption></figure>
+    <figure><img src="assets/walk6-cell.jpg" alt="Inside the cell" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 6 · End of the Road</div><h2>Home, at last</h2><p>Orange is the new everything.</p></figcaption></figure>
     <div class="cw-stack-cta"><a class="cw-cta" href="rap-sheet/">Read the Rap Sheet</a></div>
   </div>
 
@@ -5649,9 +5657,7 @@ canvas.cw-film{position:absolute;inset:0;width:100%;height:100%;display:block}
   "use strict";
   var track = document.getElementById("courthouse-walk");
   if (!track) return;
-  var stage = document.getElementById("cw-stage");
-  var canvas = document.getElementById("cw-film");
-  var ctx = canvas.getContext("2d");
+  var frames = Array.prototype.slice.call(track.querySelectorAll(".cw-frame"));
   var stops = Array.prototype.slice.call(track.querySelectorAll(".cw-stop"));
   var finalStop = document.getElementById("cw-finalstop");
   var cue = document.getElementById("cw-cue");
@@ -5660,38 +5666,8 @@ canvas.cw-film{position:absolute;inset:0;width:100%;height:100%;display:block}
   var stopnum = document.getElementById("cw-stopnum");
   var meterPct = document.getElementById("cw-meter-pct");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  var NAMES = ["walk1-steps","walk2-lobby","walk3-hallway","walk4-door","walk5-corridor","walk6-cell"];
-  var SMALL = window.innerWidth <= 760;
-  var FRAMES = NAMES.map(function(n){ return "assets/" + n + (SMALL ? "-960" : "") + ".webp"; });
-  var FOCUS = [0.50, 0.50, 0.50, 0.42, 0.50, 0.50];
-  var N = FRAMES.length;
+  var N = 6;
   var HOLD_AT = 0.86;
-
-  var imgs = [], flags = [], ready = false;
-  function loadFrame(i){
-    var im = new Image();
-    im.onload = function(){ flags[i] = true; if (i === 0){ ready = true; } };
-    im.src = FRAMES[i];
-    imgs[i] = im;
-  }
-  loadFrame(0);
-  function loadRest(){ for (var i = 1; i < N; i++){ loadFrame(i); } }
-  if (window.requestIdleCallback){ requestIdleCallback(loadRest, {timeout: 900}); }
-  else { setTimeout(loadRest, 350); }
-  function frameAt(idx){
-    if (flags[idx]){ return imgs[idx]; }
-    for (var j = idx - 1; j >= 0; j--){ if (flags[j]){ return imgs[j]; } }
-    return null;
-  }
-
-  function resize(){
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(stage.clientWidth * dpr);
-    canvas.height = Math.round(stage.clientHeight * dpr);
-  }
-  window.addEventListener("resize", resize);
-  resize();
 
   /* The stage fits under the sticky header at load and expands to full
      screen when the header hides on scroll down (its own nx-hidden class). */
@@ -5699,20 +5675,7 @@ canvas.cw-film{position:absolute;inset:0;width:100%;height:100%;display:block}
   if (hdr && window.MutationObserver){
     new MutationObserver(function(){
       document.body.classList.toggle("cw-hdr-hidden", hdr.classList.contains("nx-hidden"));
-      resize();
     }).observe(hdr, {attributes: true, attributeFilter: ["class"]});
-  }
-
-  function drawCover(img, alpha, scale, focusX){
-    var cw = canvas.width, ch = canvas.height;
-    var iw = img.naturalWidth, ih = img.naturalHeight;
-    var sc = Math.max(cw / iw, ch / ih) * scale;
-    var w = iw * sc, h = ih * sc;
-    var x = (cw - w) * focusX;
-    var y = (ch - h) * 0.5;
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(img, x, y, w, h);
-    ctx.globalAlpha = 1;
   }
 
   function render(t){
@@ -5724,17 +5687,14 @@ canvas.cw-film{position:absolute;inset:0;width:100%;height:100%;display:block}
     var bf = Math.min(Math.max((frac - 0.32) / 0.36, 0), 1);
     bf = bf * bf * (3 - 2 * bf);
 
-    if (ready){
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (p >= 1){
-        var last = frameAt(N - 1);
-        if (last){ drawCover(last, 1, 1 + 0.02, FOCUS[N - 1]); }
-      } else {
-        var base = frameAt(f);
-        if (base){ drawCover(base, 1, zoom, FOCUS[f]); }
-        if (bf > 0 && flags[f + 1]){ drawCover(imgs[f + 1], bf, 1 + 0.09 * (bf - 1) + 0.02 * p + 0.09, FOCUS[f + 1]); }
-      }
-    }
+    frames.forEach(function(img, idx){
+      var o = 0, sc = 1;
+      if (p >= 1){ o = (idx === N - 1) ? 1 : 0; sc = (idx === N - 1) ? 1.02 : 1; }
+      else if (idx === f){ o = 1; sc = zoom; }
+      else if (idx === f + 1){ o = bf; sc = 1.05 + 0.04 * bf; }
+      img.style.opacity = o.toFixed(3);
+      img.style.transform = "scale(" + sc.toFixed(4) + ")";
+    });
 
     var nearest = 0, nearestDist = 99;
     stops.forEach(function(el, i){
