@@ -142,7 +142,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cinzel:wght@700;900&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,900&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   :root{
     --red:#d94f35; --red-dark:#b3271e; --red-bright:#c1272d;
@@ -2370,12 +2370,110 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
   #cw-stacked .cw-stack-cta{display:block;text-align:center;padding:26px 22px 34px}
 }
 </style>
+
+<style>
+/* ================= THE COVER (Direction C, owner pick Dec 25) =================
+   The homepage opens as a magazine cover: full-bleed lights painting,
+   eagle nameplate, cover lines as real links, 34 COUNTS barcode.
+   The cover lives outside <main> (before the masthead) and is shown
+   only while the home view is active; the sync script at the end of
+   the body keeps it in step with the router. Strip this block, the
+   #magCover section and that script to revert. */
+#magCover{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000;color:#f3ecd9;font-family:Lora,Georgia,serif}
+#magCover[hidden]{display:none!important}
+.cv-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.cv-vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,10,6,.82) 0%,rgba(4,10,6,.28) 26%,rgba(4,10,6,0) 44%,rgba(4,10,6,.18) 68%,rgba(4,10,6,.92) 100%),radial-gradient(120% 90% at 50% 42%,rgba(0,0,0,0) 46%,rgba(3,8,5,.55) 100%)}
+.cv-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:16px 16px 84px;max-width:1180px;margin:0 auto;left:0;right:0}
+.cv-dateline{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:Oswald,sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.22em;color:#f3ecd9;border-top:2.5px solid #f3ecd9;border-bottom:1px solid rgba(243,236,217,.65);padding:6px 1px 5px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.cv-dateline b{color:#e8b33c}
+.cv-dl-mid{display:inline-flex;align-items:center;gap:7px;text-align:center}
+.cv-dl-crest{width:27px;height:27px;border-radius:50%;border:1.5px solid #c9a227;box-shadow:0 2px 10px rgba(0,0,0,.7);flex:0 0 auto}
+.cv-nameplate{text-align:center;margin-top:14px;text-shadow:0 3px 22px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
+.cv-nameplate h1{font-family:"Playfair Display",Georgia,serif;font-weight:900;color:#f3ecd9;font-size:clamp(40px,11.5vw,104px);line-height:.98;letter-spacing:.005em;text-transform:uppercase;margin:0}
+.cv-nameplate h1 .gold{color:#e8b33c}
+.cv-yr{display:flex;align-items:center;gap:10px;margin:10px auto 0;max-width:340px}
+.cv-yr::before,.cv-yr::after{content:"";flex:1;border-top:1.5px solid #c9a227}
+.cv-yr span{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:21px;letter-spacing:.52em;padding-left:.52em;color:#f3ecd9}
+.cv-tag{margin-top:9px;display:inline-block;font-family:Oswald,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.3em;color:#f3ecd9;background:linear-gradient(90deg,rgba(4,10,6,0),rgba(4,10,6,.62) 16%,rgba(4,10,6,.62) 84%,rgba(4,10,6,0));padding:7px 22px;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+.cv-tag b{color:#e8b33c}
+.cv-mid{flex:1 1 auto;position:relative;margin-top:8px}
+.cv-cline{position:absolute;width:37%;display:block;text-decoration:none;color:#f3ecd9;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
+.cv-cline .k{font-family:Oswald,sans-serif;font-weight:700;font-size:9px;letter-spacing:.26em;color:#e8b33c;margin:0}
+.cv-cline h3{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(16px,5vw,27px);line-height:1.12;color:#f3ecd9;margin:3px 0 0;text-transform:uppercase}
+.cv-cline p{font-size:11.5px;font-style:italic;line-height:1.4;color:rgba(243,236,217,.94);margin:3px 0 0}
+.cv-cline .pg{font-family:Oswald,sans-serif;font-weight:700;font-size:9px;letter-spacing:.2em;color:#f3ecd9;margin-top:4px;font-style:normal}
+.cv-tl{top:2%;left:0}
+.cv-tr{top:2%;right:0;text-align:right}
+.cv-bl{bottom:4%;left:0}
+.cv-br{bottom:4%;right:0;text-align:right}
+.cv-tr .k,.cv-br .k{color:#ff8a7d}
+.cv-cline.shop h3{color:#e8b33c}
+.cv-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.cv-price{font-family:Oswald,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.24em;color:#f3ecd9;text-shadow:0 1px 8px rgba(0,0,0,.9);line-height:1.7;margin:0}
+.cv-price b{display:block;color:#e8b33c;font-size:12.5px}
+.cv-barcode{background:#fdfcf7;padding:7px 8px 5px;width:118px;box-shadow:0 3px 14px rgba(0,0,0,.6)}
+.cv-barcode svg{display:block;width:100%;height:34px}
+.cv-bc-num{font-family:Oswald,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.3em;color:#111;text-align:center;margin:3px 0 0}
+.cv-cue{display:block;text-align:center;font-family:Oswald,sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.34em;color:rgba(243,236,217,.9);margin-top:12px;text-shadow:0 1px 6px rgba(0,0,0,.9);text-decoration:none}
+@media (max-width:374px){.cv-nameplate h1{font-size:38px}.cv-dateline{font-size:8.5px;letter-spacing:.16em}}
+/* ================= /THE COVER ================= */
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <div id="cur-ring" aria-hidden="true"></div>
 <div id="cur-dot" aria-hidden="true"></div>
 
+
+
+<!-- ================= THE COVER (Direction C, owner pick Dec 25) =================
+     Magazine cover opening. Shown only on the home view (see the sync
+     script at the end of the body). The masthead below is the issue's
+     running head for the rest of the page. -->
+<section id="magCover" aria-label="Cover: Trump for Prison 2028, the Christmas Special Issue">
+  <img class="cv-art" src="hero-a-lights.webp" alt="Painting: Donald Trump tangled in Christmas lights" width="1408" height="1760">
+  <div class="cv-vig" aria-hidden="true"></div>
+  <div class="cv-in">
+    <div class="cv-dateline"><span>CHRISTMAS DAY 2026</span><span class="cv-dl-mid"><img class="cv-dl-crest" src="emblem-eagle.webp" alt="" width="54" height="54"><span><b>&#9733;</b> THE CHRISTMAS SPECIAL ISSUE <b>&#9733;</b></span></span><span>EST. ON THE RECORD</span></div>
+    <div class="cv-nameplate">
+      <h1>Trump <span class="gold">for</span> Prison</h1>
+      <div class="cv-yr"><span>2028</span></div>
+      <p class="cv-tag">EVERY JOKE COMES WITH <b>A RECEIPT</b></p>
+    </div>
+    <div class="cv-mid">
+      <a class="cv-cline cv-tl" href="#christmas-special">
+        <p class="k">THE COVER STORY</p>
+        <h3>Pokazhi Cheki: The Christmas Special</h3>
+        <p>He came back. Just not the way the billboards promised.</p>
+        <p class="pg">PAGE 6</p>
+      </a>
+      <a class="cv-cline cv-tr" href="/pardons/">
+        <p class="k">THE LEDGER</p>
+        <h3>1,800 Pardons, Name by Name</h3>
+        <p>96 percent skipped the guidelines. We kept the list.</p>
+        <p class="pg">PAGE 12</p>
+      </a>
+      <a class="cv-cline cv-bl" href="/epstein/">
+        <p class="k">THE READING ROOM</p>
+        <h3>Inside the Epstein Files</h3>
+        <p>The law, the override votes, and the lawsuits.</p>
+        <p class="pg">PAGE 24</p>
+      </a>
+      <a class="cv-cline cv-br shop" href="/shop/">
+        <p class="k">THE SHOP</p>
+        <h3>Wear the Receipts</h3>
+        <p>Tees, hats, mugs and the poster.</p>
+        <p class="pg">PAGE 44</p>
+      </a>
+    </div>
+    <div class="cv-foot">
+      <p class="cv-price">PRICE:<b>ONE CONVICTION</b></p>
+      <div class="cv-barcode"><svg viewBox="0 0 118 34" preserveAspectRatio="none" aria-hidden="true"><g fill="#111"><rect x="1" y="0" width="2.4" height="34"/><rect x="5" y="0" width="1.2" height="34"/><rect x="8.4" y="0" width="3.2" height="34"/><rect x="13.4" y="0" width="1.2" height="34"/><rect x="16.4" y="0" width="2" height="34"/><rect x="20.6" y="0" width="1.2" height="34"/><rect x="23.4" y="0" width="4" height="34"/><rect x="29.4" y="0" width="1.4" height="34"/><rect x="32.8" y="0" width="2.2" height="34"/><rect x="37" y="0" width="1.2" height="34"/><rect x="40" y="0" width="3" height="34"/><rect x="45" y="0" width="1.2" height="34"/><rect x="48" y="0" width="2.4" height="34"/><rect x="52.4" y="0" width="1.2" height="34"/><rect x="55.6" y="0" width="3.4" height="34"/><rect x="61" y="0" width="1.4" height="34"/><rect x="64.4" y="0" width="2" height="34"/><rect x="68.4" y="0" width="1.2" height="34"/><rect x="71.4" y="0" width="4.2" height="34"/><rect x="77.6" y="0" width="1.4" height="34"/><rect x="81" y="0" width="2.2" height="34"/><rect x="85.2" y="0" width="1.2" height="34"/><rect x="88.2" y="0" width="3" height="34"/><rect x="93.2" y="0" width="1.4" height="34"/><rect x="96.6" y="0" width="2.4" height="34"/><rect x="101" y="0" width="1.2" height="34"/><rect x="104" y="0" width="3.2" height="34"/><rect x="109.2" y="0" width="1.4" height="34"/><rect x="112.4" y="0" width="2.2" height="34"/><rect x="116" y="0" width="1.4" height="34"/></g></svg><p class="cv-bc-num">34 COUNTS</p></div>
+    </div>
+    <a class="cv-cue" href="#christmas-special">INSIDE THE ISSUE &#9660;</a>
+  </div>
+</section>
+<!-- ================= /THE COVER ================= -->
 
 <header class="topbar nx-header" id="nxHeader">
   <div class="nx-header-in">
@@ -6004,6 +6102,28 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
   document.getElementById("bookedBtn").addEventListener("click",function(){ card.style.display="flex"; });
   document.getElementById("bookedClose").addEventListener("click",function(){ card.style.display="none"; });
   card.addEventListener("click",function(e){ if(e.target===card) card.style.display="none"; });
+})();
+</script>
+
+<script>
+/* THE COVER sync: the magazine cover belongs to the home view only.
+   The router marks the active view container with .active; keep the
+   cover visible exactly while #view-home is the active view. */
+(function(){
+  var cover = document.getElementById("magCover");
+  if(!cover) return;
+  function sync(){
+    var home = document.getElementById("view-home");
+    cover.hidden = !(home && home.classList.contains("active"));
+  }
+  sync();
+  if(window.MutationObserver){
+    var mo = new MutationObserver(sync);
+    document.querySelectorAll(".view").forEach(function(v){
+      mo.observe(v, {attributes:true, attributeFilter:["class"]});
+    });
+  }
+  window.addEventListener("hashchange", sync);
 })();
 </script>
 </body>
