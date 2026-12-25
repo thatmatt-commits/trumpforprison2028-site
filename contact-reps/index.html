@@ -7,23 +7,21 @@
     <meta name="description" content="Find your House member and two Senators, pick a topic from the record, and send a letter that counts: impeachment, Epstein files, pardons, boat strikes." />
     <link rel="canonical" href="https://trumpforprison2028.com/contact-reps/" />
     <meta name="robots" content="index, follow" />
-    <meta property="og:type" content="article" />
+    <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Trump for Prison 2028" />
-    <meta property="og:title" content="Contact Your Reps | Trump for Prison 2028" />
-    <meta property="og:description" content="Three people in Washington work for you. Enter a ZIP, pick a topic from the documented record, and the letter is written: copy it, open the official form, send it." />
+    <meta property="og:title" content="Contact Your Reps: Find Your House Member and Senators | Trump for Prison 2028" />
+    <meta property="og:description" content="Three more names for your Christmas card list. Enter your ZIP for your House member, both senators and a letter with receipts." />
     <meta property="og:url" content="https://trumpforprison2028.com/contact-reps/" />
-    <meta property="og:image" content="https://trumpforprison2028.com/assets/og-card.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Trump in an orange jumpsuit being handcuffed: Trump for Prison 2028, Make Accountability Great Again" />
+    <meta property="og:image" content="https://trumpforprison2028.com/hero-a-lights.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Contact Your Reps | Trump for Prison 2028" />
-    <meta name="twitter:description" content="Your House member and both Senators, a letter written from the record, and the official form it goes to. About a minute, start to sent." />
-    <meta name="twitter:image" content="https://trumpforprison2028.com/assets/og-card.jpg" />
-    <meta name="twitter:image:alt" content="Trump in an orange jumpsuit being handcuffed: Trump for Prison 2028, Make Accountability Great Again" />
+    <meta name="twitter:title" content="Contact Your Reps: Find Your House Member and Senators | Trump for Prison 2028" />
+    <meta name="twitter:description" content="Three more names for your Christmas card list. Enter your ZIP for your House member, both senators and a letter with receipts." />
+    <meta name="twitter:image" content="https://trumpforprison2028.com/hero-a-lights.webp" />
     <link rel="icon" href="../icon-xmas.webp" />
     <title>Contact Your Reps: Find Your House Member and Senators | Trump for Prison 2028</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
     <script type="application/ld+json">
@@ -715,11 +713,14 @@ html,body{overflow-x:clip}
 
 </style>
 <link rel="stylesheet" href="../wi-theme.css">
+<link rel="stylesheet" href="/system2-components.css">
+<link rel="stylesheet" href="/desktop.css">
 <style>
 .xmas-garland{height:30px;background:url(../assets/garland-photo.webp) center/cover no-repeat;animation:xmasTwinkle 1.6s ease-in-out infinite alternate}
 @keyframes xmasTwinkle{from{filter:brightness(.82)}to{filter:brightness(1.25)}}
 @media (prefers-reduced-motion: reduce){.xmas-garland{animation:none}}
 </style>
+<style data-s2-paper-fix="1">.rep-form.s2-rail{background:linear-gradient(180deg,#FFFDF6,var(--s2-paper) 60%,var(--s2-paper-dim));color:var(--s2-ink)}</style>
 </head>
   <body>
 <div class="nx-progress" aria-hidden="true"><i id="nxProgressBar"></i></div>
@@ -785,10 +786,10 @@ html,body{overflow-x:clip}
           <p class="method">The method, printed with the tool: this page is a static page with no server behind it. What you type is never stored and never sent to us. Your address travels from your browser to the U.S. Census Bureau's geocoder and back. The member list is the open congress-legislators dataset, embedded in this page on December 19, 2026. The letters say only what the record on this site documents, with the labels exact.</p>
         </section>
 
-        <div class="stats" aria-label="Key figures">
-          <div class="stat"><b>539</b><span>Members listed · House and Senate</span></div>
-          <div class="stat"><b>3</b><span>Of them work for you</span></div>
-          <div class="stat"><b>0</b><span>Addresses stored by this page</span></div>
+        <div class="stats s2-tally" aria-label="Key figures">
+          <div class="stat s2-tally__cell"><b>539</b><span>Members listed · House and Senate</span></div>
+          <div class="stat s2-tally__cell"><b>3</b><span>Of them work for you</span></div>
+          <div class="stat s2-tally__cell"><b>0</b><span>Addresses stored by this page</span></div>
         </div>
       </div>
 
@@ -829,16 +830,16 @@ html,body{overflow-x:clip}
           <div class="ledger-head"><h2>Find Your Three</h2></div>
           <p class="ledger-note">Your House member is drawn by district lines, so an address beats a ZIP. A ZIP alone finds your Senators every time, and your House member too in single-district states. Everywhere else a ZIP can span several districts, and this page will tell you so instead of guessing.</p>
 
-          <form class="rep-form" id="repForm">
+          <form class="rep-form s2-rail" id="repForm">
             <div class="fld">
               <label for="addr">Street address (optional, for an exact district match)</label>
-              <input id="addr" name="addr" type="text" autocomplete="street-address" placeholder="123 Main St, Springfield" />
+              <input class="s2-find" id="addr" name="addr" type="text" autocomplete="street-address" placeholder="123 Main St, Springfield" />
             </div>
             <div class="fld">
               <label for="zip">ZIP code</label>
-              <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="62701" />
+              <input class="s2-find" id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="62701" />
             </div>
-            <button class="tool-go" id="findBtn" type="submit">★ Find My Three</button>
+            <button class="tool-go s2-plate-btn" id="findBtn" type="submit">★ Find My Three</button>
             <p class="find-status" id="findStatus" role="status" aria-live="polite"></p>
           </form>
 
