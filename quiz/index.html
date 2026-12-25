@@ -5,11 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trump or Messiah? The Quiz | Trump for Prison 2028</title>
 <meta name="description" content="Ten lines. Two buttons. Some were said by the Messiah. Some were said about, or by, Donald Trump. The lines blur. The receipts do not.">
-<meta property="og:title" content="Trump or Messiah? The Quiz">
-<meta property="og:description" content="Ten lines. Two buttons. The second coming got booked.">
-<meta property="og:image" content="https://trumpforprison2028.com/og-card-xmas.jpg">
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Trump for Prison 2028" />
+<meta property="og:title" content="Trump or Messiah? The Quiz | Trump for Prison 2028" />
+<meta property="og:description" content="A Christmas reading in ten lines. Two buttons. Words of the Messiah or praise for Trump? Watch for the lines he said himself." />
+<meta property="og:url" content="https://trumpforprison2028.com/quiz/" />
+<meta property="og:image" content="https://trumpforprison2028.com/hero-a-lights.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Trump or Messiah? The Quiz | Trump for Prison 2028" />
+<meta name="twitter:description" content="A Christmas reading in ten lines. Two buttons. Words of the Messiah or praise for Trump? Watch for the lines he said himself." />
+<meta name="twitter:image" content="https://trumpforprison2028.com/hero-a-lights.webp" />
 <link rel="icon" href="/icon-xmas.webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Lora:ital@0;1&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
@@ -36,6 +45,9 @@
   #tb-shop:active{transform:translateY(2px);box-shadow:none}
   body{padding-bottom:118px}
 </style>
+
+<link rel="stylesheet" href="/system2-components.css">
+<link rel="stylesheet" href="/desktop.css">
 </head>
 <body>
 <div class="garland" aria-hidden="true"></div>
@@ -44,29 +56,29 @@
   <p class="kicker">&#9733; THE CHRISTMAS QUIZ &#9733;</p>
   <h1>TRUMP<br>OR <span>MESSIAH?</span></h1>
   <p class="stand">Ten lines. Two buttons. Some were said by the Messiah. Some were said by Donald Trump, or about him by the people who love him most. The lines blur. The receipts do not.</p>
-  <button class="bigbtn" id="startBtn">START</button>
+  <button class="bigbtn s2-index-tab" id="startBtn">START</button>
   <p class="foot">A Christmas game from <a href="/">Trump for Prison 2028</a>. Every answer comes with its receipt.</p>
 </div>
 
 <div id="game" hidden>
   <p class="prog" id="prog">LINE 1 OF 10</p>
   <p class="quote" id="quote"></p>
-  <button class="bigbtn" data-pick="trump">TRUMP</button>
-  <button class="bigbtn alt" data-pick="messiah">THE MESSIAH</button>
+  <button class="bigbtn s2-index-tab" data-pick="trump">TRUMP</button>
+  <button class="bigbtn alt s2-index-tab" data-pick="messiah">THE MESSIAH</button>
   <p class="receipt" id="receipt"></p>
-  <button class="bigbtn" id="nextBtn" hidden style="background:transparent;border-color:#f4efe4">NEXT &#8594;</button>
+  <button class="bigbtn s2-index-tab" id="nextBtn" hidden style="background:transparent;border-color:#f4efe4">NEXT &#8594;</button>
 </div>
 
 <div id="end" hidden>
   <p class="kicker">&#9733; FINAL SCORE &#9733;</p>
   <div class="card">
     <p class="score" id="scoreLine"></p>
-    <p id="verdict" style="font-size:16.5px;line-height:1.55;margin:0"></p>
+    <p class="s2-stamp s2-stamp--lg s2-stamp--inline" id="verdict" style="font-size:16.5px;line-height:1.55;margin:0"></p>
     <p style="font-family:Oswald,sans-serif;letter-spacing:.2em;font-size:12.5px;color:#e8b33c;margin:16px 0 0">TRUMP OR MESSIAH? &#9733; TRUMPFORPRISON2028.COM</p>
   </div>
   <p style="font-size:15.5px">Screenshot it. Send it to someone who needs it.</p>
   <p><a href="/#christmas-special">&#9733; WATCH THE CHRISTMAS SPECIAL</a></p>
-  <button class="bigbtn alt" id="againBtn">PLAY AGAIN</button>
+  <button class="bigbtn alt s2-index-tab" id="againBtn">PLAY AGAIN</button>
 </div>
 
 <script>
