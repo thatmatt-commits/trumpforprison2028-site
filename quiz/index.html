@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trump or Messiah? The Quiz | Trump for Prison 2028</title>
+<meta name="description" content="Ten lines. Two buttons. Some were said by the Messiah. Some were said about, or by, Donald Trump. The lines blur. The receipts do not.">
+<meta property="og:title" content="Trump or Messiah? The Quiz">
+<meta property="og:description" content="Ten lines. Two buttons. The second coming got booked.">
+<meta property="og:image" content="https://trumpforprison2028.com/og-card-xmas.jpg">
+<link rel="icon" href="/icon-xmas.webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Lora:ital@0;1&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0d2115;color:#f4efe4;font-family:Lora,serif;text-align:center;padding:0 18px 60px}
+  .garland{height:30px;margin:0 -18px;background:radial-gradient(circle at 10px 11px,#e8b33c 4px,transparent 5px),radial-gradient(circle at 42px 18px,#d94f35 4px,transparent 5px),radial-gradient(circle at 74px 9px,#3f9e4d 4px,transparent 5px),radial-gradient(circle at 106px 18px,#e8b33c 4px,transparent 5px);background-size:128px 30px;background-repeat:repeat-x;animation:tw 1.6s ease-in-out infinite alternate}
+  @keyframes tw{from{filter:brightness(.82)}to{filter:brightness(1.25)}}
+  .kicker{font-family:Oswald,sans-serif;letter-spacing:.34em;color:#e8b33c;font-size:12.5px;font-weight:700;margin:30px 0 8px}
+  h1{font-family:"Alfa Slab One",serif;font-size:clamp(38px,10vw,64px);line-height:1.05;margin:0 0 10px}
+  h1 span{color:#d94f35}
+  .stand{font-size:17px;line-height:1.55;max-width:480px;margin:0 auto 26px}
+  .bigbtn{font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.14em;font-size:17px;background:#b3271e;color:#f4efe4;border:3px solid #e8b33c;padding:16px 22px;cursor:pointer;width:min(420px,100%);margin:6px auto;display:block}
+  .bigbtn.alt{background:#16301f}
+  .quote{font-family:"Alfa Slab One",serif;font-size:clamp(24px,6.4vw,36px);line-height:1.3;max-width:560px;margin:18px auto;min-height:120px;display:flex;align-items:center;justify-content:center}
+  .prog{font-family:Oswald,sans-serif;letter-spacing:.26em;font-size:12px;color:#9aa0ab}
+  .receipt{font-size:15px;font-style:italic;color:#e8b33c;max-width:480px;margin:14px auto 0;min-height:44px}
+  .score{font-family:"Alfa Slab One",serif;font-size:clamp(30px,8vw,48px);margin:10px 0}
+  .card{border:3px solid #e8b33c;max-width:440px;margin:22px auto;padding:22px 16px;background:#16301f}
+  a{color:#e8b33c}
+  .foot{font-size:13px;color:#9aa0ab;margin-top:34px}
+  @media (prefers-reduced-motion: reduce){.garland{animation:none}}
+</style>
+</head>
+<body>
+<div class="garland" aria-hidden="true"></div>
+
+<div id="start">
+  <p class="kicker">&#9733; THE CHRISTMAS QUIZ &#9733;</p>
+  <h1>TRUMP<br>OR <span>MESSIAH?</span></h1>
+  <p class="stand">Ten lines. Two buttons. Some were said by the Messiah. Some were said by Donald Trump, or about him by the people who love him most. The lines blur. The receipts do not.</p>
+  <button class="bigbtn" id="startBtn">START</button>
+  <p class="foot">A Christmas game from <a href="/">Trump for Prison 2028</a>. Every answer comes with its receipt.</p>
+</div>
+
+<div id="game" hidden>
+  <p class="prog" id="prog">LINE 1 OF 10</p>
+  <p class="quote" id="quote"></p>
+  <button class="bigbtn" data-pick="trump">TRUMP</button>
+  <button class="bigbtn alt" data-pick="messiah">THE MESSIAH</button>
+  <p class="receipt" id="receipt"></p>
+  <button class="bigbtn" id="nextBtn" hidden style="background:transparent;border-color:#f4efe4">NEXT &#8594;</button>
+</div>
+
+<div id="end" hidden>
+  <p class="kicker">&#9733; FINAL SCORE &#9733;</p>
+  <div class="card">
+    <p class="score" id="scoreLine"></p>
+    <p id="verdict" style="font-size:16.5px;line-height:1.55;margin:0"></p>
+    <p style="font-family:Oswald,sans-serif;letter-spacing:.2em;font-size:12.5px;color:#e8b33c;margin:16px 0 0">TRUMP OR MESSIAH? &#9733; TRUMPFORPRISON2028.COM</p>
+  </div>
+  <p style="font-size:15.5px">Screenshot it. Send it to someone who needs it.</p>
+  <p><a href="/#christmas-special">&#9733; WATCH THE CHRISTMAS SPECIAL</a></p>
+  <button class="bigbtn alt" id="againBtn">PLAY AGAIN</button>
+</div>
+
+<script>
+var Q = [
+  {t:"I am the chosen one.", a:"trump", r:"Donald Trump, August 21, 2019. He looked up at the sky when he said it."},
+  {t:"Blessed are the meek, for they shall inherit the earth.", a:"messiah", r:"The Messiah. Matthew 5:5."},
+  {t:"Nobody has done more for Christianity than I have.", a:"trump", r:"Donald Trump, 2021. The Babylon Bee wrote it as satire in 2019. He said it for real two years later."},
+  {t:"My kingdom is not of this world.", a:"messiah", r:"The Messiah. John 18:36."},
+  {t:"He is the second coming of God.", a:"trump", r:"Wayne Allyn Root, about Donald Trump, 2019. Trump shared it approvingly."},
+  {t:"Love your enemies, and pray for those who persecute you.", a:"messiah", r:"The Messiah. Matthew 5:44."},
+  {t:"I alone can fix it.", a:"trump", r:"Donald Trump, Republican National Convention, 2016."},
+  {t:"Render unto Caesar the things that are Caesar's.", a:"messiah", r:"The Messiah. Matthew 22:21."},
+  {t:"I could stand in the middle of Fifth Avenue and shoot somebody, and I wouldn't lose any voters.", a:"trump", r:"Donald Trump, Iowa, January 2016."},
+  {t:"Let the little children come to me.", a:"messiah", r:"The Messiah. Matthew 19:14."}
+];
+var i = 0, score = 0;
+var startEl = document.getElementById("start"), gameEl = document.getElementById("game"), endEl = document.getElementById("end");
+function show(el){ startEl.hidden = el!==startEl; gameEl.hidden = el!==gameEl; endEl.hidden = el!==endEl; }
+function ask(){
+  document.getElementById("prog").textContent = "LINE " + (i+1) + " OF " + Q.length + "  ·  SCORE " + score;
+  document.getElementById("quote").textContent = "\u201C" + Q[i].t + "\u201D";
+  document.getElementById("receipt").textContent = "";
+  document.getElementById("nextBtn").hidden = true;
+  gameEl.querySelectorAll("[data-pick]").forEach(function(b){ b.disabled = false; });
+}
+gameEl.querySelectorAll("[data-pick]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var right = b.getAttribute("data-pick") === Q[i].a;
+    if (right) score++;
+    document.getElementById("receipt").textContent = (right ? "Correct. " : "Not quite. ") + Q[i].r;
+    gameEl.querySelectorAll("[data-pick]").forEach(function(x){ x.disabled = true; });
+    var n = document.getElementById("nextBtn");
+    n.textContent = i === Q.length - 1 ? "SEE THE SCORE \u2192" : "NEXT \u2192";
+    n.hidden = false;
+  });
+});
+document.getElementById("nextBtn").addEventListener("click", function(){
+  i++;
+  if (i < Q.length) { ask(); return; }
+  document.getElementById("scoreLine").textContent = score + " OF " + Q.length;
+  var v = score === 10 ? "Perfect score. The lines were never the hard part." :
+          score >= 7 ? "Strong. And you see the problem: the blur is the point." :
+          score >= 4 ? "Understandable. One of them has a merch store." :
+                       "Do not worry. It gets confusing when one of them sells a Bible.";
+  document.getElementById("verdict").textContent = v;
+  show(endEl);
+});
+document.getElementById("startBtn").addEventListener("click", function(){ i = 0; score = 0; show(gameEl); ask(); });
+document.getElementById("againBtn").addEventListener("click", function(){ i = 0; score = 0; show(gameEl); ask(); });
+</script>
+</body>
+</html>
