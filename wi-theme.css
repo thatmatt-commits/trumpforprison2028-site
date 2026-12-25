@@ -1,31 +1,31 @@
 /* ============================================================
    WALK-IN RETHEME LAYER (trial mockup, not live)
    Palette and type extracted from ~/workspace/trials/walk-in/index.html
-   ink #141821 · dark #0d1017 · cream #f1eee8 · rust #c2521e
+   ink #16301f · dark #0d2115 · cream #f1eee8 · rust #b3271e
    body text #2b2f38 · muted #6a707c
    ============================================================ */
 :root{
-  --ink:#141821; --dark:#0d1017; --cream:#f1eee8; --rust:#c2521e;
-  --rust-bright:#d96a35; --rust-dark:#8f3a12; --paper-wi:#faf7f1;
+  --ink:#16301f; --dark:#0d2115; --cream:#f1eee8; --rust:#b3271e;
+  --rust-bright:#d94f35; --rust-dark:#7c1a12; --paper-wi:#faf7f1;
   --cream-2:#eae5da; --line-wi:#d9d2c2; --soft-wi:#3a3f47; --muted-wi:#6a707c;
   --tan:#c98d54; --tan-bright:#d98a3a; --tan-pale:#f5ddba;
   /* remap every variable generation the site uses */
-  --red:#c2521e; --red-dark:#8f3a12; --red-poster:#c2521e;
-  --navy:#141821; --navy-deep:#0d1017;
+  --red:#b3271e; --red-dark:#7c1a12; --red-poster:#b3271e;
+  --navy:#16301f; --navy-deep:#0d2115;
   --paper:#f1eee8; --gold:#c98d54; --line:#d9d2c2;
-  --rd-red:#c2521e; --rd-red-bright:#d96a35; --rd-navy:#141821; --rd-navy-2:#0d1017;
-  --rd-cream:#f1eee8; --rd-cream-2:#eae5da; --rd-paper:#faf7f1; --rd-ink:#141821;
+  --rd-red:#b3271e; --rd-red-bright:#d94f35; --rd-navy:#16301f; --rd-navy-2:#0d2115;
+  --rd-cream:#f1eee8; --rd-cream-2:#eae5da; --rd-paper:#faf7f1; --rd-ink:#16301f;
   --rd-muted:#6a707c; --rd-gold:#d98a3a;
-  --nx-red:#c2521e; --nx-red2:#d96a35; --nx-navy:#141821; --nx-navy2:#0d1017;
-  --nx-cream:#f1eee8; --nx-paper:#faf7f1; --nx-ink:#141821; --nx-soft:#3a3f47;
+  --nx-red:#b3271e; --nx-red2:#d94f35; --nx-navy:#16301f; --nx-navy2:#0d2115;
+  --nx-cream:#f1eee8; --nx-paper:#faf7f1; --nx-ink:#16301f; --nx-soft:#3a3f47;
   --nx-muted:#6a707c; --nx-gold:#c98d54; --nx-line:#d9d2c2;
 }
-::selection{background:#c2521e;color:#f1eee8}
+::selection{background:#b3271e;color:#f1eee8}
 
 /* ---------- type treatment: condensed heads, italic serif sublines, rust kickers ---------- */
-.mast-kicker{color:#c2521e !important;letter-spacing:.3em !important}
+.mast-kicker{color:#b3271e !important;letter-spacing:.3em !important}
 .page-kicker,.lead-date,.w-date,.rail-cap-bar{
-  color:#c2521e !important;letter-spacing:.28em !important;text-transform:uppercase;
+  color:#b3271e !important;letter-spacing:.28em !important;text-transform:uppercase;
 }
 .page-title,.ledger-head h2,.nx-jail-head h2,.section-head h2,.song-sec h2{
   font-family:"Oswald",sans-serif !important;font-weight:700 !important;
@@ -35,11 +35,11 @@
 .page-sub,.mast-slogan,.section-intro,.ledger-note,.lead .method{
   font-family:"Lora",Georgia,"Times New Roman",serif !important;font-style:italic;
 }
-.nx-jail-head h2 span,.nx-sitemap-head h2 span{color:#c2521e}
+.nx-jail-head h2 span,.nx-sitemap-head h2 span{color:#b3271e}
 
 /* ---------- chrome: progress thread, header, stripes ---------- */
-.nx-progress i{background:linear-gradient(90deg,#d98a3a,#c2521e) !important}
-.mast-stripes{background:repeating-linear-gradient(90deg,#141821 0 34px,#f1eee8 34px 68px) !important;border-bottom:3px solid #c2521e !important}
+.nx-progress i{background:linear-gradient(90deg,#d98a3a,#b3271e) !important}
+.mast-stripes{background:repeating-linear-gradient(90deg,#16301f 0 34px,#f1eee8 34px 68px) !important;border-bottom:3px solid #b3271e !important}
 
 /* ---------- reveal on scroll (wi layer) ---------- */
 .wi-rv{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,.9,.3,1)}
@@ -49,21 +49,21 @@
 .wi-rv.wi-in{opacity:1;transform:none}
 
 /* ---------- parallax band (walk-in frames, full bleed) ---------- */
-.wi-band{position:relative;overflow:hidden;height:330px;margin:34px 0;border-top:3px solid #141821;border-bottom:3px solid #141821;background:#0d1017}
+.wi-band{position:relative;overflow:hidden;height:330px;margin:34px 0;border-top:3px solid #16301f;border-bottom:3px solid #16301f;background:#0d2115}
 .wi-band img.plx{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
 .wi-band .wi-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,10,15,.84) 0%,rgba(8,10,15,.25) 45%,rgba(8,10,15,0) 70%)}
 .wi-band .wi-cap{position:absolute;left:0;right:0;bottom:0;padding:0 22px 26px;text-align:center;color:#f1eee8;z-index:2}
-.wi-band .wi-kicker{font-family:"Oswald",sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#e88a54;margin-bottom:8px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.wi-band .wi-kicker{display:inline-block;background:#16301f;padding:6px 10px 5px 13px;font-family:"Oswald",sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#e88a54;margin-bottom:8px}
 .wi-band .wi-head{font-family:"Oswald",sans-serif;font-size:clamp(26px,7vw,44px);font-weight:700;line-height:1.02;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.65)}
 .wi-band .wi-sub{margin:10px auto 0;max-width:36ch;font-family:"Lora",Georgia,serif;font-style:italic;font-size:17px;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.wi-band a.wi-cta{display:inline-block;margin-top:16px;background:#c2521e;color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:14px 24px;border-radius:3px;box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.wi-band a.wi-cta{display:inline-block;margin-top:16px;background:#b3271e;color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:14px 24px;border-radius:3px;box-shadow:0 6px 22px rgba(0,0,0,.45)}
 
 /* ---------- illustration spot (interior pages) ---------- */
 .wi-spot{margin:26px 0 8px}
-.wi-spot .wi-frame{overflow:hidden;border:3px solid #141821;box-shadow:8px 8px 0 #141821;line-height:0}
+.wi-spot .wi-frame{overflow:hidden;border:3px solid #16301f;box-shadow:8px 8px 0 #16301f;line-height:0}
 .wi-spot img{width:100%;height:auto;display:block;will-change:transform}
 .wi-spot figcaption{margin-top:14px;font-size:13px;line-height:1.5;color:#3a3f47}
-.wi-spot figcaption strong{display:block;font-family:"Oswald",sans-serif;font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#c2521e;margin-bottom:3px}
+.wi-spot figcaption strong{display:block;font-family:"Oswald",sans-serif;font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#b3271e;margin-bottom:3px}
 .wi-spot figcaption .ill{display:block;margin-top:2px;font-size:11.5px;color:#6a707c;font-style:italic;font-family:"Lora",Georgia,serif}
 
 /* ---------- stats stamp moment ---------- */
@@ -71,7 +71,7 @@
 .wi-stamp{
   position:absolute;top:-24px;right:2px;z-index:3;pointer-events:none;
   font-family:"Oswald",sans-serif;font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
-  color:#c2521e;border:3px solid #c2521e;border-radius:4px;padding:6px 10px 5px;
+  color:#b3271e;border:3px solid #b3271e;border-radius:4px;padding:6px 10px 5px;
   background:rgba(241,238,232,.82);opacity:0;transform:scale(2.3) rotate(-16deg);
 }
 .wi-stamp.wi-in{opacity:1;transform:scale(1) rotate(-7deg);transition:transform .38s cubic-bezier(.2,2.2,.4,1),opacity .16s ease}
@@ -80,11 +80,11 @@
 .wi-stops{margin:14px 14px 0;padding:16px 14px 6px;border-top:2px solid #d9d2c2;text-align:center}
 .wi-stops .wi-dots{display:flex;justify-content:center;gap:7px;margin-bottom:12px}
 .wi-stops .wi-dots i{width:26px;height:5px;background:#d9d2c2;border-radius:2px;transition:background .3s}
-.wi-stops .wi-dots i.done{background:#c2521e}
-.wi-stops .wi-stop-kicker{font-family:"Oswald",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#c2521e}
-.wi-stops .wi-stop-head{font-family:"Oswald",sans-serif;font-size:clamp(22px,6vw,32px);font-weight:700;text-transform:uppercase;line-height:1.05;color:#141821;margin-top:5px}
+.wi-stops .wi-dots i.done{background:#b3271e}
+.wi-stops .wi-stop-kicker{font-family:"Oswald",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#b3271e}
+.wi-stops .wi-stop-head{font-family:"Oswald",sans-serif;font-size:clamp(22px,6vw,32px);font-weight:700;text-transform:uppercase;line-height:1.05;color:#16301f;margin-top:5px}
 .wi-stops .wi-stop-sub{font-family:"Lora",Georgia,serif;font-style:italic;font-size:16px;color:#3a3f47;margin-top:6px}
-.wi-stops .wi-stop-cta{display:none;margin-top:14px;background:#c2521e;color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:14px 24px;border-radius:3px}
+.wi-stops .wi-stop-cta{display:none;margin-top:14px;background:#b3271e;color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:14px 24px;border-radius:3px}
 .wi-stops.at-end .wi-stop-cta{display:inline-block}
 
 /* hero photo gentle parallax headroom */
@@ -98,20 +98,20 @@
    move to cream or ink with hairline rules; rust stays only on kickers,
    small rules, counters, the CTA button, progress segments, stamps, small
    tags, and hover states. Markup, content, and animation are unchanged. */
-.breaking-bar{background:#f1eee8 !important;border-top:1px solid #141821 !important;border-bottom:1px solid #141821 !important;color:#141821 !important}
-.breaking-bar .bb-label{background:#c2521e !important;color:#f1eee8 !important}
-.breaking-bar .bb-links a{color:#141821 !important}
-.breaking-bar .bb-links a b{color:#c2521e !important}
-.breaking-bar .bb-links a:hover{color:#c2521e !important;border-bottom-color:#c2521e !important}
-.breaking-bar .bb-all{background:#141821 !important;color:#f1eee8 !important}
-.booking-tape{background:#141821 !important;color:#f1eee8 !important}
-.ticker{background:#f1eee8 !important;color:#141821 !important;border-top:1px solid #d9d2c2 !important;border-bottom:1px solid #141821 !important}
-.stripes{background:linear-gradient(180deg,#eae5da 0 58%,#f1eee8 58% 100%) !important;box-shadow:inset 0 -1px 0 #141821}
-.lockup{background:#141821 !important;border-top:1px solid #d9d2c2 !important;border-bottom:1px solid #d9d2c2 !important}
-.contact-side{background:#141821 !important}
-.value.red h3{background:#141821 !important}
-.socials a.alt{background:#f1eee8 !important;color:#141821 !important;box-shadow:inset 0 0 0 2px #141821}
-.socials a:hover{background:#c2521e !important;color:#f1eee8 !important}
+.breaking-bar{background:#f1eee8 !important;border-top:1px solid #16301f !important;border-bottom:1px solid #16301f !important;color:#16301f !important}
+.breaking-bar .bb-label{background:#b3271e !important;color:#f1eee8 !important}
+.breaking-bar .bb-links a{color:#16301f !important}
+.breaking-bar .bb-links a b{color:#b3271e !important}
+.breaking-bar .bb-links a:hover{color:#b3271e !important;border-bottom-color:#b3271e !important}
+.breaking-bar .bb-all{background:#16301f !important;color:#f1eee8 !important}
+.booking-tape{background:#16301f !important;color:#f1eee8 !important}
+.ticker{background:#f1eee8 !important;color:#16301f !important;border-top:1px solid #d9d2c2 !important;border-bottom:1px solid #16301f !important}
+.stripes{background:linear-gradient(180deg,#eae5da 0 58%,#f1eee8 58% 100%) !important;box-shadow:inset 0 -1px 0 #16301f}
+.lockup{background:#16301f !important;border-top:1px solid #d9d2c2 !important;border-bottom:1px solid #d9d2c2 !important}
+.contact-side{background:#16301f !important}
+.value.red h3{background:#16301f !important}
+.socials a.alt{background:#f1eee8 !important;color:#16301f !important;box-shadow:inset 0 0 0 2px #16301f}
+.socials a:hover{background:#b3271e !important;color:#f1eee8 !important}
 
 @media (prefers-reduced-motion: reduce){
   .wi-rv{opacity:1 !important;transform:none !important;transition:none !important}
@@ -129,13 +129,13 @@
    ============================================================ */
 
 /* ---------- A1: the three failing text colors ---------- */
-.receipt-k{color:#8f3a12 !important}
+.receipt-k{color:#7c1a12 !important}
 .credit,.entry .src,.lc-src,.wi-spot figcaption .ill{color:#565d68 !important}
-.mast-kicker{color:#8f3a12 !important}
-.page-kicker,.lead-date,.w-date,.rail-cap-bar{color:#8f3a12 !important}
-.wi-spot figcaption strong{color:#8f3a12}
-.wi-stops .wi-stop-kicker{color:#8f3a12}
-.breaking-bar .bb-links a b{color:#8f3a12 !important}
+.mast-kicker{color:#7c1a12 !important}
+.page-kicker,.lead-date,.w-date,.rail-cap-bar{color:#7c1a12 !important}
+.wi-spot figcaption strong{color:#7c1a12}
+.wi-stops .wi-stop-kicker{color:#7c1a12}
+.breaking-bar .bb-links a b{color:#7c1a12 !important}
 
 /* ---------- A3: small type floors ---------- */
 .page-sub{font-size:17px !important}
@@ -162,18 +162,18 @@
 /* ---------- A9: the panel filter ---------- */
 .wi-panel-filter{
   width:100%;box-sizing:border-box;margin:0 0 12px;padding:12px 14px;min-height:44px;
-  font-family:"Lora",Georgia,serif;font-size:16px;color:#141821;background:#f1eee8;
+  font-family:"Lora",Georgia,serif;font-size:16px;color:#16301f;background:#f1eee8;
   border:2px solid #f1eee8;border-radius:3px;
 }
 .wi-panel-filter::placeholder{color:#565d68}
 
 /* ---------- flag 20: the values strip under the hero ---------- */
 .wi-values-strip{
-  text-align:center;padding:13px 16px;background:#f1eee8;color:#141821;
-  border-top:1px solid #141821;border-bottom:1px solid #141821;
+  text-align:center;padding:13px 16px;background:#f1eee8;color:#16301f;
+  border-top:1px solid #16301f;border-bottom:1px solid #16301f;
   font-family:"Oswald",sans-serif;font-weight:700;font-size:13px;letter-spacing:.24em;text-transform:uppercase;
 }
-.wi-values-strip span{color:#c2521e;padding:0 6px}
+.wi-values-strip span{color:#b3271e;padding:0 6px}
 
 /* ---------- B1: page to page transitions (progressive enhancement) ---------- */
 @view-transition{navigation:auto}
@@ -192,7 +192,7 @@
 }
 .wi-stops .wi-dots i{position:relative;overflow:hidden}
 .wi-stops .wi-dots i b{
-  position:absolute;inset:0;background:#c2521e;border-radius:2px;
+  position:absolute;inset:0;background:#b3271e;border-radius:2px;
   transform:scaleX(0);transform-origin:left center;
 }
 
@@ -218,14 +218,14 @@
 }
 
 /* ---------- charts (C1, C2, C3, C4) ---------- */
-.wi-chart{max-width:600px;margin:28px auto 6px;padding:18px 18px 10px;background:#faf7f1;border:2px solid #141821}
+.wi-chart{max-width:600px;margin:28px auto 6px;padding:18px 18px 10px;background:#faf7f1;border:2px solid #16301f}
 .wi-chart svg{display:block;width:100%;height:auto}
 .wi-chart-note{margin:10px 0 4px;font-family:"Lora",Georgia,serif;font-style:italic;font-size:13.5px;line-height:1.5;color:#3a3f47;text-align:center}
 
 /* ---------- C6: contact step tracker, a stair that fills ---------- */
 .wi-steps{display:flex;align-items:flex-end;gap:8px;margin:26px 0 6px}
 .wi-step{
-  flex:1;text-align:center;padding:10px 4px 9px;background:#faf7f1;border:2px solid #141821;
+  flex:1;text-align:center;padding:10px 4px 9px;background:#faf7f1;border:2px solid #16301f;
   font-family:"Oswald",sans-serif;
 }
 .wi-step:nth-child(1){margin-bottom:18px}
@@ -233,11 +233,11 @@
 .wi-step:nth-child(3){margin-bottom:6px}
 .wi-step i{
   display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
-  font-style:normal;font-weight:700;font-size:13px;color:#141821;border:2px solid #141821;background:#f1eee8;
+  font-style:normal;font-weight:700;font-size:13px;color:#16301f;border:2px solid #16301f;background:#f1eee8;
 }
-.wi-step span{display:block;margin-top:5px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#141821}
-.wi-step.done i{background:#c2521e;border-color:#c2521e;color:#f1eee8}
-.wi-step.done{border-color:#8f3a12}
+.wi-step span{display:block;margin-top:5px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#16301f}
+.wi-step.done i{background:#b3271e;border-color:#b3271e;color:#f1eee8}
+.wi-step.done{border-color:#7c1a12}
 
 /* ---------- C7: claims verdict distribution strip ---------- */
 .wi-strip-wrap{margin:22px 0 4px}
@@ -261,10 +261,10 @@
 .wi-back-cap{display:none}
 .plate.wi-turned .wi-back-cap{display:block}
 .plate.wi-turned .wi-front-cap{display:none}
-.wi-flip-hint{display:block;margin-top:8px;font-family:"Oswald",sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8f3a12}
+.wi-flip-hint{display:block;margin-top:8px;font-family:"Oswald",sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7c1a12}
 
 /* ---------- B7: interior spot drift headroom (after the C5 re-encode) ---------- */
-.wi-spot .wi-frame{background:#0d1017}
+.wi-spot .wi-frame{background:#0d2115}
 .wi-spot img{transform:scale(1.15)}
 
 @media (prefers-reduced-motion: reduce){
