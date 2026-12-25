@@ -142,7 +142,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cinzel:wght@700;900&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   :root{
     --red:#d94f35; --red-dark:#b3271e; --red-bright:#c1272d;
@@ -2465,6 +2465,22 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 .nl-card p{font-family:Lora,serif;font-size:15.5px;line-height:1.5;margin:0 0 12px}
 .nl-card a{font-family:Oswald,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;color:#16301f;text-decoration:none;border-bottom:2px solid #b3271e}
 @media (prefers-reduced-motion: reduce){.xmas-garland{animation:none}.xmas-snow{display:none}.xpop-layer{display:none}}
+</style>
+
+<style>
+/* ================= ELEVATION: the Christmas feature block =================
+   Engraved Cinzel display type for the Special headline, a letterpress
+   shadow stack with a fine gold keyline, gold rules on the kicker, and
+   real depth on the art and player frames. CSS layer only: no copy, no
+   structure, no video or gate changes. Strip this block to revert. */
+.xmas-feature h2{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:clamp(27px,6.2vw,54px);letter-spacing:.012em;text-shadow:0 1px 0 rgba(232,179,60,.45),2px 2px 0 rgba(0,0,0,.55),4px 4px 0 rgba(0,0,0,.26),0 14px 32px rgba(0,0,0,.5)}
+.xmas-kicker{display:flex;align-items:center;justify-content:center;gap:14px}
+.xmas-kicker::before,.xmas-kicker::after{content:"";flex:0 1 104px;height:2px}
+.xmas-kicker::before{background:linear-gradient(90deg,transparent,#e8b33c)}
+.xmas-kicker::after{background:linear-gradient(90deg,#e8b33c,transparent)}
+.xmas-art img{box-shadow:0 20px 36px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.4)}
+.xmas-player video{box-shadow:0 20px 36px rgba(0,0,0,.55)}
+/* ================= /ELEVATION ================= */
 </style>
 
 <section class="xmas-band" id="christmas-special" aria-label="Pokazhi Cheki, the Christmas Special">
