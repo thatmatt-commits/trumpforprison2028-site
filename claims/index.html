@@ -1040,9 +1040,30 @@ html,body{overflow-x:clip}
 
     <!-- PERSISTENT FURNITURE: the homepage's bottom bar, carried on every page -->
     <button id="toTop" type="button" aria-label="Back to the top of the page" aria-hidden="true" tabindex="-1">TOP ★</button>
-    <div id="termbar" role="region" aria-label="Live countdown to the end of the term, January 20, 2029">
+<style>
+  /* THE SHOP in the termbar: the strongest element in the bar, full size at
+     every width. At phone widths the room comes from the other elements:
+     tighter gaps, the song notes and the MP3 word give up their space,
+     and the countdown figures sit closer. */
+  #tb-shop{flex:none;display:flex;align-items:center;gap:6px;background:var(--red);color:#fff;border:2px solid var(--gold);font-family:"Oswald",sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+  #tb-shop:active{transform:translateY(2px);box-shadow:none}
+  @media (max-width:560px){
+    #termbar{gap:4px 5px;padding-left:5px;padding-right:5px}
+    #toTop{width:30px;height:30px}
+    #tb-song{padding:6px 6px;font-size:10px;letter-spacing:.06em}
+    #tb-song .tb-notes{display:none}
+    #tb-dl{padding:6px 7px;font-size:10px}
+    #tb-dl .tb-dl-txt{display:none}
+    #termbar .tb-clock{gap:4px}
+    #termbar .tb-clock span{min-width:24px}
+    #termbar .tb-clock b{font-size:15px}
+    #termbar .tb-clock i{font-size:7.5px;letter-spacing:.1em}
+  }
+</style>
+        <div id="termbar" role="region" aria-label="Live countdown to the end of the term, January 20, 2029">
       <button id="tb-song" type="button" aria-pressed="false" aria-label="Play the theme song, Pokazhi Cheki"><span class="tb-notes" aria-hidden="true">&#9733;&#9834;&#9835;</span><span class="tb-song-txt">Theme Song</span></button>
       <a id="tb-dl" href="../assets/pokazhi-cheki.mp3" download="Pokazhi-Cheki-Show-Me-The-Receipts.mp3" aria-label="Download the theme song, Pokazhi Cheki"><span aria-hidden="true">&#8681;</span><span class="tb-dl-txt">MP3</span></a>
+      <a id="tb-shop" href="/shop/" aria-label="The Shop: wear the receipts"><span aria-hidden="true">&#9733;</span> SHOP</a>
       <span class="tb-label"><span class="tb-full">★ The term ends <b>Jan 20, 2029 · Noon ET</b> ★</span><span class="tb-short">Ends <b>Jan 20, 2029</b></span></span>
       <span class="tb-clock" aria-hidden="true">
         <span><b id="tb-d">000</b><i>Days</i></span>
