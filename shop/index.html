@@ -614,6 +614,9 @@ html,body{overflow-x:clip}
   }
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cinzel:wght@700;900&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../wi-theme.css">
 <style>
   /* ---------- THE SHOP: product grid + cart drawer (from the approved shop mockup) ---------- */
@@ -698,6 +701,69 @@ html,body{overflow-x:clip}
   /* ================= /HOLIDAY LAYER ================= */
 </style>
 
+<style>
+  /* ================= ELEVATION =================
+     Design elevation pass, Dec 25: engraved Cinzel display type,
+     letterpress shadows with a fine gold keyline, the BOOKED stamp
+     (hero plate + featured cards, built on the stamp-disc art),
+     stacked card depth with a gold keyline and paper grain, a staged
+     featured band, marquee lift, page grain and vignette.
+     One delimited block: tune or strip it without touching the base
+     shop styles, the product data, or the HOLIDAY layer above it.
+     Nothing in this block animates, so reduced-motion is unaffected. */
+  :root{--elev-pine:#0d2115;--elev-gold:#c98d54;--elev-gold-b:#e8b33c;--elev-holly:#b3271e}
+
+  /* engraved display type: Cinzel takes the big headlines and section titles */
+  .page-title,.feat-head,.ledger-head h2,.qa-head,.receipts h2,.brands h2,.shop-toolbar .shop-wordmark{font-family:"Cinzel",Georgia,serif}
+  /* wi-theme.css pins .page-title and .ledger-head h2 to Oswald with !important;
+     these two overrides live here so the Cinzel treatment stays shop-only and strippable */
+  .page-title,.ledger-head h2{font-family:"Cinzel",Georgia,serif !important}
+  .page-title{font-weight:900 !important;letter-spacing:.03em;text-shadow:2px 2px 0 var(--elev-pine),4px 4px 0 rgba(0,0,0,.30),-1px 0 0 rgba(232,179,60,.55),1px 0 0 rgba(232,179,60,.30),0 10px 24px rgba(0,0,0,.45)}
+  .feat-head{font-weight:900;letter-spacing:.01em;color:#16301f;text-shadow:2px 2px 0 rgba(22,48,31,.20),-1px 0 0 rgba(201,141,84,.50),0 3px 0 rgba(201,141,84,.16)}
+  .ledger-head h2,.qa-head,.receipts h2,.brands h2{font-weight:700}
+  .shop-toolbar .shop-wordmark{font-weight:900;letter-spacing:.05em}
+  .feat-card h3{font-family:"Cinzel",Georgia,serif;font-weight:700}
+
+  /* section kickers: letterspaced gold rules running into the type */
+  .page-kicker{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 58px 0 4px}
+  .page-kicker::before,.page-kicker::after{content:"";flex:0 1 44px;height:2px}
+  .page-kicker::before{background:linear-gradient(90deg,transparent,var(--elev-gold-b))}
+  .page-kicker::after{background:linear-gradient(90deg,var(--elev-gold-b),transparent)}
+  .feat-kicker{display:flex;align-items:center;gap:12px}
+  .feat-kicker::before{content:"";flex:0 0 30px;height:2px;background:linear-gradient(90deg,transparent,var(--elev-gold))}
+  .feat-kicker::after{content:"";flex:1 1 auto;height:2px;background:linear-gradient(90deg,var(--elev-gold),transparent)}
+
+  /* the hero plate reads as an inset printed plate, not a flat box */
+  .page-plate{position:relative;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 5px rgba(201,141,84,.5),inset 0 12px 30px rgba(0,0,0,.55),inset 0 -16px 30px rgba(0,0,0,.35),0 16px 34px rgba(0,0,0,.35)}
+  .masthead{box-shadow:inset 0 -22px 34px rgba(0,0,0,.28)}
+
+  /* the BOOKED stamp: a real element on the hero plate, a multiplied
+     impression on every featured card, both built on the stamp disc */
+  .elev-stamp{position:absolute;top:-20px;right:6px;width:78px;height:78px;border-radius:50%;border:3px solid #d94f35;outline:1.5px solid rgba(232,179,60,.85);outline-offset:3px;background:rgba(13,33,21,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-11deg);opacity:.96;pointer-events:none;z-index:5;box-shadow:0 12px 22px rgba(0,0,0,.45)}
+  .elev-stamp img{width:30px;height:30px;border-radius:50%;display:block}
+  .elev-stamp span{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:11.5px;letter-spacing:.13em;color:#f4efe4;text-shadow:1px 1px 0 rgba(0,0,0,.65);margin-top:1px}
+  .feat-card{position:relative}
+  .feat-card::after{content:"BOOKED";position:absolute;top:14px;right:14px;width:84px;height:84px;border-radius:50%;border:2.5px solid rgba(179,39,30,.85);outline:1.5px solid rgba(179,39,30,.65);outline-offset:2px;color:#b3271e;font-family:Oswald,sans-serif;font-weight:700;font-size:11px;letter-spacing:.15em;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;background-image:url(assets/stamp-disc.webp);background-repeat:no-repeat;background-position:50% 24%;background-size:29px 29px;transform:rotate(-11deg);mix-blend-mode:multiply;opacity:.92;pointer-events:none;z-index:4}
+
+  /* card depth: stacked soft shadows, a gold keyline inside the frame, paper grain */
+  .shop-card{position:relative;box-shadow:0 1px 2px rgba(13,33,21,.16),0 10px 22px rgba(13,33,21,.15),0 24px 40px rgba(13,33,21,.09)}
+  .shop-card::before{content:"";position:absolute;inset:4px;border:1px solid rgba(201,141,84,.55);pointer-events:none;z-index:3}
+  .shop-body{background-color:#fff;background-image:repeating-linear-gradient(0deg,rgba(22,48,31,.016) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(22,48,31,.016) 0 1px,transparent 1px 3px)}
+
+  /* featured stage: a lit backdrop, the render set into it with a floor shadow */
+  .feat-card{background:radial-gradient(130% 62% at 50% -4%,#fffdf6 0%,#f5f0e1 58%,#eae1c9 100%);padding:12px 12px 0}
+  .feat-card img{border:2.5px solid var(--ink,#141821);filter:drop-shadow(0 13px 11px rgba(13,33,21,.38))}
+  .feat-card .shop-body{background-color:transparent;padding:14px 2px 15px}
+
+  /* marquee chips lift off the band */
+  .mq-track img{border-color:var(--elev-gold);box-shadow:0 9px 16px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.45)}
+
+  /* page texture: grain on the cream column, a faint vignette, deepened surround */
+  .page{background-image:repeating-linear-gradient(0deg,rgba(22,48,31,.012) 0 1px,transparent 1px 4px),radial-gradient(150% 60% at 50% 0%,transparent 62%,rgba(22,48,31,.10) 100%)}
+  body{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),radial-gradient(130% 100% at 50% 0%,transparent 52%,rgba(0,0,0,.55) 100%)}
+  /* ================= /ELEVATION ================= */
+</style>
+
 
 </head>
   <body>
@@ -756,6 +822,7 @@ html,body{overflow-x:clip}
           <p class="page-kicker">The Storefront · Printed to Order, Shipped to Your Door.</p>
           <h1 class="page-title">The Shop</h1>
           <p class="page-sub">Wear the receipts. The front page keeps the record; the shop keeps you warm.</p>
+          <div class="elev-stamp" aria-hidden="true"><img src="assets/stamp-disc.webp" alt=""><span>BOOKED</span></div>
         </div>
         <nav class="mast-nav" aria-label="Sections of this page">
           <a href="#featured">Featured</a>
