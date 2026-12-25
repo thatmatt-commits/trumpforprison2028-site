@@ -540,6 +540,9 @@ html,body{overflow-x:clip}
   a.nx-cta{background:var(--nx-red2);color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;
     font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:11px 14px;
     border:1px solid #f0a97e;white-space:nowrap}
+  a.nx-shop{background:var(--nx-red2);color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;
+    font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;padding:11px 14px;
+    border:2px solid var(--nx-gold);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;justify-content:center}
   #menuBtn{background:#fff;color:var(--nx-navy);border:2px solid #fff;font-family:"Oswald",sans-serif;
     font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:10px 14px;
     display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;cursor:pointer}
@@ -583,27 +586,30 @@ html,body{overflow-x:clip}
   .nx-f-links span{color:var(--nx-muted)}
 
   @media(max-width:1080px){ .nx-top-links a:nth-child(3),.nx-top-links a:nth-child(4){display:none} }
+  @media(max-width:1600px){ .nx-top-links a:nth-child(5),.nx-top-links a:nth-child(6){display:none} }
   @media(max-width:900px){
     .nx-nav-grid{grid-template-columns:1fr 1fr}
     .nx-top-links{display:none}
     /* Phone bar: Take Action stays OUTSIDE the menu at every width:
        compact wordmark and buttons make room instead of hiding it. */
-    .nx-header-in{gap:8px;padding:8px 12px}
+    .nx-header-in{flex-wrap:wrap;gap:8px 10px;padding:10px 14px 12px}
+    .nx-brand{flex:1 1 100%}
     .nx-brand svg{width:30px;height:30px}
     .nx-wordmark small{display:none}
-    .nx-wordmark b{font-size:14px}
-    a.nx-cta{display:inline-flex;align-items:center;font-size:11px;padding:9px 9px;min-height:44px}
-    #menuBtn{font-size:11px;padding:9px 10px}
+    .nx-wordmark b{font-size:17px}
+    a.nx-shop{flex:.9;justify-content:center;font-size:12px;padding:10px 6px;min-height:44px}
+    a.nx-cta{flex:1.3;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.25;font-size:12px;padding:9px 6px;min-height:44px}
+    #menuBtn{flex:1.1;justify-content:center;font-size:12px;padding:10px 6px}
   }
   @media(max-width:520px){
     .nx-nav-grid{grid-template-columns:1fr}
-    .nx-header-in{gap:6px;padding:8px}
-    .nx-brand{gap:6px}
+    .nx-header-in{gap:7px 8px;padding:9px 10px 11px}
+    .nx-brand{gap:8px}
     .nx-brand svg{width:26px;height:26px}
-    .nx-wordmark{max-width:82px;flex:0 1 auto}
-    .nx-wordmark b{font-size:11.5px;white-space:normal}
-    a.nx-cta{font-size:10.5px;padding:9px 7px}
-    #menuBtn{font-size:10.5px;padding:9px 8px;gap:6px}
+    .nx-wordmark b{font-size:16px}
+    a.nx-shop{font-size:11.5px;padding:9px 4px}
+    a.nx-cta{font-size:11.5px;padding:9px 4px}
+    #menuBtn{font-size:11.5px;padding:9px 4px;gap:6px}
   }
   @media(prefers-reduced-motion:reduce){
     .nx-header{transition:none}
@@ -788,6 +794,7 @@ html,body{overflow-x:clip}
       <a href="/epstein/">Epstein Files</a>       <a href="/claims/">Claims Ledger</a>       <a href="/books/">Books</a>
     </nav>
     <div class="nx-spacer"></div>
+    <a class="nx-shop" href="/shop/" aria-label="The Shop: wear the receipts"><span aria-hidden="true">&#9733;</span> SHOP</a>
     <a class="nx-cta" href="/contact-reps/">Contact Your Reps &#8594;</a>
     <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navPanel"><span class="nx-bars" aria-hidden="true">&#9776;</span> Sections</button>
   </div>
@@ -1306,7 +1313,6 @@ html,body{overflow-x:clip}
 /* THE SHOP: catalog of record (from the approved shop mockup) + cart drawer.
    Checkout completes at the Meet the Receipts store on Fourthwall. */
 var PRODUCTS = [
-  {id:'poster', name:'BOOKED, The Poster', desc:'The cover, as a print. Gold frame not included, attitude is.', price:24, img:'assets/booked-poster-std.png'},
   {id:'hoodie', name:'The Stamp Hoodie', desc:'The red stamp, chest high. Cream pullover, kangaroo pocket.', price:48, img:'assets/stamp-hoodie.webp'},
   {id:'tee', name:'The Receipt Tee', desc:'Every joke comes with a receipt. White tee, vintage type.', price:28, img:'assets/receipts-tee.webp'},
   {id:'sweat', name:'All Wrapped Up Sweatshirt', desc:'The Christmas painting on deep green. Limited to the season.', price:46, img:'assets/lights-sweatshirt.webp'},
