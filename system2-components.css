@@ -1,0 +1,757 @@
+/* ==================================================================
+   SYSTEM 2 COMPONENT LAYER: "ADMITTED: THE EVIDENCE ROOM"
+   File: system2-components.css   (production staging, Dec 25 2026)
+
+   WHAT THIS IS
+   The reusable component layer pulled out of the two proof pages
+   (seat-b/christmas-shop.html, seat-b/christmas-pardons.html) and
+   seat-b/wi-theme.css. Each class below notes the proof page
+   selector(s) it came from as  [from: page :: selector].
+   It is built to drop into the live pages' stylesheet and be put
+   onto markup by adding s2- classes. It does NOT restyle any
+   existing live selector, so loading it changes nothing until a
+   page uses a class. That is deliberate: it can't break the
+   player gate, termbar, cart, search, checker, card or walk.
+
+   LOAD ORDER
+   Font link (below), then wi-theme.css, then this file. The live
+   pages' inline blocks still win over wi-theme by source order; this
+   file uses only its own s2- class names, so source order between it
+   and the inline blocks doesn't matter (no shared selectors).
+
+   REQUIRED FONT LINK (every page, in <head>, before this file):
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+   (Proof pardons page omits Cinzel and Special Elite in its link and
+   renders on fallbacks. See APPLY-PLAN.md, P0.)
+
+   TOKENS
+   Manifesto tokens are used verbatim. NOTE ON GOLD: the proof pages
+   hardcode #C98D54 (the walk-in tan from wi-theme.css) wherever the
+   manifesto says --gold #C49A4A. This file uses the manifesto value.
+   If the owner-approved look is the proof render, flip --s2-gold to
+   #C98D54 in one place; nothing else changes.
+
+   MOTION
+   Only .s2-stamp and .s2-reveal animate, and only via state classes a
+   script adds (is-pre / is-in / is-landed). Without the script they
+   render in their final state. prefers-reduced-motion is honored at
+   the bottom of the file.
+
+   CHRISTMAS
+   The permanent system carries no holiday dressing (manifesto,
+   "What this system refuses"). The one seasonal hook is the
+   .s2-join--garland modifier, marked HOLIDAY, stripped at the
+   Dec 28 restore.
+   ================================================================== */
+
+
+/* ------------------------------------------------------------------
+   0. TOKENS
+   [from: system-2/MANIFESTO.md "Color and texture tokens"]
+   ------------------------------------------------------------------ */
+:root{
+  --s2-vault:#0B140F;
+  --s2-pine:#173324;
+  --s2-pine-deep:#0E2116;
+  --s2-paper:#F3EEDF;
+  --s2-paper-dim:#E7DFC9;
+  --s2-gold:#C49A4A;          /* proof render uses #C98D54, see header */
+  --s2-gold-pale:#E8CD8A;
+  --s2-verdict:#B3271E;
+  --s2-ink:#1A201B;
+  --s2-custody:#8A6D1F;
+
+  /* derived, not new colors: shadows are the tokens at alpha */
+  --s2-shadow-hard:rgba(13,33,21,.80);
+  --s2-shadow-soft:rgba(13,33,21,.28);
+  --s2-paper-hi:#FBF7EA;      /* top stop of the paper gradient
+                                 [from: shop :: .shop-card / pardons :: .entry] */
+
+  --s2-face-display:"Cinzel",Georgia,"Times New Roman",serif;
+  --s2-face-label:"Oswald","Arial Narrow",Arial,sans-serif;
+  --s2-face-body:"Lora",Georgia,serif;
+  --s2-face-doc:"Special Elite","Courier New",monospace;
+
+  --s2-measure:1180px;        /* [from: both :: #seatb-xmas-system @900 .page{max-width}] */
+}
+
+
+/* ------------------------------------------------------------------
+   1. TEXTURE: grain, vignette, shelf line
+   [from: shop :: ELEVATION block, .page / body background-image]
+   Texture is printed matter, never a depicted object.
+   ------------------------------------------------------------------ */
+.s2-grain{
+  background-image:
+    repeating-linear-gradient(0deg,rgba(22,48,31,.03) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(22,48,31,.02) 0 1px,transparent 1px 3px);
+}
+.s2-room{                     /* the vault ground with edge vignette */
+  background-color:var(--s2-vault);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),
+    radial-gradient(130% 100% at 50% 0%,transparent 52%,rgba(0,0,0,.55) 100%);
+}
+.s2-shelf-line{               /* the faint horizontal line exhibits rest on */
+  height:0;border:0;margin:22px 0;
+  border-top:3px solid var(--s2-pine);
+  box-shadow:0 1px 0 rgba(196,154,74,.45),0 8px 14px rgba(13,33,21,.22);
+}
+
+
+/* ------------------------------------------------------------------
+   2. ENGRAVED DISPLAY TREATMENT (manifesto depth rule 6)
+   Two grounds, one treatment. Never flat single color.
+   ------------------------------------------------------------------ */
+
+/* 2a. On dark ground: cream face, 2px black letterpress offset,
+   1px gold keyline beneath.
+   [from: both :: #seatb-xmas-system .page-title text-shadow;
+          shop :: #fix-round1 .sb-shelf-head] */
+.s2-engraved{
+  font-family:var(--s2-face-display);
+  font-weight:900;
+  color:var(--s2-paper);
+  letter-spacing:.01em;
+  line-height:1.05;
+  text-shadow:
+    2px 2px 0 rgba(0,0,0,.55),
+    0 3px 0 rgba(196,154,74,.55);
+}
+
+/* 2b. On paper ground: pine face, white lift, verdict-red offset.
+   [from: shop :: .shop-card h3, .sb-gridhead h2;
+          pardons :: .entry-title, .sb-tally-head] */
+.s2-engraved--paper{
+  font-family:var(--s2-face-display);
+  font-weight:900;
+  color:var(--s2-pine);
+  line-height:1.18;
+  text-shadow:
+    1px 1px 0 rgba(255,255,255,.7),
+    2px 2px 0 rgba(179,39,30,.22);
+}
+
+/* 2c. Scale steps. Pair with 2a or 2b.
+   [from: shop :: #fix-round1 .page-title clamp(28px,8.4vw,46px), 52px @900;
+          shop :: .sb-gridhead h2 clamp(21px,5.6vw,30px);
+          shop :: .shop-card h3 16.5px; pardons :: .entry-title 17.5px] */
+.s2-display{font-size:clamp(28px,8.4vw,46px)}           /* page title, nameplate line */
+.s2-head{font-size:clamp(21px,5.6vw,30px);margin:0}     /* section head */
+.s2-subhead{font-size:clamp(19px,5.2vw,26px);margin:22px 0 2px} /* tally head, shelf head */
+.s2-title{font-size:17px;line-height:1.24;margin:0}     /* exhibit / entry / product name */
+
+/* 2d. Labels: Oswald, uppercase, letterspaced, always on a rule.
+   [from: shop :: ELEVATION .feat-kicker ::before/::after rules] */
+.s2-kicker{
+  display:flex;align-items:center;gap:12px;
+  margin:0 0 6px;
+  font:700 12px/1.3 var(--s2-face-label);
+  letter-spacing:.26em;text-transform:uppercase;
+  color:var(--s2-verdict);
+}
+.s2-kicker::before{content:"";flex:0 0 30px;height:2px;background:linear-gradient(90deg,transparent,var(--s2-gold))}
+.s2-kicker::after{content:"";flex:1 1 auto;height:2px;background:linear-gradient(90deg,var(--s2-gold),transparent)}
+.s2-on-dark .s2-kicker,.s2-kicker--dark{color:var(--s2-gold-pale)}
+
+/* 2e. Body voice of the clerk.
+   [from: manifesto type table, Lora 15 to 16.5px, lh 1.58] */
+.s2-body{font:400 16px/1.58 var(--s2-face-body);color:var(--s2-ink);max-width:68ch}
+.s2-deck{font:italic 400 17px/1.5 var(--s2-face-body);color:var(--s2-paper);max-width:60ch}
+
+
+/* ------------------------------------------------------------------
+   3. THE LOCKUP (one lockup, every page, no variants)
+   [from: both :: .nx-brand .rd-medallion (eagle img, 46px, round);
+          both :: .masthead .mast-brand; manifesto "The Lockup"]
+   Markup:
+   <a class="s2-lockup" href="/">
+     <span class="s2-lockup__seal"><img src="/assets/emblem-eagle.webp" alt="Eagle seal emblem"></span>
+     <span class="s2-lockup__words">
+       <span class="s2-lockup__mark">TRUMP FOR PRISON 2028</span>
+       <span class="s2-lockup__room">Meet the Receipts · The Evidence Room</span>
+     </span>
+   </a>
+   The seal image never carries text; the wordmark is typeset.
+   ------------------------------------------------------------------ */
+.s2-lockup{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--s2-paper)}
+.s2-lockup__seal{
+  flex:none;width:52px;height:52px;border-radius:50%;padding:3px;
+  background:var(--s2-vault);
+  box-shadow:0 0 0 2px var(--s2-gold),0 0 0 4px var(--s2-vault),0 0 0 5px var(--s2-gold),0 6px 14px rgba(0,0,0,.5);
+}
+.s2-lockup__seal img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.s2-lockup__words{display:flex;flex-direction:column;gap:3px;min-width:0}
+.s2-lockup__mark{
+  font-family:var(--s2-face-display);font-weight:900;font-size:clamp(17px,4.6vw,24px);
+  line-height:1;letter-spacing:.04em;color:var(--s2-paper);
+  text-shadow:2px 2px 0 rgba(0,0,0,.55),0 3px 0 rgba(196,154,74,.55);
+}
+.s2-lockup__room{font:600 10.5px/1.2 var(--s2-face-label);letter-spacing:.24em;text-transform:uppercase;color:var(--s2-gold-pale)}
+
+
+/* ------------------------------------------------------------------
+   4. THE ADMIT BAR (exhibit number, date filed, charge)
+   Replaces every hero kicker site-wide.
+   [from: both :: .page-plate .page-kicker (+ shop ELEVATION
+          .page-kicker::before/::after gold rules); manifesto "Admit Bar"]
+   Markup:
+   <p class="s2-admit"><span>Exhibit No. 01</span><span>The Record</span><span>Charge: Clemency</span></p>
+   ------------------------------------------------------------------ */
+.s2-admit{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 0;
+  margin:0;padding:9px 14px;
+  background:linear-gradient(180deg,#1D4229,var(--s2-pine));
+  border-top:1px solid var(--s2-gold);border-bottom:1px solid var(--s2-gold);
+  box-shadow:inset 0 1px 0 rgba(232,205,138,.25),0 6px 14px rgba(0,0,0,.35);
+  font:600 11.5px/1.3 var(--s2-face-label);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--s2-gold-pale);text-align:center;
+}
+.s2-admit > span + span::before{content:"·";padding:0 .7em;color:var(--s2-gold)}
+
+
+/* ------------------------------------------------------------------
+   5. THE HERO PLATE (inset printed plate holding Admit Bar + title + deck)
+   [from: shop :: ELEVATION .page-plate box-shadow; .masthead inset]
+   ------------------------------------------------------------------ */
+.s2-hero{
+  position:relative;padding:22px 18px 24px;text-align:center;
+  background:radial-gradient(120% 90% at 50% 20%,#1D4229 0%,var(--s2-pine-deep) 62%,var(--s2-vault) 100%);
+  box-shadow:
+    inset 0 0 0 3px var(--s2-pine),
+    inset 0 0 0 5px rgba(196,154,74,.5),
+    inset 0 12px 30px rgba(0,0,0,.55),
+    inset 0 -16px 30px rgba(0,0,0,.35),
+    0 16px 34px rgba(0,0,0,.35);
+}
+.s2-hero .s2-admit{margin:-22px -18px 18px}
+.s2-hero .s2-deck{margin:12px auto 0}
+
+
+/* ------------------------------------------------------------------
+   6. THE BUILT FRAME (manifesto depth rule 3)
+   outer pine molding > 1px gold keyline inset > paper mat > image
+   [from: pardons :: .sb-plate, .sb-mat, .sb-plate img, .sb-plate figcaption;
+          pardons :: .photo-strip figure]
+   Markup:
+   <figure class="s2-frame">
+     <div class="s2-frame__mat"><img src="..." alt="..."></div>
+     <figcaption class="s2-frame__cap">Photo plate · Name · Source</figcaption>
+   </figure>
+   ------------------------------------------------------------------ */
+.s2-frame{
+  position:relative;margin:0;padding:9px;
+  background:var(--s2-pine-deep);
+  box-shadow:
+    inset 0 0 0 1px var(--s2-gold),
+    inset 0 0 0 5px #08130C,
+    0 10px 18px rgba(13,33,21,.3);
+}
+.s2-frame__mat{background:var(--s2-paper);padding:7px}
+.s2-frame__mat img{display:block;width:100%;height:232px;object-fit:cover;object-position:top center;filter:saturate(.92) contrast(1.03)}
+.s2-frame__cap{
+  padding:8px 2px 1px;
+  font:500 11px/1.4 var(--s2-face-label);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--s2-gold-pale);
+}
+.s2-frame--tall .s2-frame__mat img{height:auto;aspect-ratio:4/5}
+.s2-frame--wide .s2-frame__mat img{height:auto;aspect-ratio:16/9;object-position:center}
+
+
+/* ------------------------------------------------------------------
+   7. THE STAGE WITH FLOOR SHADOW (manifesto depth rule 2)
+   lit center, dark edges, object above an elliptical floor shadow.
+   [from: shop :: ELEVATION .feat-card radial stage + img drop-shadow;
+          shop :: #fix-round1 .shop-card::after (ellipse floor shadow);
+          shop :: #seatb-xmas-system .shop-card img inset shadow]
+   Markup:
+   <div class="s2-stage"><img class="s2-stage__obj" src="..." alt="..."></div>
+   Product renders must be cut-outs or bleed to the stage edge so no
+   beige rectangle shows (scorer round 0, blocker 2).
+   ------------------------------------------------------------------ */
+.s2-stage{
+  position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;
+  height:232px;padding:14px 12px 22px;
+  background:radial-gradient(120% 80% at 50% 28%,#2A4A35 0%,var(--s2-pine) 45%,var(--s2-pine-deep) 78%,var(--s2-vault) 100%);
+  box-shadow:inset 0 -18px 24px rgba(0,0,0,.35),inset 0 0 0 1px rgba(196,154,74,.35);
+}
+.s2-stage::after{              /* the floor shadow */
+  content:"";position:absolute;left:12%;right:12%;bottom:12px;height:26px;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(10,20,12,.6),transparent 68%);
+}
+.s2-stage__obj{
+  position:relative;z-index:2;display:block;
+  max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+  filter:drop-shadow(0 13px 11px rgba(0,0,0,.45));
+}
+.s2-stage--bleed .s2-stage__obj{  /* photo renders on a painted ground: fill edge to edge */
+  position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 32%;z-index:0;
+}
+.s2-stage--feature{height:262px}
+.s2-stage--paper{background:radial-gradient(130% 62% at 50% -4%,#FFFDF6 0%,var(--s2-paper) 58%,var(--s2-paper-dim) 100%)}
+
+
+/* ------------------------------------------------------------------
+   8. THE PAPER TAG (manifesto depth rule 5, and "The Exhibit" caption)
+   name (engraved title), one line (Lora), source/price (Special Elite);
+   punched hole + string at top, perforated lower edge, drop shadow.
+   [from: shop :: .shop-card .shop-body + ELEVATION .shop-body grain;
+          shop :: #seatb-xmas-system .shop-price (Special Elite);
+          manifesto "Evidence Tag": red string line tag to stage]
+   Markup:
+   <div class="s2-tag">
+     <span class="s2-tag__no">EX. 10</span>
+     <h3 class="s2-tag__name s2-engraved--paper s2-title">Name</h3>
+     <p class="s2-tag__line">One-line description.</p>
+     <p class="s2-tag__price">$28.00</p>
+   </div>
+   ------------------------------------------------------------------ */
+.s2-tag{
+  position:relative;
+  margin:0 10px 12px;padding:20px 14px 18px;
+  background-color:var(--s2-paper);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(22,48,31,.02) 0 1px,transparent 1px 3px),
+    linear-gradient(180deg,var(--s2-paper-hi),var(--s2-paper));
+  box-shadow:0 6px 12px rgba(13,33,21,.3),inset 0 0 0 1px rgba(201,188,147,.7);
+  display:flex;flex-direction:column;gap:6px;
+}
+.s2-tag::before{               /* punched hole with red custody string up to the stage */
+  content:"";position:absolute;top:7px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;
+  background:var(--s2-pine-deep);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 0 0 2px var(--s2-gold);
+}
+.s2-tag::after{                /* perforated lower edge */
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;
+  background:
+    linear-gradient(135deg,var(--s2-paper) 33%,transparent 33%) 0 0/10px 6px repeat-x,
+    linear-gradient(225deg,var(--s2-paper) 33%,transparent 33%) 0 0/10px 6px repeat-x;
+}
+.s2-tag__string{               /* optional element: the red string, sits between stage and tag */
+  display:block;width:2px;height:16px;margin:-14px auto 0;background:var(--s2-verdict);position:relative;z-index:3;
+}
+.s2-tag__no{font:600 10.5px/1 var(--s2-face-label);letter-spacing:.24em;text-transform:uppercase;color:var(--s2-custody)}
+.s2-tag__line{margin:0;font:400 13.5px/1.45 var(--s2-face-body);color:#3A3F47}
+.s2-tag__price{margin:auto 0 0;font:400 17px/1.2 var(--s2-face-doc);color:var(--s2-ink)}
+
+
+/* ------------------------------------------------------------------
+   9. THE EVIDENCE TAG CARD (store product card) = stage + tag + plate button
+   [from: shop :: .shop-card (#seatb-xmas-system frame + ELEVATION ::before keyline)]
+   ------------------------------------------------------------------ */
+.s2-evidence{
+  position:relative;display:flex;flex-direction:column;
+  background:var(--s2-pine);
+  border:3px solid var(--s2-pine-deep);
+  box-shadow:inset 0 0 0 1px var(--s2-gold),7px 7px 0 var(--s2-shadow-soft),0 18px 30px rgba(13,33,21,.18);
+}
+.s2-evidence .s2-plate-btn{margin:auto 10px 12px;width:calc(100% - 20px)}
+
+
+/* ------------------------------------------------------------------
+   10. THE RECEIPT BLOCK (document plate; Special Elite on grained paper)
+   [from: pardons :: .sb-sheet, .sb-sheet b, .sb-doc, .sb-org, .sb-line;
+          pardons :: .receipt-link (+ #seatb-xmas-system .receipt-doc face)]
+   Markup (static):
+   <div class="s2-receipt">
+     <b class="s2-receipt__k">Receipt</b>
+     <span class="s2-receipt__doc">Clemency grants, 2025 to present</span>
+     <span class="s2-receipt__org">US Department of Justice · Office of the Pardon Attorney</span>
+   </div>
+   Link form: put the same children inside <a class="s2-receipt s2-receipt--link" href="...">.
+   ------------------------------------------------------------------ */
+.s2-receipt{
+  position:relative;display:block;
+  margin:14px 0 6px;padding:24px 16px 16px;
+  background:linear-gradient(180deg,var(--s2-paper-hi),var(--s2-paper-dim));
+  box-shadow:inset 0 0 0 1px #C9BC93,0 6px 12px rgba(13,33,21,.25);
+  font:400 13px/1.6 var(--s2-face-doc);color:var(--s2-ink);
+  text-decoration:none;
+}
+.s2-receipt::before{           /* punched hole */
+  content:"";position:absolute;top:8px;left:16px;width:9px;height:9px;border-radius:50%;
+  background:var(--s2-pine-deep);box-shadow:inset 0 1px 2px rgba(0,0,0,.6);
+}
+.s2-receipt::after{            /* torn lower edge */
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;
+  background:
+    linear-gradient(135deg,var(--s2-paper-dim) 33%,transparent 33%) 0 0/10px 6px repeat-x,
+    linear-gradient(225deg,var(--s2-paper-dim) 33%,transparent 33%) 0 0/10px 6px repeat-x;
+}
+.s2-receipt__k{display:block;margin-bottom:6px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--s2-custody)}
+.s2-receipt__doc{display:block;font-size:14.5px}
+.s2-receipt__org{display:block;font-size:12px;color:#5A6158;border-bottom:1px dashed #A79B78;padding-bottom:7px;margin-bottom:7px}
+.s2-receipt__line{display:block;font-size:12.5px}
+.s2-receipt--link{cursor:pointer}
+.s2-receipt--link .s2-receipt__doc::after{content:" →";color:var(--s2-verdict)}
+.s2-receipt--link:focus-visible{outline:2px solid var(--s2-gold);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .s2-receipt--link{transition:transform .15s ease,box-shadow .2s ease}
+  .s2-receipt--link:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #C9BC93,0 10px 18px rgba(13,33,21,.3)}
+}
+/* A receipt block at full width IS the plate for entries with no photo
+   [from: pardons :: .sb-plate.sb-docplate]. Wrap it in .s2-frame. */
+
+
+/* ------------------------------------------------------------------
+   11. THE VERDICT STAMP (manifesto depth rule 4; one per exhibit, max)
+   Typeset text, rotated -8deg, double-ruled, semi-transparent red over
+   paper, topmost layer, overlapping the lower corner of its plate.
+   [from: pardons :: #seatb-xmas-system .sb-stamp;
+          motion from both :: #seatb-motion .sb-stamp.sb-pre/.sb-landed]
+   Markup: <span class="s2-stamp" aria-hidden="true">Full Pardon · Dec 1, 2025</span>
+   (aria-hidden only when the same label is already in the docket tab.)
+   Parent must be position:relative (all s2 exhibit containers are).
+   ------------------------------------------------------------------ */
+.s2-stamp{
+  position:absolute;right:12px;bottom:8px;z-index:5;
+  max-width:62%;padding:5px 9px;
+  transform:rotate(-8deg);
+  border:3px double var(--s2-verdict);
+  background:rgba(243,238,223,.88);
+  color:var(--s2-verdict);
+  font:700 11px/1.35 var(--s2-face-label);letter-spacing:.12em;text-transform:uppercase;text-align:center;
+  box-shadow:0 4px 10px rgba(13,33,21,.25);
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+.s2-stamp--lg{font-size:14px;padding:7px 12px;border-width:4px}
+.s2-stamp--inline{position:relative;right:auto;bottom:auto;display:inline-block}
+/* motion states, set by script on intersection */
+.s2-stamp{transition:opacity .3s ease,transform .38s cubic-bezier(.2,.9,.3,1.3)}
+.s2-stamp.is-pre{opacity:0;transform:rotate(-8deg) scale(2.3)}
+.s2-stamp.is-landed{opacity:1;transform:rotate(-8deg) scale(1)}
+
+
+/* ------------------------------------------------------------------
+   12. THE RELEASE ENTRY (ledger card)
+   docket tab > framed plate (or full-width receipt plate) > facts >
+   receipt block > punch line > verdict stamp.
+   [from: pardons :: .entry (#seatb-xmas-system), .badge, .punch (#fix-round1),
+          desktop grid from #seatb-xmas-system @900 .entry]
+   ------------------------------------------------------------------ */
+.s2-entry{
+  position:relative;
+  padding:0 0 38px;margin:0 0 22px;
+  background:linear-gradient(180deg,var(--s2-paper-hi),var(--s2-paper));
+  border:3px solid var(--s2-pine);
+  box-shadow:inset 0 0 0 1px var(--s2-gold),6px 6px 0 rgba(22,48,31,.25);
+}
+.s2-entry__head{padding:14px 14px 10px}
+.s2-entry__plate{margin:0 14px 8px}
+.s2-entry__body{padding:4px 14px 0}
+.s2-docket{                    /* the docket tab: date + exact legal label */
+  display:inline-block;margin:0 0 7px;padding:4px 9px 3px;
+  background:var(--s2-pine);color:var(--s2-paper);
+  font:600 11px/1.3 var(--s2-face-label);letter-spacing:.16em;text-transform:uppercase;
+  box-shadow:inset 0 0 0 1px rgba(196,154,74,.6);
+}
+.s2-docket--verdict{background:var(--s2-verdict)}
+.s2-punch{                     /* the mic drop, in the stamp voice, closes the entry */
+  display:block;margin:14px 2px 4px;padding:11px 13px 10px;
+  transform:rotate(-1.1deg);
+  border:3px double var(--s2-verdict);
+  background:rgba(179,39,30,.05);
+  font:700 13px/1.65 var(--s2-face-label);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--s2-verdict);text-align:center;
+  box-shadow:0 4px 10px rgba(13,33,21,.18);
+}
+/* Two paper plates never touch without a pine shelf between them (rule 7) */
+.s2-entry + .s2-entry{margin-top:0}
+.s2-entry + .s2-entry::before{
+  content:"";position:absolute;left:-3px;right:-3px;top:-14px;height:6px;
+  background:var(--s2-pine);box-shadow:0 1px 0 var(--s2-gold);
+}
+
+
+/* ------------------------------------------------------------------
+   13. THE TALLY (stat row with plate depth, not flat cells)
+   [from: pardons :: .stats/.stat + #seatb-xmas-system .stat b Cinzel;
+          scorer round 0 blocker: flat stat cells]
+   Markup: <div class="s2-tally"><div class="s2-tally__cell"><b>63</b><span>Signed in one day · Dec 3, 2026</span></div>...</div>
+   ------------------------------------------------------------------ */
+.s2-tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.s2-tally__cell{
+  position:relative;padding:12px 6px 10px;text-align:center;
+  background:radial-gradient(120% 90% at 50% 10%,#1D4229,var(--s2-pine-deep));
+  box-shadow:inset 0 0 0 1px var(--s2-gold),inset 0 0 0 4px rgba(0,0,0,.35),inset 0 10px 18px rgba(0,0,0,.35),5px 5px 0 var(--s2-shadow-soft);
+}
+.s2-tally__cell b{
+  display:block;font-family:var(--s2-face-display);font-weight:900;font-size:24px;line-height:1.1;color:var(--s2-paper);
+  text-shadow:2px 2px 0 rgba(0,0,0,.55),0 3px 0 rgba(196,154,74,.55);
+}
+.s2-tally__cell span{display:block;margin-top:4px;font:500 10.5px/1.35 var(--s2-face-label);letter-spacing:.1em;text-transform:uppercase;color:var(--s2-paper-dim)}
+
+
+/* ------------------------------------------------------------------
+   14. BUTTONS: only three. No fourth dialect.
+   ------------------------------------------------------------------ */
+
+/* 14a. Plate Button: verdict red, gold keyline, hard offset shadow, Oswald.
+   [from: shop :: .sb-bagbar button; #checkout (#seatb-xmas-system); .shop-add] */
+.s2-plate-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 16px;
+  background:var(--s2-verdict);color:#FFF7E8;
+  border:1px solid var(--s2-gold);border-radius:0;
+  font:700 13.5px/1.1 var(--s2-face-label);letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;
+  box-shadow:3px 3px 0 var(--s2-shadow-hard);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.s2-plate-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--s2-shadow-hard)}
+.s2-plate-btn:focus-visible{outline:2px solid var(--s2-gold);outline-offset:3px}
+.s2-plate-btn--block{display:flex;width:100%;box-sizing:border-box;min-height:48px;font-size:15px}
+
+/* 14b. Outline Button: cream outline on pine, gold on hover.
+   [from: manifesto "Buttons"; nearest proof: pardons :: #closeCart-style outline] */
+.s2-outline-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 16px;
+  background:transparent;color:var(--s2-paper);
+  border:2px solid var(--s2-paper);border-radius:0;
+  font:700 13px/1.1 var(--s2-face-label);letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;
+  transition:color .2s ease,border-color .2s ease;
+}
+.s2-outline-btn:hover,.s2-outline-btn:focus-visible{color:var(--s2-gold-pale);border-color:var(--s2-gold)}
+.s2-outline-btn:focus-visible{outline:2px solid var(--s2-gold);outline-offset:3px}
+
+/* 14c. Index Tab: paper tab, pine text, red underline when active.
+   [from: shop :: .chip (#seatb-xmas-system + #seatb-motion inline-flex)]
+   Active state: aria-pressed="true", aria-current, or .is-active. */
+.s2-index-tab{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+  min-height:44px;padding:9px 13px;
+  background:var(--s2-paper-dim);color:var(--s2-pine);
+  border:2px solid var(--s2-gold);border-bottom-width:3px;border-radius:0;
+  box-shadow:2px 2px 0 rgba(0,0,0,.4);
+  font:600 12.5px/1 var(--s2-face-label);letter-spacing:.13em;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;
+}
+.s2-index-tab .s2-n{font-family:var(--s2-face-doc);letter-spacing:0;color:var(--s2-verdict)}
+.s2-index-tab img{width:30px;height:30px;object-fit:cover;border:1.5px solid var(--s2-pine);flex:none}
+.s2-index-tab.is-active,.s2-index-tab[aria-pressed="true"],.s2-index-tab[aria-current]{
+  background:var(--s2-paper);border-bottom-color:var(--s2-verdict);
+  box-shadow:inset 0 -3px 0 var(--s2-verdict),2px 2px 0 rgba(0,0,0,.4);
+}
+.s2-index-tab:focus-visible{outline:2px solid var(--s2-gold);outline-offset:2px}
+/* NOTE: the proof shop fills the active chip solid red (.chip.active).
+   The manifesto says red UNDERLINE. This file follows the manifesto. */
+
+
+/* ------------------------------------------------------------------
+   15. THE CONTENTS RAIL: shelf index + FIND AN EXHIBIT, one pine plate
+   [from: shop :: .shop-find (#seatb-xmas-system pine plate),
+          #fix-round1 .sb-shelf-head, .sb-shelf-index, li i dotted leader, li b;
+          shop :: .chip-row; .shop-search input (inset paper, Special Elite)]
+   Markup:
+   <div class="s2-rail">
+     <p class="s2-rail__head s2-engraved s2-subhead">Browse by Shelf. Every Item Filed, Nothing Lost.</p>
+     <div class="s2-rail__tabs">...s2-index-tab buttons...</div>
+     <ul class="s2-shelf-index"><li><span>Tees</span><i></i><b>23</b></li>...</ul>
+     <div class="s2-find"><label class="s2-sr" for="shopSearch">...</label><input id="shopSearch" type="search"></div>
+   </div>
+   Keep the live IDs (#chipRow, #shopSearch, #shopResults) on the
+   inner elements; the rail only adds classes.
+   ------------------------------------------------------------------ */
+.s2-rail{
+  position:relative;padding:14px;
+  background:linear-gradient(180deg,#1D4229,var(--s2-pine-deep));
+  box-shadow:inset 0 0 0 1px var(--s2-gold),inset 0 0 0 4px rgba(0,0,0,.35),6px 6px 0 rgba(13,33,21,.3);
+}
+.s2-rail__head{margin:2px 0 12px;font-size:19px}
+.s2-rail__tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:11px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.s2-rail__tabs::-webkit-scrollbar{display:none}
+.s2-shelf-index{
+  list-style:none;margin:12px 0 4px;padding:10px 12px;
+  display:grid;grid-template-columns:1fr 1fr;gap:5px 22px;
+  background:var(--s2-paper-dim);border:2px solid var(--s2-gold);
+  box-shadow:inset 0 2px 6px rgba(13,33,21,.3);
+}
+.s2-shelf-index li{display:flex;align-items:baseline;gap:7px;font:600 12.5px/1.5 var(--s2-face-label);letter-spacing:.13em;text-transform:uppercase;color:var(--s2-pine)}
+.s2-shelf-index li i{flex:1;border-bottom:2px dotted var(--s2-custody);transform:translateY(-3px)}
+.s2-shelf-index li b{font:400 14.5px/1 var(--s2-face-doc);color:var(--s2-verdict)}
+.s2-shelf-index a{color:inherit;text-decoration:none;display:contents}
+.s2-find input{
+  width:100%;box-sizing:border-box;min-height:48px;padding:12px 13px;
+  background:var(--s2-paper);color:var(--s2-pine);
+  border:1.5px solid var(--s2-gold);border-radius:0;
+  box-shadow:inset 0 2px 6px rgba(13,33,21,.35);
+  font:400 15px/1.2 var(--s2-face-doc);
+}
+.s2-find input::placeholder{color:#6E6A5E}
+.s2-find input:focus{outline:2px solid var(--s2-gold);outline-offset:1px}
+.s2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+
+/* ------------------------------------------------------------------
+   16. THE CUSTODY BAG
+   16a. Bag bar (persistent count + total + route to bag)
+   [from: shop :: .sb-bagbar, .sb-bagbar b, .sb-bagbar button;
+          motion from #seatb-motion sbDrop]
+   16b. Bag drawer surround (paper evidence bag on the live #drawer)
+   [from: shop :: #drawer, .shop-drawer-head, .shop-row, #totalLine, #checkout]
+   Only classes are added to the live drawer; its IDs and script stay.
+   ------------------------------------------------------------------ */
+.s2-bagbar{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:9px 12px;
+  background:var(--s2-paper-dim);border:2.5px solid var(--s2-pine);border-top:0;
+  box-shadow:5px 5px 0 rgba(13,33,21,.25);
+  font:500 12.5px/1.3 var(--s2-face-label);letter-spacing:.13em;text-transform:uppercase;color:var(--s2-pine);
+  animation:s2-drop .55s cubic-bezier(.2,.9,.3,1.15) both;
+}
+.s2-bagbar b{font:400 14.5px/1 var(--s2-face-doc);letter-spacing:0}
+@keyframes s2-drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+
+.s2-bag{                       /* add to #drawer */
+  background:var(--s2-paper);
+  background-image:repeating-linear-gradient(0deg,rgba(22,48,31,.02) 0 1px,transparent 1px 3px);
+}
+.s2-bag__head{                 /* add to .shop-drawer-head: perforated top + seal */
+  position:relative;background:var(--s2-pine-deep);color:var(--s2-paper);
+  border-bottom:2px solid var(--s2-gold);
+}
+.s2-bag__head::after{          /* perforation line under the bag's fold */
+  content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;
+  background:repeating-linear-gradient(90deg,var(--s2-pine) 0 6px,transparent 6px 11px);
+}
+.s2-bag__row{                  /* add to .shop-row */
+  font-family:var(--s2-face-doc);border-bottom:1px dashed #A79B78;
+}
+.s2-bag__total{                /* add to #totalLine: double-rule total */
+  border-top:3px double var(--s2-pine);padding-top:8px;
+  font-family:var(--s2-face-doc);font-weight:400;
+}
+.s2-bag__seal{                 /* the custody seal stamp, inline in the head */
+  display:inline-block;transform:rotate(-6deg);
+  border:3px double var(--s2-gold-pale);color:var(--s2-gold-pale);
+  font:700 10px/1.2 var(--s2-face-label);letter-spacing:.16em;text-transform:uppercase;padding:3px 7px;
+}
+.s2-bag__empty{font:italic 400 15px/1.6 var(--s2-face-body);color:#3A3F47;text-align:center;padding:26px 10px}
+
+
+/* ------------------------------------------------------------------
+   17. THE DARK TO LIGHT JOIN (one room, not two)
+   Bridges a vault section into a paper section with a built shelf.
+   [from: shop :: #fix-round1 .sb-join (scorer round 0 blocker 7)]
+   Permanent form = pine shelf with gold rails and cast shadow.
+   HOLIDAY modifier = the photographic garland (strip at Dec 28 restore).
+   ------------------------------------------------------------------ */
+.s2-join{
+  height:46px;margin:20px 0 0;
+  background:linear-gradient(180deg,var(--s2-pine) 0%,var(--s2-pine-deep) 100%);
+  border-top:3px solid var(--s2-gold);border-bottom:3px solid var(--s2-gold);
+  box-shadow:0 12px 20px rgba(13,33,21,.35),inset 0 -16px 20px rgba(0,0,0,.5),inset 0 10px 16px rgba(0,0,0,.35);
+}
+/* HOLIDAY */
+.s2-join--garland{background:url(/christmas-assets/garland-photo.webp) center/cover no-repeat,var(--s2-pine-deep)}
+/* /HOLIDAY */
+.s2-join + *{margin-top:0}
+.s2-fade-to-paper{             /* soft variant when no shelf fits */
+  height:56px;background:linear-gradient(180deg,var(--s2-vault),var(--s2-pine-deep) 45%,var(--s2-paper));
+}
+
+
+/* ------------------------------------------------------------------
+   18. THE COLOPHON FOOTER (contents with dotted leaders and counts)
+   [from: manifesto "Colophon Footer"; leader pattern from shop ::
+          .sb-shelf-index li i]
+   ------------------------------------------------------------------ */
+.s2-colophon{background:var(--s2-pine);color:var(--s2-paper-dim);padding:26px 18px 22px;border-top:3px solid var(--s2-gold)}
+.s2-colophon ol,.s2-colophon ul{list-style:none;margin:0 auto;padding:0;max-width:640px}
+.s2-colophon li{display:flex;align-items:baseline;gap:8px;min-height:44px;font:600 12.5px/1.4 var(--s2-face-label);letter-spacing:.14em;text-transform:uppercase}
+.s2-colophon li a{color:var(--s2-paper);text-decoration:none}
+.s2-colophon li i{flex:1;border-bottom:2px dotted rgba(196,154,74,.7);transform:translateY(-3px)}
+.s2-colophon li b{font:400 13.5px/1 var(--s2-face-doc);letter-spacing:0;color:var(--s2-gold-pale)}
+
+
+/* ------------------------------------------------------------------
+   19. STAGED ENTRANCE (scroll reveal for plates and frames)
+   [from: both :: #seatb-motion .sb-plate.sb-pre/.sb-in;
+          pardons :: #fix-round1 keeps plates opaque at .sb-pre so a
+          screenshot never catches an empty frame]
+   ------------------------------------------------------------------ */
+.s2-reveal{transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
+.s2-reveal.is-pre{opacity:1;transform:translateY(18px) scale(.99)}
+.s2-reveal.is-in{opacity:1;transform:none}
+
+
+/* ------------------------------------------------------------------
+   20. DESKTOP COMPOSITION (brief section 9)
+   [from: both :: #seatb-xmas-system "DESKTOP COMPOSITION (1440)";
+          shop :: #fix-round1 @900; see also out/desktop.css]
+   ------------------------------------------------------------------ */
+.s2-measure{max-width:var(--s2-measure);margin-left:auto;margin-right:auto}
+
+@media (min-width:900px){
+  .s2-display{font-size:52px}
+  .s2-head{font-size:34px}
+  .s2-subhead{font-size:28px}
+  .s2-title{font-size:19px}
+  .s2-lockup__seal{width:64px;height:64px}
+  .s2-lockup__mark{font-size:30px}
+  .s2-admit{font-size:12.5px}
+  .s2-hero{padding:30px 40px 34px}
+  .s2-hero .s2-admit{margin:-30px -40px 22px}
+  .s2-body{font-size:16.5px}
+
+  /* Release entry opens into plate | facts */
+  .s2-entry{display:grid;grid-template-columns:330px 1fr;column-gap:6px;align-items:start}
+  .s2-entry__head{grid-column:1/-1}
+  .s2-entry__plate{grid-column:1;margin:4px 0 12px 14px}
+  .s2-entry__plate .s2-frame__mat img{height:252px}
+  .s2-entry__body{grid-column:2;padding-right:22px}
+  .s2-entry--noplate .s2-entry__body{grid-column:1/-1}
+
+  .s2-tally{gap:16px}
+  .s2-tally__cell b{font-size:34px}
+
+  /* Rail: head across, tabs + index left, search right */
+  .s2-rail{display:grid;grid-template-columns:1fr 340px;gap:8px 18px;align-items:center;padding:18px 20px}
+  .s2-rail__head,.s2-rail__tabs{grid-column:1/-1}
+  .s2-shelf-index{grid-template-columns:repeat(3,1fr)}
+
+  .s2-stage{height:240px}
+  .s2-stage--feature{height:280px}
+
+  .s2-colophon ol,.s2-colophon ul{max-width:960px;columns:2;column-gap:48px}
+}
+@media (min-width:1280px){
+  .s2-display{font-size:60px}
+  .s2-head{font-size:38px}
+  .s2-entry{grid-template-columns:380px 1fr}
+  .s2-entry__plate .s2-frame__mat img{height:290px}
+  .s2-stage{height:260px}
+}
+
+
+/* ------------------------------------------------------------------
+   21. REDUCED MOTION (manifesto + brief 4A: motion respects settings)
+   [from: both :: #seatb-motion @media (prefers-reduced-motion: reduce)]
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce){
+  .s2-bagbar{animation:none}
+  .s2-stamp,.s2-reveal,.s2-plate-btn,.s2-receipt--link{transition:none}
+  .s2-stamp.is-pre,.s2-stamp.is-landed{opacity:1;transform:rotate(-8deg)}
+  .s2-reveal.is-pre,.s2-reveal.is-in{opacity:1;transform:none}
+}
+
+/* ------------------------------------------------------------------
+   OPTIONAL DRIVER (paste into the page's own script, not this file)
+   (function(){
+     if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+     var els=document.querySelectorAll(".s2-stamp,.s2-reveal");
+     els.forEach(function(el){el.classList.add("is-pre");});
+     var io=new IntersectionObserver(function(es){es.forEach(function(e){
+       if(!e.isIntersecting)return;var el=e.target;el.classList.remove("is-pre");
+       el.classList.add(el.classList.contains("s2-stamp")?"is-landed":"is-in");io.unobserve(el);
+     });},{threshold:.35});
+     els.forEach(function(el){io.observe(el);});
+   })();
+   [from: both :: #seatb-motion script, renamed to s2 state classes]
+   ------------------------------------------------------------------ */
