@@ -29,7 +29,12 @@
   .card{border:3px solid #e8b33c;max-width:440px;margin:22px auto;padding:22px 16px;background:#16301f}
   a{color:#e8b33c}
   .foot{font-size:13px;color:#9aa0ab;margin-top:34px}
-  @media (prefers-reduced-motion: reduce){.garland{animation:none}}
+  @media (prefers-reduced-motion: reduce){.garland{animation:none}}  /* THE SHOP bar: this page has no countdown termbar of its own, so it
+     carries the same fixed bottom bar with the Shop button alone. */
+  #termbar{position:fixed;left:0;right:0;bottom:0;z-index:170;background:#0d2115;border-top:4px solid #b3271e;display:flex;align-items:center;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+  #tb-shop{flex:none;display:flex;align-items:center;gap:6px;background:#b3271e;color:#fff;border:2px solid #e8b33c;font-family:Oswald,sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+  #tb-shop:active{transform:translateY(2px);box-shadow:none}
+  body{padding-bottom:118px}
 </style>
 </head>
 <body>
@@ -112,5 +117,8 @@ document.getElementById("nextBtn").addEventListener("click", function(){
 document.getElementById("startBtn").addEventListener("click", function(){ i = 0; score = 0; show(gameEl); ask(); });
 document.getElementById("againBtn").addEventListener("click", function(){ i = 0; score = 0; show(gameEl); ask(); });
 </script>
+<div id="termbar" role="region" aria-label="The Shop">
+  <a id="tb-shop" href="/shop/" aria-label="The Shop: wear the receipts"><span aria-hidden="true">&#9733;</span> SHOP</a>
+</div>
 </body>
 </html>
