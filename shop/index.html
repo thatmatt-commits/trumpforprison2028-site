@@ -10,17 +10,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Trump for Prison 2028" />
     <meta property="og:title" content="The Shop: Wear the Receipts | Trump for Prison 2028" />
-    <meta property="og:description" content="BOOKED the poster, the stamp, the paintings, on tees, hats, mugs and fleece. Printed to order by our print partner and shipped straight to you." />
+    <meta property="og:description" content="Keep the gift receipt. Wear the evidence. Tees, hats, mugs and fleece from the Christmas issue, printed to order." />
     <meta property="og:url" content="https://trumpforprison2028.com/shop/" />
-    <meta property="og:image" content="https://trumpforprison2028.com/assets/og-card.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Shop: wear the receipts, Trump for Prison 2028" />
+    <meta property="og:image" content="https://trumpforprison2028.com/hero-a-lights.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The Shop: Wear the Receipts | Trump for Prison 2028" />
-    <meta name="twitter:description" content="BOOKED the poster, tees, hats, mugs and fleece. Every design comes off these pages. Printed to order, shipped to your door." />
-    <meta name="twitter:image" content="https://trumpforprison2028.com/assets/og-card.jpg" />
-    <meta name="twitter:image:alt" content="The Shop: wear the receipts, Trump for Prison 2028" />
+    <meta name="twitter:description" content="Keep the gift receipt. Wear the evidence. Tees, hats, mugs and fleece from the Christmas issue, printed to order." />
+    <meta name="twitter:image" content="https://trumpforprison2028.com/hero-a-lights.webp" />
     <link rel="icon" href="data:," />
     <title>The Shop | Trump for Prison 2028</title>
     <script type="application/ld+json">
@@ -616,8 +612,12 @@ html,body{overflow-x:clip}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cinzel:wght@700;900&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../wi-theme.css">
+<link rel="stylesheet" href="/system2-components.css">
+<link rel="stylesheet" href="/desktop.css">
 <style>
   /* ---------- THE SHOP: product grid + cart drawer (from the approved shop mockup) ---------- */
   [hidden]{display:none!important}
@@ -817,8 +817,8 @@ html,body{overflow-x:clip}
         <div class="mast-rule" aria-hidden="true"></div>
         <div class="page-plate">
           <p class="page-kicker">The Storefront · Printed to Order, Shipped to Your Door.</p>
-          <h1 class="page-title">The Shop</h1>
-          <p class="page-sub">Wear the receipts. The front page keeps the record; the shop keeps you warm.</p>
+          <h1 class="page-title">TAKE THE EVIDENCE HOME.</h1>
+          <p class="page-sub">The front page keeps the record. This room keeps the exhibits: the stamp, the poster, the paintings, reproduced to wear. Printed to order, shipped to your door. Nothing sits in a warehouse, and neither should he.</p>
         </div>
         <nav class="mast-nav" aria-label="Sections of this page">
           <a href="#featured">Featured</a>
@@ -848,7 +848,7 @@ html,body{overflow-x:clip}
         <!-- FEATURED + MARQUEE (shop v2) -->
         <section class="feat-band" id="featured" aria-label="Featured products">
           <p class="feat-kicker">&#9733; Featured &#9733;</p>
-          <h2 class="feat-head">The good stuff, up top</h2>
+          <h2 class="feat-head">EXHIBITS A TO C. THE ONES EVERYBODY ASKS ABOUT.</h2>
           <div class="feat-grid" id="featuredGrid"></div>
         </section>
 
@@ -1140,16 +1140,16 @@ html,body{overflow-x:clip}
 
 
 <div id="scrim" hidden></div>
-<aside id="drawer" hidden aria-label="Shopping cart">
+<aside id="drawer" class="s2-bag" hidden aria-label="Shopping cart">
   <div class="shop-drawer-head">
-    <h3>Your cart</h3>
+    <h3>EVIDENCE BAG. ITEMIZED, SEALED, YOURS TO CARRY OUT.</h3>
     <button id="closeCart" type="button" aria-label="Close cart">✕</button>
   </div>
   <div id="items"></div>
   <div id="foot">
     <div id="totalLine"><span>Total</span><span id="totalVal">$0.00</span></div>
     <div id="shipLine">Shipping calculated at checkout. Printed to order, so give it a few days.</div>
-    <a id="checkout" href="https://meet-the-receipts-shop.fourthwall.com" target="_blank" rel="noopener">CHECKOUT AT THE STORE →</a>
+    <a id="checkout" class="s2-plate-btn" href="https://meet-the-receipts-shop.fourthwall.com" target="_blank" rel="noopener">CHECK OUT OF CUSTODY</a>
   </div>
 </aside>
 
@@ -1356,7 +1356,7 @@ var cart = {};
 var grid = document.getElementById('goods');
 PRODUCTS.forEach(function(p, idx){
   var card = document.createElement('article');
-  card.className = 'shop-card wi-rv' + (idx % 3 === 1 ? ' wi-rv-l' : idx % 3 === 2 ? ' wi-rv-r' : '');
+  card.className = 'shop-card s2-evidence wi-rv' + (idx % 3 === 1 ? ' wi-rv-l' : idx % 3 === 2 ? ' wi-rv-r' : '');
   var img = document.createElement('img'); img.src = p.img; img.alt = p.name; img.loading = 'lazy';
   var body = document.createElement('div'); body.className = 'shop-body';
   var h = document.createElement('h3'); h.textContent = p.name;
@@ -1398,7 +1398,7 @@ function renderCart(){
     pr.textContent = '$' + (q*p.price).toFixed(2);
     row.appendChild(im); row.appendChild(t); row.appendChild(pr); items.appendChild(row);
   });
-  if(!count){ var e = document.createElement('p'); e.className='shop-empty'; e.textContent = 'Nothing in here yet. The receipts are on the front page, the warm stuff is above.'; items.appendChild(e); }
+  if(!count){ var e = document.createElement('p'); e.className='shop-empty'; e.textContent = 'Bag empty. The record is free; the evidence is upstairs.'; items.appendChild(e); }
   document.getElementById('totalVal').textContent = '$' + total.toFixed(2);
   document.getElementById('cartBtn').textContent = 'CART (' + count + ')';
 }
@@ -1440,7 +1440,7 @@ renderCart();
   var fg = document.getElementById('featuredGrid');
   FEATURED.forEach(function(pair, i){
     var p = byId(pair[0]); if (!p || !fg) return;
-    fg.appendChild(buildCard(p, 'shop-card feat-card wi-rv' + (i % 3 === 1 ? ' wi-rv-l' : i % 3 === 2 ? ' wi-rv-r' : ''), pair[1]));
+    fg.appendChild(buildCard(p, 'shop-card s2-evidence feat-card wi-rv' + (i % 3 === 1 ? ' wi-rv-l' : i % 3 === 2 ? ' wi-rv-r' : ''), pair[1]));
   });
   /* marquee: a slow strip of the line that drifts as the page scrolls */
   var mq = document.getElementById('mqTrack');
