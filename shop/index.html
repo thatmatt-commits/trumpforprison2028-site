@@ -752,6 +752,28 @@ html,body{overflow-x:clip}
   /* ================= /ELEVATION ================= */
 </style>
 
+<style>
+  /* ---------- THE SHOP FIND: category chips + live search (permanent) ----------
+     A navy bar in the .shop-toolbar language, sitting directly above the
+     goods grid: pine chips with a gold keyline, holly for the active chip,
+     a cream search field, and an Oswald results line. */
+  .shop-find{margin:22px 0 2px;background:var(--navy-deep,#0d1017);border:2.5px solid var(--ink,#141821);padding:12px 12px 13px}
+  .chip-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:11px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chip-row::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 13px;background:#16301f;color:var(--paper,#f1eee8);border:1.5px solid rgba(201,141,84,.8);font-family:Oswald,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+  .chip .n{color:var(--gold,#d98a3a);font-weight:700;letter-spacing:.05em}
+  .chip:active{background:#b3271e}
+  .chip.active{background:#b3271e;border-color:#b3271e;color:#f8f3e6}
+  .chip.active .n{color:#f8f3e6;opacity:.85}
+  .shop-search input{width:100%;box-sizing:border-box;min-height:48px;padding:12px 13px;background:var(--paper,#f1eee8);color:#16301f;border:1.5px solid rgba(201,141,84,.8);border-radius:0;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.04em}
+  .shop-search input::placeholder{color:#7a7568}
+  .shop-search input:focus{outline:2px solid #b3271e;outline-offset:1px}
+  .shop-results{font-family:Oswald,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold,#d98a3a);margin:11px 2px 0}
+  .shop-grid.find-instant .shop-card{transition:none}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+
+
 
 </head>
   <body>
@@ -844,6 +866,16 @@ html,body{overflow-x:clip}
         </section>
 
         <div class="shop-marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+
+        <!-- SHOP FIND: category chips + search, above the goods grid -->
+        <div class="shop-find" id="find">
+          <div class="chip-row" id="chipRow" role="group" aria-label="Browse by category"></div>
+          <div class="shop-search">
+            <label class="visually-hidden" for="shopSearch">Search the shop</label>
+            <input id="shopSearch" type="search" placeholder="Search the shop" autocomplete="off">
+          </div>
+          <p class="shop-results" id="shopResults" hidden></p>
+        </div>
 
         <main class="shop-grid" id="goods"></main>
 
@@ -1469,6 +1501,109 @@ renderCart();
 })();
 </script>
 
+
+
+<script>
+/* THE SHOP FIND: category chips + live search over the goods grid.
+   PRODUCTS carries no category field, so categories are derived from the
+   product name, the same grouping as the lineup catalog: a name carrying
+   the word Hat is a hat, Mug a mug, Hoodie/Sweatshirt the sweatshirt
+   group, Tee a tee, anything else lands in Posters & More (the poster).
+   Filtering toggles the cards' hidden flag; shown cards get wi-in at once
+   so the scroll reveal never leaves a filtered card invisible. */
+(function(){
+  var grid = document.getElementById('goods');
+  var row = document.getElementById('chipRow');
+  var input = document.getElementById('shopSearch');
+  var results = document.getElementById('shopResults');
+  if (!grid || !row || !input || typeof PRODUCTS === 'undefined') return;
+  var featured = document.getElementById('featured');
+  var marquee = document.querySelector('.shop-marquee');
+  var CATS = [
+    {key:'all',   label:'All'},
+    {key:'hats',  label:'Hats'},
+    {key:'tees',  label:'Tees'},
+    {key:'mugs',  label:'Mugs'},
+    {key:'sweat', label:'Sweatshirts & Hoodies'},
+    {key:'more',  label:'Posters & More'}
+  ];
+  var KEYWORDS = {
+    hats: 'hat cap caps embroidered embroidery stitch',
+    tees: 'tee tees t-shirt shirt',
+    mugs: 'mug mugs cup ceramic coffee tea',
+    sweat: 'sweatshirt sweatshirts hoodie hoodies fleece pullover crewneck warm',
+    more: 'poster posters print prints'
+  };
+  function catOf(p){
+    var n = p.name.toLowerCase();
+    if (/\bhat\b/.test(n)) return 'hats';
+    if (/\bmug\b/.test(n)) return 'mugs';
+    if (/hoodie|sweatshirt/.test(n)) return 'sweat';
+    if (/\btee\b/.test(n)) return 'tees';
+    return 'more';
+  }
+  function words(str){
+    return ' ' + String(str).toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  }
+  var cards = Array.prototype.slice.call(grid.children);
+  var counts = {all: PRODUCTS.length};
+  PRODUCTS.forEach(function(p, i){
+    var cat = catOf(p);
+    counts[cat] = (counts[cat] || 0) + 1;
+    var card = cards[i];
+    if (!card) return;
+    card.dataset.cat = cat;
+    card.dataset.hay = words(p.name + ' ' + p.desc + ' ' + (KEYWORDS[cat] || '') + ' ' + cat);
+  });
+  var active = 'all';
+  CATS.forEach(function(cat){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (cat.key === 'all' ? ' active' : '');
+    b.dataset.cat = cat.key;
+    b.setAttribute('aria-pressed', cat.key === 'all' ? 'true' : 'false');
+    var lab = document.createElement('span'); lab.textContent = cat.label;
+    var n = document.createElement('span'); n.className = 'n'; n.textContent = counts[cat.key] || 0;
+    b.appendChild(lab); b.appendChild(n);
+    b.addEventListener('click', function(){
+      active = cat.key;
+      Array.prototype.forEach.call(row.querySelectorAll('.chip'), function(ch){
+        var on = ch.dataset.cat === active;
+        ch.classList.toggle('active', on);
+        ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      apply();
+    });
+    row.appendChild(b);
+  });
+  function apply(){
+    var q = input.value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+    var tokens = q ? q.split(' ') : [];
+    var filtering = active !== 'all' || tokens.length > 0;
+    var shown = 0;
+    cards.forEach(function(card){
+      var ok = active === 'all' || card.dataset.cat === active;
+      if (ok && tokens.length){
+        var hay = card.dataset.hay || '';
+        ok = tokens.every(function(t){ return hay.indexOf(' ' + t) !== -1; });
+      }
+      card.hidden = !ok;
+      if (ok) { shown++; card.classList.add('wi-in'); }
+    });
+    grid.classList.toggle('find-instant', filtering);
+    if (featured) featured.hidden = filtering;
+    if (marquee) marquee.hidden = filtering;
+    if (filtering) {
+      results.hidden = false;
+      results.textContent = shown === 0 ? "No matches, try 'mug'" : shown + (shown === 1 ? ' product' : ' products');
+    } else {
+      results.hidden = true;
+      results.textContent = '';
+    }
+  }
+  input.addEventListener('input', apply);
+})();
+</script>
 
 <script src="../wi-anim.js" defer></script>
 </body>
