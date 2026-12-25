@@ -2094,6 +2094,9 @@ html,body{overflow-x:clip}
   a.nx-cta{background:var(--nx-red2);color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;
     font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:11px 14px;
     border:1px solid #f0a97e;white-space:nowrap}
+  a.nx-shop{background:var(--nx-red2);color:#fff;text-decoration:none;font-family:"Oswald",sans-serif;
+    font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;padding:11px 14px;
+    border:2px solid var(--nx-gold);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;justify-content:center}
   #menuBtn{background:#fff;color:var(--nx-navy);border:2px solid #fff;font-family:"Oswald",sans-serif;
     font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:10px 14px;
     display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;cursor:pointer}
@@ -2137,6 +2140,7 @@ html,body{overflow-x:clip}
   .nx-f-links span{color:var(--nx-muted)}
 
   @media(max-width:1080px){ .nx-top-links a:nth-child(3),.nx-top-links a:nth-child(4){display:none} }
+  @media(max-width:1600px){ .nx-top-links a:nth-child(5),.nx-top-links a:nth-child(6){display:none} }
   @media(min-width:901px) and (max-width:1200px){
     .nx-wordmark b{font-size:18px}
     .nx-top-links a{padding:10px 6px;font-size:12px}
@@ -2154,13 +2158,15 @@ html,body{overflow-x:clip}
      row at full size, both buttons full size beneath it. Nothing shrinks. */
   @media(max-width:900px){
     .nx-header-in{flex-wrap:wrap;gap:8px 10px;padding:10px 14px 12px}
-    .nx-brand{flex:1 1 100%;gap:10px}
+    .nx-brand{flex:1 1 100%;gap:10px;min-width:0}
     .nx-brand svg{width:34px;height:34px}
     .nx-wordmark small{display:none}
-    .nx-wordmark b{font-size:clamp(19px,5.9vw,23px)}
+    .nx-wordmark{min-width:0}
+    .nx-wordmark b{font-size:clamp(15px,5vw,23px);letter-spacing:.01em}
     .nx-spacer{display:none}
-    a.nx-cta{flex:1;justify-content:center;font-size:12px;padding:11px 8px;min-height:44px}
-    #menuBtn{flex:1;justify-content:center;font-size:12px;padding:11px 8px;min-height:44px}
+    a.nx-shop{flex:.9;justify-content:center;font-size:12px;padding:11px 6px;min-height:44px}
+    a.nx-cta{flex:1.3;justify-content:center;text-align:center;white-space:normal;line-height:1.25;font-size:12px;padding:11px 6px;min-height:44px}
+    #menuBtn{flex:1.1;justify-content:center;font-size:12px;padding:11px 8px;min-height:44px}
   }
   @media(max-width:520px){
     .nx-nav-grid{grid-template-columns:1fr}
@@ -2328,8 +2334,8 @@ html,body{overflow-x:clip}
    storyboard in mockups/courthouse-opening/. One scroll value drives the
    frames, captions, stop counter, progress line and the Shackle-O-Meter.
    Track 380vh, film completes at 86%, final frame holds. */
-:root{--cw-hdr:99px}
-@media(max-width:900px){:root{--cw-hdr:131px}}
+:root{--cw-hdr:0px}
+@media(max-width:900px){:root{--cw-hdr:0px}}
 .cw-track{height:380vh;position:relative;background:#0d2115}
 .cw-stage{position:sticky;top:var(--cw-hdr);height:calc(100vh - var(--cw-hdr));height:calc(100dvh - var(--cw-hdr));overflow:hidden;background:#0d2115 url("assets/walk1-steps-xmas.jpg") center/cover no-repeat}
 body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
@@ -2374,7 +2380,8 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 
 <style>
 /* ================= THE COVER (Direction C, owner pick Dec 25) =================
-   The homepage opens as a magazine cover: full-bleed lights painting,
+   Order swap (Dec 25): the Road to Jail walk opens the page and the
+   magazine cover follows it. The cover: full-bleed lights painting,
    eagle nameplate, cover lines as real links, 34 COUNTS barcode.
    The cover lives outside <main> (before the masthead) and is shown
    only while the home view is active; the sync script at the end of
@@ -2382,6 +2389,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
    #magCover section and that script to revert. */
 #magCover{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000;color:#f3ecd9;font-family:Lora,Georgia,serif}
 #magCover[hidden]{display:none!important}
+#courthouse-walk[hidden],#cw-stacked[hidden]{display:none!important}
 .cv-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .cv-vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,10,6,.82) 0%,rgba(4,10,6,.28) 26%,rgba(4,10,6,0) 44%,rgba(4,10,6,.18) 68%,rgba(4,10,6,.92) 100%),radial-gradient(120% 90% at 50% 42%,rgba(0,0,0,0) 46%,rgba(3,8,5,.55) 100%)}
 .cv-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:16px 16px 84px;max-width:1180px;margin:0 auto;left:0;right:0}
@@ -2397,16 +2405,16 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 .cv-yr span{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:21px;letter-spacing:.52em;padding-left:.52em;color:#f3ecd9}
 .cv-tag{margin-top:9px;display:inline-block;font-family:Oswald,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.3em;color:#f3ecd9;background:linear-gradient(90deg,rgba(4,10,6,0),rgba(4,10,6,.62) 16%,rgba(4,10,6,.62) 84%,rgba(4,10,6,0));padding:7px 22px;text-shadow:0 1px 6px rgba(0,0,0,.95)}
 .cv-tag b{color:#e8b33c}
-.cv-mid{flex:1 1 auto;position:relative;margin-top:8px}
-.cv-cline{position:absolute;width:37%;display:block;text-decoration:none;color:#f3ecd9;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
+.cv-mid{flex:1 1 auto;position:relative;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;column-gap:14px;min-height:0}
+.cv-cline{position:static;width:auto;max-width:430px;min-width:0;display:block;text-decoration:none;color:#f3ecd9;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
 .cv-cline .k{font-family:Oswald,sans-serif;font-weight:700;font-size:9px;letter-spacing:.26em;color:#e8b33c;margin:0}
 .cv-cline h3{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(16px,5vw,27px);line-height:1.12;color:#f3ecd9;margin:3px 0 0;text-transform:uppercase}
 .cv-cline p{font-size:11.5px;font-style:italic;line-height:1.4;color:rgba(243,236,217,.94);margin:3px 0 0}
 .cv-cline .pg{font-family:Oswald,sans-serif;font-weight:700;font-size:9px;letter-spacing:.2em;color:#f3ecd9;margin-top:4px;font-style:normal}
-.cv-tl{top:2%;left:0}
-.cv-tr{top:2%;right:0;text-align:right}
-.cv-bl{bottom:4%;left:0}
-.cv-br{bottom:4%;right:0;text-align:right}
+.cv-tl{justify-self:start;align-self:start;text-align:left}
+.cv-tr{justify-self:end;align-self:start;text-align:right}
+.cv-bl{justify-self:start;align-self:end;text-align:left}
+.cv-br{justify-self:end;align-self:end;text-align:right}
 .cv-tr .k,.cv-br .k{color:#ff8a7d}
 .cv-cline.shop h3{color:#e8b33c}
 .cv-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
@@ -2417,6 +2425,24 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 .cv-bc-num{font-family:Oswald,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.3em;color:#111;text-align:center;margin:3px 0 0}
 .cv-cue{display:block;text-align:center;font-family:Oswald,sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.34em;color:rgba(243,236,217,.9);margin-top:12px;text-shadow:0 1px 6px rgba(0,0,0,.9);text-decoration:none}
 @media (max-width:374px){.cv-nameplate h1{font-size:38px}.cv-dateline{font-size:8.5px;letter-spacing:.16em}}
+@media (max-height:760px){
+  .cv-nameplate h1{font-size:clamp(34px,10vw,104px)}
+  .cv-cline h3{font-size:clamp(15px,4.6vw,27px)}
+  .cv-cline p{font-size:11px}
+  .cv-in{padding-bottom:76px}
+}
+@media (max-height:640px){
+  .cv-nameplate{margin-top:8px}
+  .cv-nameplate h1{font-size:clamp(30px,9.2vw,104px)}
+  .cv-yr{margin-top:6px}
+  .cv-yr span{font-size:17px}
+  .cv-tag{font-size:9.5px;padding:5px 14px;margin-top:6px}
+  .cv-cline h3{font-size:clamp(14px,4.3vw,24px)}
+  .cv-cline p{font-size:10.5px;line-height:1.32}
+  .cv-cline .k{font-size:8.5px}
+  .cv-barcode{width:100px}
+  .cv-in{padding-bottom:70px}
+}
 /* ================= /THE COVER ================= */
 </style>
 </head>
@@ -2427,10 +2453,81 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 
 
 
+  <!-- COURTHOUSE OPENING (2026-12-23): the Courthouse to Cell walk opens the
+       page. Audited storyboard: mockups/courthouse-opening/. -->
+  <div class="cw-track" id="courthouse-walk">
+    <div class="cw-stage" id="cw-stage">
+      <div class="cw-film" id="cw-film">
+        <img class="cw-frame" data-frame="0" src="assets/walk1-steps-xmas.jpg" srcset="assets/walk1-steps-960-xmas.jpg 960w, assets/walk1-steps-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720" loading="eager">
+        <img class="cw-frame" data-frame="1" src="assets/walk2-lobby-xmas.jpg" srcset="assets/walk2-lobby-960-xmas.jpg 960w, assets/walk2-lobby-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720">
+        <img class="cw-frame" data-frame="2" src="assets/walk3-hallway-xmas.jpg" srcset="assets/walk3-hallway-960-xmas.jpg 960w, assets/walk3-hallway-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720">
+        <img class="cw-frame" data-frame="3" src="assets/walk4-door-xmas.jpg" srcset="assets/walk4-door-960-xmas.jpg 960w, assets/walk4-door-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:42% 50%" width="1280" height="720">
+        <img class="cw-frame" data-frame="4" src="assets/walk5-corridor-xmas.jpg" srcset="assets/walk5-corridor-960-xmas.jpg 960w, assets/walk5-corridor-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720">
+        <img class="cw-frame" data-frame="5" src="assets/walk6-cell-tree.jpg" srcset="assets/walk6-cell-960-tree.jpg 960w, assets/walk6-cell-tree.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720">
+      </div>
+      <div class="cw-shade"></div>
+      <div class="cw-progress" id="cw-progress"></div>
+      <div class="cw-topbar">
+        <div class="cw-label">The Road to Jail</div>
+        <div class="cw-counter">STOP <b id="cw-stopnum">1</b> OF 6</div>
+      </div>
+      <div class="cw-meter">Shackle-O-Meter <b id="cw-meter-pct">0%</b></div>
+      <a class="cw-skip" id="cw-skip" href="#daily-update">Skip to today's front page &#8595;</a>
+
+      <div class="cw-stop" data-stop="0">
+        <div class="cw-kicker">Stop 1 · The Courthouse Steps</div>
+        <h2>Every road starts somewhere</h2>
+        <p>This one starts at the courthouse.</p>
+      </div>
+      <div class="cw-stop" data-stop="1">
+        <div class="cw-kicker">Stop 2 · Through the Doors</div>
+        <h2>Step inside</h2>
+        <p>Inside, the marble is cold and the docket is long.</p>
+      </div>
+      <div class="cw-stop" data-stop="2">
+        <div class="cw-kicker">Stop 3 · The Long Hall</div>
+        <h2>Down the hall</h2>
+        <p>The charges walk down this hall ahead of him.</p>
+      </div>
+      <div class="cw-stop" data-stop="3">
+        <div class="cw-kicker">Stop 4 · Courtroom 4</div>
+        <h2>The verdict door</h2>
+        <p>Behind this door, the verdict gets read out loud.</p>
+      </div>
+      <div class="cw-stop" data-stop="4">
+        <div class="cw-kicker">Stop 5 · The Cell Block</div>
+        <h2>The hallway changes</h2>
+        <p>Past the courtroom, so does the tailoring.</p>
+      </div>
+      <div class="cw-stop cw-final" data-stop="5" id="cw-finalstop">
+        <div class="cw-kicker">Stop 6 · End of the Road</div>
+        <h2>Home, at last</h2>
+        <p>Orange is the new everything.</p>
+        <div class="cw-cta-row">
+          <a class="cw-cta" href="rap-sheet/">Read the Rap Sheet</a>
+          <a class="cw-cta2" href="#daily-update">Today's front page &#8595;</a>
+        </div>
+      </div>
+
+      <div class="cw-cue" id="cw-cue">Scroll to take the walk<span class="cw-chev">&#8964;</span></div>
+    </div>
+  </div>
+
+  <div id="cw-stacked" aria-label="The Road to Jail, stacked version">
+    <figure><img src="assets/walk1-steps-xmas.jpg" alt="The courthouse from the bottom of the steps, dressed for Christmas" width="1280" height="720"><figcaption><div class="cw-kicker">Stop 1 · The Courthouse Steps</div><h2>Every road starts somewhere</h2><p>This one starts at the courthouse.</p></figcaption></figure>
+    <figure><img src="assets/walk2-lobby-xmas.jpg" alt="Just inside the doors, the marble lobby" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 2 · Through the Doors</div><h2>Step inside</h2><p>Inside, the marble is cold and the docket is long.</p></figcaption></figure>
+    <figure><img src="assets/walk3-hallway-xmas.jpg" alt="Down the marble hall toward the courtroom door" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 3 · The Long Hall</div><h2>Down the hall</h2><p>The charges walk down this hall ahead of him.</p></figcaption></figure>
+    <figure><img src="assets/walk4-door-xmas.jpg" alt="Close on the courtroom door, ajar, light through the gap" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 4 · Courtroom 4</div><h2>The verdict door</h2><p>Behind this door, the verdict gets read out loud.</p></figcaption></figure>
+    <figure><img src="assets/walk5-corridor-xmas.jpg" alt="The corridor of barred cell doors" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 5 · The Cell Block</div><h2>The hallway changes</h2><p>Past the courtroom, so does the tailoring.</p></figcaption></figure>
+    <figure><img src="assets/walk6-cell-tree.jpg" alt="Inside the cell" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 6 · End of the Road</div><h2>Home, at last</h2><p>Orange is the new everything.</p></figcaption></figure>
+    <div class="cw-stack-cta"><a class="cw-cta" href="rap-sheet/">Read the Rap Sheet</a></div>
+  </div>
+
 <!-- ================= THE COVER (Direction C, owner pick Dec 25) =================
-     Magazine cover opening. Shown only on the home view (see the sync
-     script at the end of the body). The masthead below is the issue's
-     running head for the rest of the page. -->
+     Magazine cover, second on the page since the Dec 25 order swap:
+     the Road to Jail walk opens, the cover follows. Shown only on the
+     home view (see the sync script at the end of the body). The masthead
+     below is the issue's running head for the rest of the page. -->
 <section id="magCover" aria-label="Cover: Trump for Prison 2028, the Christmas Special Issue">
   <img class="cv-art" src="hero-a-lights.webp" fetchpriority="high" alt="Painting: Donald Trump tangled in Christmas lights" width="1408" height="1760">
   <div class="cv-vig" aria-hidden="true"></div>
@@ -2499,6 +2596,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <a href="/epstein/">Epstein Files</a>       <a href="/claims/">Claims Ledger</a>       <a href="/books/">Books</a>
     </nav>
     <div class="nx-spacer"></div>
+    <a class="nx-shop" href="/shop/" aria-label="The Shop: wear the receipts"><span aria-hidden="true">&#9733;</span> SHOP</a>
     <a class="nx-cta" href="/contact-reps/">Contact Your Reps &#8594;</a>
     <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navPanel"><span class="nx-bars" aria-hidden="true">&#9776;</span> Sections</button>
   </div>
@@ -2591,12 +2689,12 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <figure class="xmas-art"><img src="hero-a-lights.webp" alt="Illustration: tangled head to waist in Christmas lights" width="1408" height="1760"><figcaption>ILLUSTRATION</figcaption></figure>
       <div class="xmas-player">
         <div id="teaserSlot">
-          <video controls preload="metadata" playsinline poster="poster-xmas.jpg" src="teaser-web.mp4" aria-label="Pokazhi Cheki, the Christmas Special teaser" style="width:100%;aspect-ratio:9/16;background:#000;display:block;border:3px solid #f4efe4"></video>
+          <video controls preload="metadata" playsinline src="teaser-web.mp4" aria-label="Pokazhi Cheki, the Christmas Special teaser" style="width:100%;aspect-ratio:9/16;background:#000;display:block;border:3px solid #f4efe4"></video>
           <p class="xmas-watch">&#9654; THE TEASER, 0:40</p>
           <p style="font-family:Lora,serif;font-size:14.5px;color:#f4efe4;margin:8px 0 0">The full special premieres right here at 1 PM sharp.</p>
         </div>
         <div id="specialSlot" hidden>
-          <video id="xmasVideo" controls preload="none" playsinline poster="poster-xmas.jpg" src="pokazhi-cheki-xmas-web.mp4" aria-label="Pokazhi Cheki, the Christmas Special, full video"></video>
+          <video id="xmasVideo" controls preload="none" playsinline src="pokazhi-cheki-xmas-web.mp4" aria-label="Pokazhi Cheki, the Christmas Special, full video"></video>
           <p class="xmas-watch">&#9654; WATCH THE SPECIAL, 2:15</p>
         </div>
         <script>(function(){var t=new Date("2026-12-25T19:00:00Z");if(new Date()>=t||location.search.indexOf("after")>-1){document.getElementById("teaserSlot").hidden=true;document.getElementById("specialSlot").hidden=false;}})();</script>
@@ -2608,76 +2706,6 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
   </div>
   <script>(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var w=document.getElementById("xmasSnow");if(!w)return;for(var i=0;i<36;i++){var f=document.createElement("i");var s=2+Math.random()*4;f.style.width=f.style.height=s+"px";f.style.left=(Math.random()*100)+"%";f.style.animationDuration=(7+Math.random()*8)+"s";f.style.animationDelay=(-Math.random()*10)+"s";f.style.opacity=(.35+Math.random()*.5);w.appendChild(f);}})();</script>
 </section>
-
-  <!-- COURTHOUSE OPENING (2026-12-23): the Courthouse to Cell walk opens the
-       page. Audited storyboard: mockups/courthouse-opening/. -->
-  <div class="cw-track" id="courthouse-walk">
-    <div class="cw-stage" id="cw-stage">
-      <div class="cw-film" id="cw-film">
-        <img class="cw-frame" data-frame="0" src="assets/walk1-steps-xmas.jpg" srcset="assets/walk1-steps-960-xmas.jpg 960w, assets/walk1-steps-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720" loading="eager">
-        <img class="cw-frame" data-frame="1" src="assets/walk2-lobby-xmas.jpg" srcset="assets/walk2-lobby-960-xmas.jpg 960w, assets/walk2-lobby-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720">
-        <img class="cw-frame" data-frame="2" src="assets/walk3-hallway-xmas.jpg" srcset="assets/walk3-hallway-960-xmas.jpg 960w, assets/walk3-hallway-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720">
-        <img class="cw-frame" data-frame="3" src="assets/walk4-door-xmas.jpg" srcset="assets/walk4-door-960-xmas.jpg 960w, assets/walk4-door-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:42% 50%" width="1280" height="720">
-        <img class="cw-frame" data-frame="4" src="assets/walk5-corridor-xmas.jpg" srcset="assets/walk5-corridor-960-xmas.jpg 960w, assets/walk5-corridor-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720">
-        <img class="cw-frame" data-frame="5" src="assets/walk6-cell-tree.jpg" srcset="assets/walk6-cell-960-tree.jpg 960w, assets/walk6-cell-tree.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720">
-      </div>
-      <div class="cw-shade"></div>
-      <div class="cw-progress" id="cw-progress"></div>
-      <div class="cw-topbar">
-        <div class="cw-label">The Road to Jail</div>
-        <div class="cw-counter">STOP <b id="cw-stopnum">1</b> OF 6</div>
-      </div>
-      <div class="cw-meter">Shackle-O-Meter <b id="cw-meter-pct">0%</b></div>
-      <a class="cw-skip" id="cw-skip" href="#daily-update">Skip to today's front page &#8595;</a>
-
-      <div class="cw-stop" data-stop="0">
-        <div class="cw-kicker">Stop 1 · The Courthouse Steps</div>
-        <h2>Every road starts somewhere</h2>
-        <p>This one starts at the courthouse.</p>
-      </div>
-      <div class="cw-stop" data-stop="1">
-        <div class="cw-kicker">Stop 2 · Through the Doors</div>
-        <h2>Step inside</h2>
-        <p>Inside, the marble is cold and the docket is long.</p>
-      </div>
-      <div class="cw-stop" data-stop="2">
-        <div class="cw-kicker">Stop 3 · The Long Hall</div>
-        <h2>Down the hall</h2>
-        <p>The charges walk down this hall ahead of him.</p>
-      </div>
-      <div class="cw-stop" data-stop="3">
-        <div class="cw-kicker">Stop 4 · Courtroom 4</div>
-        <h2>The verdict door</h2>
-        <p>Behind this door, the verdict gets read out loud.</p>
-      </div>
-      <div class="cw-stop" data-stop="4">
-        <div class="cw-kicker">Stop 5 · The Cell Block</div>
-        <h2>The hallway changes</h2>
-        <p>Past the courtroom, so does the tailoring.</p>
-      </div>
-      <div class="cw-stop cw-final" data-stop="5" id="cw-finalstop">
-        <div class="cw-kicker">Stop 6 · End of the Road</div>
-        <h2>Home, at last</h2>
-        <p>Orange is the new everything.</p>
-        <div class="cw-cta-row">
-          <a class="cw-cta" href="rap-sheet/">Read the Rap Sheet</a>
-          <a class="cw-cta2" href="#daily-update">Today's front page &#8595;</a>
-        </div>
-      </div>
-
-      <div class="cw-cue" id="cw-cue">Scroll to take the walk<span class="cw-chev">&#8964;</span></div>
-    </div>
-  </div>
-
-  <div id="cw-stacked" aria-label="The Road to Jail, stacked version">
-    <figure><img src="assets/walk1-steps-xmas.jpg" alt="The courthouse from the bottom of the steps, dressed for Christmas" width="1280" height="720"><figcaption><div class="cw-kicker">Stop 1 · The Courthouse Steps</div><h2>Every road starts somewhere</h2><p>This one starts at the courthouse.</p></figcaption></figure>
-    <figure><img src="assets/walk2-lobby-xmas.jpg" alt="Just inside the doors, the marble lobby" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 2 · Through the Doors</div><h2>Step inside</h2><p>Inside, the marble is cold and the docket is long.</p></figcaption></figure>
-    <figure><img src="assets/walk3-hallway-xmas.jpg" alt="Down the marble hall toward the courtroom door" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 3 · The Long Hall</div><h2>Down the hall</h2><p>The charges walk down this hall ahead of him.</p></figcaption></figure>
-    <figure><img src="assets/walk4-door-xmas.jpg" alt="Close on the courtroom door, ajar, light through the gap" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 4 · Courtroom 4</div><h2>The verdict door</h2><p>Behind this door, the verdict gets read out loud.</p></figcaption></figure>
-    <figure><img src="assets/walk5-corridor-xmas.jpg" alt="The corridor of barred cell doors" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 5 · The Cell Block</div><h2>The hallway changes</h2><p>Past the courtroom, so does the tailoring.</p></figcaption></figure>
-    <figure><img src="assets/walk6-cell-tree.jpg" alt="Inside the cell" width="1280" height="720" loading="lazy"><figcaption><div class="cw-kicker">Stop 6 · End of the Road</div><h2>Home, at last</h2><p>Orange is the new everything.</p></figcaption></figure>
-    <div class="cw-stack-cta"><a class="cw-cta" href="rap-sheet/">Read the Rap Sheet</a></div>
-  </div>
 
   <!-- RECEIPTS WIRE: redesign ticker, items drawn from the record on this page -->
   
@@ -4841,8 +4869,15 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
     var b=breakdown(ELECTION-now);
     dEl.textContent=pad(b.d,3); hEl.textContent=pad(b.h); mEl.textContent=pad(b.m); sEl.textContent=pad(b.s);
     var tb=breakdown(TERM-now);
-    tEl.textContent=describe(tb);
-    if(tbD){ tbD.textContent=pad(tb.d,3); tbH.textContent=pad(tb.h); tbM.textContent=pad(tb.m); tbS.textContent=pad(tb.s); }
+    var tDesc=describe(tb);
+    if(tEl.textContent!==tDesc) tEl.textContent=tDesc;
+    if(tbD){
+      var dv=pad(tb.d,3), hv=pad(tb.h), mv=pad(tb.m), sv=pad(tb.s);
+      if(tbD.textContent!==dv) tbD.textContent=dv;
+      if(tbH.textContent!==hv) tbH.textContent=hv;
+      if(tbM.textContent!==mv) tbM.textContent=mv;
+      if(tbS.textContent!==sv) tbS.textContent=sv;
+    }
   }
   tick(); setInterval(tick,1000);
 
@@ -6109,13 +6144,21 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 <script>
 /* THE COVER sync: the magazine cover belongs to the home view only.
    The router marks the active view container with .active; keep the
-   cover visible exactly while #view-home is the active view. */
+   cover visible exactly while #view-home is the active view. Since the
+   Dec 25 order swap the Road to Jail walk sits above the cover, outside
+   <main>, so it is synced the same way; it used to ride inside the home
+   view container. */
 (function(){
   var cover = document.getElementById("magCover");
-  if(!cover) return;
+  var walk = document.getElementById("courthouse-walk");
+  var stacked = document.getElementById("cw-stacked");
+  if(!cover && !walk) return;
   function sync(){
     var home = document.getElementById("view-home");
-    cover.hidden = !(home && home.classList.contains("active"));
+    var show = !!(home && home.classList.contains("active"));
+    if(cover) cover.hidden = !show;
+    if(walk) walk.hidden = !show;
+    if(stacked) stacked.hidden = !show;
   }
   sync();
   if(window.MutationObserver){
