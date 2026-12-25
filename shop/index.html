@@ -683,12 +683,7 @@ html,body{overflow-x:clip}
      restore; the base shop page needs no other change.
      Palette: pine ink #16301f, deep pine #0d2115, holly #b3271e
      (via ../wi-theme.css), cream and gold unchanged. */
-  .xmas-garland{height:34px;background:
-   radial-gradient(circle at 10px 12px,#e8b33c 4px,transparent 5px),
-   radial-gradient(circle at 42px 20px,#d94f35 4px,transparent 5px),
-   radial-gradient(circle at 74px 10px,#3f9e4d 4px,transparent 5px),
-   radial-gradient(circle at 106px 20px,#e8b33c 4px,transparent 5px);
-   background-size:128px 34px;background-repeat:repeat-x;animation:xmasTwinkle 1.6s ease-in-out infinite alternate}
+  .xmas-garland{height:34px;background:url(../assets/garland-photo.webp) center/cover no-repeat;animation:xmasTwinkle 1.6s ease-in-out infinite alternate}
   @keyframes xmasTwinkle{from{filter:brightness(.82)}to{filter:brightness(1.25)}}
   .xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:70}
   .xmas-snow i{position:absolute;top:-12px;border-radius:50%;background:#f4efe4;opacity:.7;animation:xmasFall linear infinite}
@@ -704,8 +699,7 @@ html,body{overflow-x:clip}
 <style>
   /* ================= ELEVATION =================
      Design elevation pass, Dec 25: engraved Cinzel display type,
-     letterpress shadows with a fine gold keyline, the BOOKED stamp
-     (hero plate + featured cards, built on the stamp-disc art),
+     letterpress shadows with a fine gold keyline,
      stacked card depth with a gold keyline and paper grain, a staged
      featured band, marquee lift, page grain and vignette.
      One delimited block: tune or strip it without touching the base
@@ -737,13 +731,7 @@ html,body{overflow-x:clip}
   .page-plate{position:relative;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 5px rgba(201,141,84,.5),inset 0 12px 30px rgba(0,0,0,.55),inset 0 -16px 30px rgba(0,0,0,.35),0 16px 34px rgba(0,0,0,.35)}
   .masthead{box-shadow:inset 0 -22px 34px rgba(0,0,0,.28)}
 
-  /* the BOOKED stamp: a real element on the hero plate, a multiplied
-     impression on every featured card, both built on the stamp disc */
-  .elev-stamp{position:absolute;top:-20px;right:6px;width:78px;height:78px;border-radius:50%;border:3px solid #d94f35;outline:1.5px solid rgba(232,179,60,.85);outline-offset:3px;background:rgba(13,33,21,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-11deg);opacity:.96;pointer-events:none;z-index:5;box-shadow:0 12px 22px rgba(0,0,0,.45)}
-  .elev-stamp img{width:30px;height:30px;border-radius:50%;display:block}
-  .elev-stamp span{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:11.5px;letter-spacing:.13em;color:#f4efe4;text-shadow:1px 1px 0 rgba(0,0,0,.65);margin-top:1px}
   .feat-card{position:relative}
-  .feat-card::after{content:"BOOKED";position:absolute;top:14px;right:14px;width:84px;height:84px;border-radius:50%;border:2.5px solid rgba(179,39,30,.85);outline:1.5px solid rgba(179,39,30,.65);outline-offset:2px;color:#b3271e;font-family:Oswald,sans-serif;font-weight:700;font-size:11px;letter-spacing:.15em;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;background-image:url(assets/stamp-disc.webp);background-repeat:no-repeat;background-position:50% 24%;background-size:29px 29px;transform:rotate(-11deg);mix-blend-mode:multiply;opacity:.92;pointer-events:none;z-index:4}
 
   /* card depth: stacked soft shadows, a gold keyline inside the frame, paper grain */
   .shop-card{position:relative;box-shadow:0 1px 2px rgba(13,33,21,.16),0 10px 22px rgba(13,33,21,.15),0 24px 40px rgba(13,33,21,.09)}
@@ -822,7 +810,6 @@ html,body{overflow-x:clip}
           <p class="page-kicker">The Storefront · Printed to Order, Shipped to Your Door.</p>
           <h1 class="page-title">The Shop</h1>
           <p class="page-sub">Wear the receipts. The front page keeps the record; the shop keeps you warm.</p>
-          <div class="elev-stamp" aria-hidden="true"><img src="assets/stamp-disc.webp" alt=""><span>BOOKED</span></div>
         </div>
         <nav class="mast-nav" aria-label="Sections of this page">
           <a href="#featured">Featured</a>
@@ -1423,8 +1410,8 @@ renderCart();
   }
   /* featured band, in the owner's order */
   var FEATURED = [
-    ['tree', 'The finale, wearable'],
     ['sweat', 'The Christmas painting'],
+    ['tree', 'The finale, wearable'],
     ['cominghat', 'Funniest hats'],
     ['pardonmehat', 'Funniest hats'],
     ['hat', 'Funniest hats'],
