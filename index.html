@@ -2445,6 +2445,36 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 }
 /* ================= /THE COVER ================= */
 </style>
+
+<style id="rw-style">
+/* ============ REWORK (Dec 25, owner approved "as shown") ============ */
+#rwNameplate[hidden]{display:none!important}
+.rw-np{background:#0d2115}
+.rw-np-garland{height:24px;background:url("assets/garland-photo.webp") center/cover no-repeat;border-bottom:2px solid #c9a227}
+.rw-np-row{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px 9px}
+.rw-np-crest{width:46px;height:46px;border-radius:50%;border:1.5px solid #c9a227;box-shadow:0 2px 10px rgba(0,0,0,.6);flex:0 0 auto}
+.rw-np-word{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:clamp(17px,4.9vw,32px);letter-spacing:.045em;line-height:1.05;white-space:nowrap;background:linear-gradient(180deg,#f7dc8f 0%,#eec25e 42%,#e8b33c 62%,#a87c22 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#e8b33c;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.55)) drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.rw-np-ed{margin-left:auto;text-align:right;font-family:"Oswald",sans-serif;font-weight:600;font-size:10px;letter-spacing:.24em;color:#f1eee8;line-height:1.7;white-space:nowrap}
+.rw-np-ed b{color:#e8b33c;font-weight:700}
+@media (max-width:560px){.rw-np-ed{display:none}}
+.rw-np-headline{display:block;background:#f1eee8;border-bottom:3px solid #b3271e;color:#16301f;text-decoration:none}
+.rw-np-headline-in{max-width:1180px;margin:0 auto;padding:13px 16px 15px}
+.rw-np-kick{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-family:"Oswald",sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase}
+.rw-np-kick .k{color:#b3271e}
+.rw-np-kick .d{color:#16301f;font-weight:600;letter-spacing:.18em}
+.rw-np-h{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:clamp(20px,5.4vw,36px);line-height:1.14;margin:6px 0 5px;color:#16301f}
+.rw-np-stand{font-style:italic;font-size:clamp(14.5px,3.9vw,17px);line-height:1.45;color:#39413c;margin:0;max-width:62ch}
+.rw-np-stand b{font-style:normal}
+/* Walk: the lights get their own garland band; the lettering sits below it, uncovered */
+body .cw-stage::before{content:"";position:absolute;top:0;left:0;right:0;height:30px;z-index:6;pointer-events:none;background:url("assets/garland-photo.webp") center/cover no-repeat;border-bottom:1px solid rgba(201,162,39,.5)}
+body .cw-topbar{top:30px}
+body .cw-skip{top:calc(84px + env(safe-area-inset-top))}
+body .cw-progress{top:30px}
+body .cw-stop h2{font-family:"Cinzel",Georgia,serif;font-weight:700}
+body #cw-stacked h2{font-family:"Cinzel",Georgia,serif;font-weight:700}
+/* One display face: Cinzel replaces Alfa Slab One in the reworked display roles */
+body .section-head h2,body .score-head .sh-t,body .xmas-naughty h2,body .lockup-big,body h1 .l1,body h1 .l2,body h1 .l3,body .pt-title,body .watch-banner .wb-t,body .nx-jail-head h2,body .nx-sitemap-head h2,body .nx-wordmark b,body .rd-mast-title,body .end-banner-cap .eb-t,body .artband-cap,body .seal-tag,body .stamp,body .updated-stamp,body .bb-label,body .lc-stamp,body #lcWho,body .mini-brand,body .subhead h3,body .bg-head h3,body .watch-card h3,body .short-watch h3,body .book h3,body .bt-card h3,body .ex-card h3,body .value h3,body .care-box h3,body .contact-card h3,body .contact-side .big,body .fineprint h2,body .verdict-stamp,body .cameo-cap,body .pw-nophoto span,body .inmate-meter b,body .rearrest-box .rb-num,body .fact-item .f-v,body .cost-date .cd-d,body .j6-num b,body .t-item .t-date,body .plank .num,body .brand,body .slab,body .anton{font-family:"Cinzel",Georgia,serif !important}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -2455,7 +2485,26 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 
   <!-- COURTHOUSE OPENING (2026-12-23): the Courthouse to Cell walk opens the
        page. Audited storyboard: mockups/courthouse-opening/. -->
-  <div class="cw-track" id="courthouse-walk">
+  
+<!-- REWORK: compact nameplate + today's headline, above the walk. The
+     headline band mirrors #daily-update (see the mirror script at the
+     end of the body), so the nightly Daily Update swap keeps it current. -->
+<div class="rw-np" id="rwNameplate">
+  <div class="rw-np-garland" aria-hidden="true"></div>
+  <div class="rw-np-row">
+    <img class="rw-np-crest" src="emblem-eagle.webp" alt="Eagle seal emblem: an eagle over a barred shield, handcuffs in one talon, a receipt scroll in the other" width="46" height="46">
+    <div class="rw-np-word">TRUMP FOR PRISON 2028</div>
+    <div class="rw-np-ed">THE MORNING EDITION<br><b id="np-ed-date">DECEMBER 25, 2026</b></div>
+  </div>
+  <a class="rw-np-headline" href="#daily-update">
+    <div class="rw-np-headline-in">
+      <div class="rw-np-kick"><span class="k">&#9733; The Daily Update</span><span class="d" id="np-date">Friday, December 25, 2026</span></div>
+      <h2 class="rw-np-h" id="np-h">They hid the map to the detained. A judge just put it back.</h2>
+      <p class="rw-np-stand" id="np-stand">Judge Burroughs temporarily blocked the removal of migrants&#8217; locations from the ICE detention locator. <b>Reuters, Dec 24, 2026</b></p>
+    </div>
+  </a>
+</div>
+<div class="cw-track" id="courthouse-walk">
     <div class="cw-stage" id="cw-stage">
       <div class="cw-film" id="cw-film">
         <img class="cw-frame" data-frame="0" src="assets/walk1-steps-xmas.jpg" srcset="assets/walk1-steps-960-xmas.jpg 960w, assets/walk1-steps-xmas.jpg 1280w" sizes="100vw" alt="" aria-hidden="true" style="object-position:50% 50%" width="1280" height="720" loading="eager">
@@ -2675,6 +2724,15 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 /* ================= /ELEVATION ================= */
 </style>
 
+<section class="wrap" id="daily-update" aria-labelledby="daily-h">
+    <div style="background:#f1eee8;border:4px solid var(--navy,#0d2115);border-top:10px solid var(--red);padding:20px 22px 18px;margin:26px 0 6px";position:relative"><div aria-hidden="true" style="position:absolute;top:-17px;left:18px;background:#b3271e;color:#fff;font-family:Oswald,sans-serif;font-weight:700;font-size:11px;letter-spacing:.26em;padding:6px 12px 5px">&#9733; THE LEAD STORY &#9733;</div>
+      <p style="font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.22em;font-size:13px;color:var(--red);text-transform:uppercase;margin:0 0 8px">The Daily Update · Friday, December 25, 2026</p>
+      <h2 id="daily-h" style="font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:clamp(24px,4.4vw,36px);line-height:1.15;color:var(--navy,#0d2115);margin:0 0 10px">They hid the map to the detained. A judge just put it back.</h2>
+      <p style="font-size:17px;line-height:1.55;margin:0 0 10px">On December 24, 2026, U.S. District Judge Allison D. Burroughs in Boston temporarily blocked the Trump administration from removing migrants' locations from the publicly accessible ICE online detention locator, per Reuters. ICE began removing detainees from the locator in September 2026 after they became subject to final removal orders.</p>
+      <p style="font-size:16px;line-height:1.55;margin:0 0 12px"><b>On the record, as of December 25, 2026:</b> Judge Burroughs found legal aid nonprofits likely to prevail, saying the policy made it harder for detainees to reach lawyers or family, per Reuters. The block is temporary while the litigation continues.</p>
+      <p style="font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;margin:0">Sources: Reuters, Dec 24, 2026 &nbsp;·&nbsp; <a href="#/home/this-week" style="color:var(--red);font-weight:700">The full record: This Week in the Record →</a></p>
+    </div>
+  </section>
 <section class="xmas-band" id="christmas-special" aria-label="Pokazhi Cheki, the Christmas Special">
   <div class="xmas-garland" aria-hidden="true"></div>
   <div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
@@ -2712,17 +2770,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 
 
   <!-- BREAKING NEWS BAR: towards the top, links straight to the News & Memes page -->
-  <div class="breaking-bar" role="region" aria-label="Breaking news">
-    <div class="breaking-bar-inner">
-      <span class="bb-label"><span class="bb-dot" aria-hidden="true"></span>Breaking</span>
-      <div class="bb-links">
-        <a href="#/news/news-latest"><b>Dec 3–4:</b> 63 pardons in one day, Billie Holiday &amp; Joe Louis added</a>
-        <a href="#/news/news-latest"><b>Dec 4:</b> John Bolton sentenced to six months</a>
-        <a href="#/news/news-latest"><b>Dec 5:</b> Press secretary pick reported, Waltz to start Jan 1</a>
-      </div>
-      <a class="bb-all" href="#/news">All Breaking News &amp; Memes →</a>
-    </div>
-  </div>
+  
 
   <!-- HERO -->
   <div class="hero">
@@ -2806,22 +2854,15 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
     </script>
   </div>
 </section>
-<section class="wrap" id="daily-update" aria-labelledby="daily-h">
-    <div style="background:#f1eee8;border:4px solid var(--navy,#0d2115);border-top:10px solid var(--red);padding:20px 22px 18px;margin:26px 0 6px">
-      <p style="font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.22em;font-size:13px;color:var(--red);text-transform:uppercase;margin:0 0 8px">The Daily Update · Friday, December 25, 2026</p>
-      <h2 id="daily-h" style="font-family:'Alfa Slab One',serif;font-size:clamp(24px,4.4vw,36px);line-height:1.15;color:var(--navy,#0d2115);margin:0 0 10px">They hid the map to the detained. A judge just put it back.</h2>
-      <p style="font-size:17px;line-height:1.55;margin:0 0 10px">On December 24, 2026, U.S. District Judge Allison D. Burroughs in Boston temporarily blocked the Trump administration from removing migrants' locations from the publicly accessible ICE online detention locator, per Reuters. ICE began removing detainees from the locator in September 2026 after they became subject to final removal orders.</p>
-      <p style="font-size:16px;line-height:1.55;margin:0 0 12px"><b>On the record, as of December 25, 2026:</b> Judge Burroughs found legal aid nonprofits likely to prevail, saying the policy made it harder for detainees to reach lawyers or family, per Reuters. The block is temporary while the litigation continues.</p>
-      <p style="font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;margin:0">Sources: Reuters, Dec 24, 2026 &nbsp;·&nbsp; <a href="#/home/this-week" style="color:var(--red);font-weight:700">The full record: This Week in the Record →</a></p>
-    </div>
-  </section>
+
 
   <!-- THE THEME SONG -->
   
 
 
   <!-- MASTER SCOREBOARD: his record + the administration's, one board -->
-  <div class="score-head" role="region" aria-label="The master scoreboard">
+  <section id="scoreboard" aria-label="The Master Scoreboard">
+<div class="score-head" role="region" aria-label="The master scoreboard">
     <div class="sh-t">★ The Master <em>Scoreboard</em> ★</div>
     <div class="sh-sub">His personal record and his administration's, on one board · Every number dated and sourced</div>
   </div>
@@ -2846,31 +2887,27 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <div class="fact-item"><div class="f-k">What is Trump's net worth?</div><div class="f-v">About $7 billion</div><p>Forbes' estimate: $7.0 billion in the Forbes 400, September 15, 2026 (No. 245); $6.8 billion on Forbes' real-time tracker, October 15, 2026. An estimate, not an audit: it moves with crypto and Trump Media.</p><span class="src">Source: Forbes, via the search-trends research, Dec 6, 2026</span></div>
     </div>
   </section>
+</section>
   
   <!-- WI RETHEME: parallax band, walk-in frame 1 -->
-  <div class="wi-band" aria-hidden="true">
-    <img class="plx" src="assets-walkin/walk1-steps.webp" width="1280" height="720" alt="" loading="lazy">
-    <div class="wi-shade"></div>
-    <div class="wi-cap">
-      <div class="wi-kicker">The Walk In</div>
-      <div class="wi-head">Every road starts at the courthouse</div>
-      <p class="wi-sub">Keep scrolling. He walks the rest himself.</p>
-    </div>
-  </div>
+  
 <!-- SITE INDEX: the full list, visible on the page itself. Second of
        the three redundant routes (Sections panel, this index, footer). -->
-  <section class="wrap" id="nx-pages" aria-label="All pages on this site">
-    <div class="nx-sitemap">
-      <div class="nx-sitemap-head">
-        <h2>Everything on this site, <span>right here</span></h2>
-        <p>Every page on one index, no hidden tabs, and the Road to Jail feature on this page. Tap any box.</p>
-      </div>
-      <div class="nx-sitemap-grid" id="sitemapGrid"></div>
-    </div>
-  </section>
+  
 
   <!-- THIS WEEK IN THE RECORD: dated entries, newest first; add new ones at the top as news happens -->
   <section class="wrap" id="this-week" aria-labelledby="week-h">
+<div class="breaking-bar" role="region" aria-label="Breaking news">
+    <div class="breaking-bar-inner">
+      <span class="bb-label"><span class="bb-dot" aria-hidden="true"></span>Breaking</span>
+      <div class="bb-links">
+        <a href="#/news/news-latest"><b>Dec 3–4:</b> 63 pardons in one day, Billie Holiday &amp; Joe Louis added</a>
+        <a href="#/news/news-latest"><b>Dec 4:</b> John Bolton sentenced to six months</a>
+        <a href="#/news/news-latest"><b>Dec 5:</b> Press secretary pick reported, Waltz to start Jan 1</a>
+      </div>
+      <a class="bb-all" href="#/news">All Breaking News &amp; Memes →</a>
+    </div>
+  </div>
     <div class="section-head navy"><h2 id="week-h">This Week in the Record</h2></div>
     <p class="section-intro">The record does not sit still. The latest dated entries, newest first, each with its date on it, and administration claims labelled as claims.</p>
     <div class="week-list">
@@ -2976,7 +3013,31 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       </article>
     </div>
     <div class="bs-more"><a class="btn btn-red" href="#/news">★ All breaking news &amp; memes, on one page → ★</a></div>
-  </section>
+  
+<section class="wrap" id="nx-actions" aria-label="This week's to-dos">
+    <div class="section-head navy"><h2>This Week&#8217;s To-Dos</h2></div>
+    <p class="section-intro">Three actions, each tied to a story on this page. One verb, one button.</p>
+    <div class="nx-todos">
+      <article>
+        <b>Epstein Files &#183; The Law</b>
+        <h3>Demand the release schedule hold</h3>
+        <p>Act II is law as of Dec. 17. Tell your members to hold the agencies to the schedule Congress set in the override votes.</p>
+        <a href="/contact-reps/">Contact Your Reps &#8594;</a>
+      </article>
+      <article>
+        <b>First Suits &#183; Oklahoma</b>
+        <h3>Back the Oklahoma suit</h3>
+        <p>Attorney General Drummond filed Dec. 18 to enforce the release. Ask your state attorney general to file or join.</p>
+        <a href="/contact-reps/">Find Your Officials &#8594;</a>
+      </article>
+      <article>
+        <b>Pardons &#183; The Record</b>
+        <h3>Put the pardons on the record</h3>
+        <p>About 1,500 day-one pardons are recorded name by name. Send your members the ledger and ask where they stand.</p>
+        <a href="#/record">Send the Ledger &#8594;</a>
+      </article>
+    </div>
+  </section></section>
 <section class="wrap" id="theme-song" aria-labelledby="song-h">
     <div class="section-head"><h2 id="song-h"><span class="song-note" aria-hidden="true">&#9834;</span> <span class="song-note n2" aria-hidden="true">&#9835;</span> Lock Him Up: The Musical <span class="song-note n2" aria-hidden="true">&#9835;</span> <span class="song-note" aria-hidden="true">&#9834;</span></h2></div>
     <p class="section-intro"><b>“Pokazhi Cheki (Show Me the Receipts)”</b> · The Meet the Receipts theme. Pokazhi cheki is Russian for “show me the receipts,” which is the whole campaign in two words. Press play, then take it with you.</p>
@@ -3016,48 +3077,12 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
   </section>
   <!-- THIS WEEK'S TO-DOS: three actions, no more, each tied to a story
        on this page. One verb, one button. -->
-  <section class="wrap" id="nx-actions" aria-label="This week's to-dos">
-    <div class="section-head navy"><h2>This Week&#8217;s To-Dos</h2></div>
-    <p class="section-intro">Three actions, each tied to a story on this page. One verb, one button.</p>
-    <div class="nx-todos">
-      <article>
-        <b>Epstein Files &#183; The Law</b>
-        <h3>Demand the release schedule hold</h3>
-        <p>Act II is law as of Dec. 17. Tell your members to hold the agencies to the schedule Congress set in the override votes.</p>
-        <a href="/contact-reps/">Contact Your Reps &#8594;</a>
-      </article>
-      <article>
-        <b>First Suits &#183; Oklahoma</b>
-        <h3>Back the Oklahoma suit</h3>
-        <p>Attorney General Drummond filed Dec. 18 to enforce the release. Ask your state attorney general to file or join.</p>
-        <a href="/contact-reps/">Find Your Officials &#8594;</a>
-      </article>
-      <article>
-        <b>Pardons &#183; The Record</b>
-        <h3>Put the pardons on the record</h3>
-        <p>About 1,500 day-one pardons are recorded name by name. Send your members the ledger and ask where they stand.</p>
-        <a href="#/record">Send the Ledger &#8594;</a>
-      </article>
-    </div>
-  </section>
+  
 
   <!-- NEWSLETTER: embedded in the flow, email only, after the content
        blocks. The email edition is not open yet and the form states
        that plainly; it collects nothing. -->
-  <section class="wrap" id="nx-newsletter-sec" aria-label="Newsletter signup">
-    <div class="nx-newsletter">
-      <div>
-        <h2>The Morning Edition, by email</h2>
-        <p>The day&#8217;s front page, every morning, once a day. Email only, no popup, nothing before you have read the page. The email edition is not open yet: until it is, this form collects nothing.</p>
-      </div>
-      <form id="newsForm">
-        <label for="newsEmail" style="position:absolute;left:-9999px">Email address</label>
-        <input type="email" id="newsEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
-        <button type="submit">Sign Up</button>
-        <p class="nx-note" id="newsNote" role="status"></p>
-      </form>
-    </div>
-  </section>
+  
 
 
   <!-- BREAKING NEWS & MEMES PAGE -->
@@ -3111,110 +3136,46 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
     </div>
   </section>
 
-  <section class="wrap" id="memes" data-view="news" aria-labelledby="memes-h">
-    <div class="section-head navy"><h2 id="memes-h">The Memes</h2></div>
-    <p class="section-intro">The shareable side of the record. Poster art, book plates, and the campaign's favourite frames, each captioned the way the campaign captions everything: the joke on top, the record underneath.</p>
-    <div class="meme-grid">
-      <figure class="meme-card">
-        <img width="1080" height="1350" src="assets/meme-dictator-chic.jpg" alt="Trump's own Truth Social rendering of his Kennedy Center redesign, a white columned palace, captioned: Dictator chic. And a judge already ruled his name stays off it." loading="lazy" />
-        <figcaption><span class="meme-tag">Meme · The Rendering</span><b>Dictator chic.</b><span>He posted the rendering himself, Dec 5, 2026: sixty columns, with Rock Creek Parkway deleted for the photo. Judge Cooper ruled Dec 4 that the Center may close for two years, and that his name does not go on the building. Rendering: Donald Trump / Truth Social.</span></figcaption>
-      </figure>
-      <figure class="meme-card">
-        <img width="1280" height="1920" src="assets/handcuffed.webp" alt="Engraved-style illustration of Donald Trump in handcuffs, in the campaign poster style" loading="lazy" />
-        <figcaption><span class="meme-tag">Meme · The Sequel</span><b>Coming attractions, 2029</b><span>The booking photo was 2023. The campaign is simply asking for the matching pair of wrists, through due process, in front of a jury.</span></figcaption>
-      </figure>
-      <figure class="meme-card">
-        <img width="700" height="700" src="assets/workout-plunge.jpg" alt="Campaign artwork frame of Trump in a cold plunge, from the workout series" loading="lazy" />
-        <figcaption><span class="meme-tag navy">Meme · Self-Care</span><b>Cold plunge, warm record</b><span>He can chill in the plunge all he likes. The 34 counts stay at room temperature: convicted, standing, appeal pending.</span></figcaption>
-      </figure>
-      <figure class="meme-card">
-        <img width="700" height="739" src="assets/workout-sauna.jpg" alt="Campaign artwork frame of Trump in a sauna, from the workout series" loading="lazy" />
-        <figcaption><span class="meme-tag gold">Meme · Sweating It</span><b>Somebody is sweating the appeals</b><span>A state appeal argued November 5, 2026, no decision reported by December 5. The sauna, at least, has a timer that works.</span></figcaption>
-      </figure>
-      <figure class="meme-card">
-        <img width="900" height="1165" class="contain" src="assets/sample-steaks.jpg" alt="Colouring-book sample plate of Trump steaks, from the campaign books" loading="lazy" />
-        <figcaption><span class="meme-tag">Meme · From the Books</span><b>Well done is not a legal defence</b><span>A plate from the books: the steaks got a brand, the records got 34 counts. One of those was decided by a jury.</span></figcaption>
-      </figure>
-      <figure class="meme-card">
-        <img width="900" height="1350" class="contain" src="assets/sample-felonies.jpg" alt="Colouring-book sample plate listing felonies, from the campaign books" loading="lazy" />
-        <figcaption><span class="meme-tag navy">Meme · Collect Them All</span><b>34 felonies, colour them in</b><span>From the colouring book: every count gets a page. Guilty on all 34, May 30, 2024. Crayons optional, verdict included.</span></figcaption>
-      </figure>
-      <figure class="meme-card">
-        <img width="2657" height="3438" class="contain" src="assets/books/book2-statue-038.jpg" alt="Colouring-book page of a statue scene, from Book Two" loading="lazy" />
-        <figcaption><span class="meme-tag gold">Meme · Colouring Watch</span><b>It fills in as you scroll</b><span>The colouring pages on this site fill with colour as you read down them, same as the record fills in, one dated entry at a time.</span></figcaption>
-      </figure>
-    </div>
-    <p class="meme-note">Want the full sets? The workout frames live on the Quotes page and the book plates live in the Library, covers, backs, and pages inside included.</p>
-    <div class="bs-more" style="text-align:center;margin-top:18px"><a class="btn btn-navy" href="#/library/books">See the books &amp; plates →</a> <a class="btn btn-red" href="#/news/news-latest">Back to the top stories ↑</a></div>
-  </section>
+  
 
   <!-- CORE VALUES (kept with the Platform, in the Library) -->
   
 
   <!-- FEATURED QUOTE ROTATOR (Main keeps ONE quote at a time) -->
-  <section class="wrap" id="featured-quote" aria-labelledby="fq-h">
-    <div class="section-head navy"><h2 id="fq-h">The Quote of the Moment</h2></div>
-    <p class="section-intro">One verified quote at a time. No spin, no paraphrase: their words, dated and sourced. The full gallery of dozens lives on the Quotes page.</p>
-    <div class="fq-stage" id="fq-stage">
-      <div class="fq-card is-on"><img width="550" height="498" class="fq-photo" src="assets/booking.jpg" alt="The real Fulton County booking photo of Donald Trump, scowling, 2023" loading="lazy" />
-        <p class="fq-q">“<b>I don't know.</b> I have to respond by saying, again, I have brilliant lawyers that work for me…”</p>
-        <p class="fq-who"><b>Donald Trump</b> · asked on Meet the Press whether he must uphold the Constitution · May 4, 2025</p>
-      </div>
-      <div class="fq-card"><img width="480" height="430" class="fq-photo" src="assets/faces/noem.jpg" alt="Photo of Kristi Noem" loading="lazy" />
-        <p class="fq-q">“Habeas corpus is <b>a constitutional right that the president has</b> to be able to remove people from this country.”</p>
-        <p class="fq-who"><b>Kristi Noem</b> · Secretary of Homeland Security, defining habeas corpus at a Senate hearing · May 20, 2025 · It is the opposite</p>
-      </div>
-      <div class="fq-card"><img width="960" height="641" class="fq-photo wide" src="assets/faces/hegseth-hearing.jpg" alt="Real hearing photo of Pete Hegseth at a House committee table, nameplate in front of him, staring down the room" loading="lazy" />
-        <p class="fq-q">“<b>Nobody was texting war plans</b>, and that's all I have to say about that.”</p>
-        <p class="fq-who"><b>Pete Hegseth</b> · Secretary of Defense, on arrival in Hawaii · March 24, 2025 · The chat's messages were published two days later</p>
-      </div>
-      <div class="fq-card"><img width="480" height="480" class="fq-photo" src="assets/faces/vance.jpg" alt="Official portrait of JD Vance" loading="lazy" />
-        <p class="fq-q">“…or that <b>he's America's Hitler</b>.”</p>
-        <p class="fq-who"><b>JD Vance</b> · private message, 2016, made public 2022 · He is now the Vice President</p>
-      </div>
-      <div class="fq-card"><img width="550" height="498" class="fq-photo" src="assets/booking.jpg" alt="The real Fulton County booking photo of Donald Trump, scowling, 2023" loading="lazy" />
-        <p class="fq-q">“<b>He who saves his Country does not violate any Law.</b>”</p>
-        <p class="fq-who"><b>Donald Trump</b> · post on Truth Social and X · February 15, 2025 · The line is attributed to Napoleon. It is credited here to the man who posted it</p>
-      </div>
-      <div class="fq-card"><img width="384" height="480" class="fq-photo" src="assets/faces/bondi.jpg" alt="Official portrait of Pam Bondi" loading="lazy" />
-        <p class="fq-q">“<b>It's sitting on my desk right now</b> to review.”</p>
-        <p class="fq-who"><b>Pam Bondi</b> · Attorney General, on Fox News, asked whether DOJ would release the Epstein client list · February 21, 2025 · In July 2025 DOJ said there was no client list</p>
-      </div>
-      <div class="fq-card"><img width="480" height="480" class="fq-photo" src="assets/faces/rfk.jpg" alt="Photo of Robert F. Kennedy Jr." loading="lazy" />
-        <p class="fq-q">“I don't want to seem like I'm being evasive, but <b>I don't think people should be taking medical advice from me</b>.”</p>
-        <p class="fq-who"><b>Robert F. Kennedy Jr.</b> · Secretary of Health and Human Services, House Appropriations hearing · May 14, 2025 · On this one, the campaign agrees with the secretary</p>
-      </div>
-      <div class="fq-card"><img width="433" height="480" class="fq-photo" src="assets/faces/waltz.jpg" alt="Official portrait of Mike Waltz" loading="lazy" />
-        <p class="fq-q">“<b>I take full responsibility. I built the group.</b>”</p>
-        <p class="fq-who"><b>Mike Waltz</b> · National Security Adviser, on the Signal war-plans chat he created · Fox News, March 25, 2025 · The only “full responsibility” in the gallery. It cost him the job in 101 days</p>
-      </div>
-      <div class="fq-card"><img width="367" height="400" class="fq-photo" src="assets/faces/leavitt.jpg" alt="Official portrait of Karoline Leavitt" loading="lazy" />
-        <p class="fq-q">“<b>Your mom did.</b>”</p>
-        <p class="fq-who"><b>Karoline Leavitt</b> · White House Press Secretary, texting a HuffPost reporter who asked who suggested Budapest for a Trump–Putin summit · October 2025 · The official position of the press office, in full</p>
-      </div>
-      <div class="fq-card"><img width="388" height="480" class="fq-photo" src="assets/faces/miller.jpg" alt="Photo of Stephen Miller, 2025" loading="lazy" />
-        <p class="fq-q">“Under Title 10 of the U.S. Code, <b>the president has plenary authority</b>…”</p>
-        <p class="fq-who"><b>Stephen Miller</b> · Deputy Chief of Staff, CNN · October 6, 2025 · “Plenary” means complete and unlimited. He then froze on live television for several seconds</p>
-      </div>
-      <div class="fq-controls">
-        <button class="fq-dot is-on" type="button" aria-label="Show quote 1"></button>
-        <button class="fq-dot" type="button" aria-label="Show quote 2"></button>
-        <button class="fq-dot" type="button" aria-label="Show quote 3"></button>
-        <button class="fq-dot" type="button" aria-label="Show quote 4"></button>
-        <button class="fq-dot" type="button" aria-label="Show quote 5"></button>
-        <button class="fq-dot" type="button" aria-label="Show quote 6"></button>
-        <button class="fq-dot" type="button" aria-label="Show quote 7"></button>
-        <button class="fq-dot" type="button" aria-label="Show quote 8"></button>
-        <button class="fq-dot" type="button" aria-label="Show quote 9"></button>
-        <button class="fq-dot" type="button" aria-label="Show quote 10"></button>
-        <a class="fq-more" href="#/quotes">All the quotes, on the Quotes page →</a>
-      </div>
-    </div>
-  </section>
+  
 
   <!-- HEADLINE CASES (top three only; the full record is its own page) -->
   <section class="wrap" id="headline-cases" data-view="record" aria-labelledby="hc-h">
     <div class="section-head"><h2 id="hc-h">The Headline Cases</h2></div>
+<section class="wrap" id="jan6" aria-labelledby="j6-h">
+    <div class="section-head"><h2 id="j6-h">January 6: The Day Itself</h2></div>
+    <p class="section-intro">No caricatures in this section, because none are needed. These are real photographs from January 6, 2021: the mob at the Capitol while Congress counted the electoral votes, a rioter spraying bear spray into the police line at point-blank range, an officer dragged into the crowd and beaten, and Ashli Babbitt climbing through the broken window of the Speaker's Lobby door. Four years later, on his first day back, the president pardoned nearly all of them.</p>
+    <figure class="j6-hero rv">
+      <img width="1280" height="785" src="assets/jan6/crowd.jpg" alt="Real photograph, January 6, 2021: a huge crowd in Trump hats and flags surges over the west side of the US Capitol, climbing the inaugural scaffolding beneath the dome" />
+      <figcaption><b>The west front, January 6, 2021.</b> Thousands stormed the grounds and the building while the electoral count was underway inside. Congress evacuated. The count finished in the early hours of January 7. Photo via Wikimedia Commons.</figcaption>
+    </figure>
+    <div class="j6-nums">
+      <div class="j6-num"><b>140+</b><span>Police officers injured that day</span></div>
+      <div class="j6-num"><b>600+</b><span>Defendants convicted of assaulting or obstructing police</span></div>
+      <div class="j6-num"><b>~170</b><span>Convicted of using a deadly or dangerous weapon</span></div>
+      <div class="j6-num"><b>1,500</b><span>Pardoned on day one, Jan 20, 2025</span></div>
+    </div>
+    <div class="j6-grid">
+      <figure class="rv">
+        <img width="1279" height="715" src="assets/jan6/bearspray.jpg" alt="Real Department of Justice evidence photograph, January 6, 2021: a rioter in a red cap spraying bear spray directly into a line of Metropolitan Police officers in riot helmets behind a barricade" loading="lazy" />
+        <figcaption><b>Bear spray, point blank.</b> A US Department of Justice evidence photograph: Edward Francisco Rodriguez spraying chemical irritant straight into the police line. He was convicted of assaulting officers that day. Photo: US Dept. of Justice, via Wikimedia Commons.</figcaption>
+      </figure>
+      <figure class="rv">
+        <img width="1280" height="720" src="assets/jan6/fanone.jpg" alt="Real photograph, January 6, 2021: Metropolitan Police officer Michael Fanone in his helmet, grabbed and surrounded by rioters, one raising a pole over him as the mob drags him in" loading="lazy" />
+        <figcaption><b>Officer Fanone, dragged into the mob.</b> Metropolitan Police officer Michael Fanone was pulled from the police line into the crowd, beaten and tased repeatedly; he suffered a heart attack and a traumatic brain injury. Several of his attackers were convicted of assaulting him. Photo: Reuters, January 6, 2021.</figcaption>
+      </figure>
+      <figure class="rv">
+        <img width="306" height="321" src="assets/jan6/babbitt.jpg" alt="Real still from a Department of Justice filing, January 6, 2021: Ashli Babbitt, circled at top, climbing through the broken window of the barricaded Speaker's Lobby door, with rioter Zachary Jordan Alam circled in the foreground" loading="lazy" />
+        <figcaption><b>Ashli Babbitt at the Speaker's Lobby door.</b> Still from a US Department of Justice filing: Babbitt, circled at top, climbing through the broken window of the barricaded door to the Speaker's Lobby, rioter Zachary Jordan Alam circled below. A Capitol Police officer shot Babbitt as she climbed through the window; she died of her wounds. The Justice Department investigated and brought no charges against the officer.</figcaption>
+      </figure>
+    </div>
+    <p class="j6-body" style="margin-top:20px">The prosecutions were the largest in Justice Department history. Then came the proclamation: full, unconditional pardons for about 1,500 people, plus commutations for 14 named Oath Keepers and Proud Boys, signed on January 20, 2025. The group pardoned included the 600-plus convicted of assaulting or obstructing police. The International Association of Chiefs of Police and the FBI Agents Association condemned pardons for people who assaulted police. The full ledger, face by face, is on the <a href="#/circle/pardons"><b>Circle &amp; Pardons page</b></a>.</p>
+  </section>
     <p class="section-intro">The three outcomes that fit on a poster. Every case, every label, and the full rap sheet live on the Rap Sheet page.</p>
     <div class="hc-grid">
       <article class="hc-card">
@@ -3255,35 +3216,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
   </section>
 
   <!-- JANUARY 6: THE DAY, IN FULL -->
-  <section class="wrap" id="jan6" aria-labelledby="j6-h">
-    <div class="section-head"><h2 id="j6-h">January 6: The Day Itself</h2></div>
-    <p class="section-intro">No caricatures in this section, because none are needed. These are real photographs from January 6, 2021: the mob at the Capitol while Congress counted the electoral votes, a rioter spraying bear spray into the police line at point-blank range, an officer dragged into the crowd and beaten, and Ashli Babbitt climbing through the broken window of the Speaker's Lobby door. Four years later, on his first day back, the president pardoned nearly all of them.</p>
-    <figure class="j6-hero rv">
-      <img width="1280" height="785" src="assets/jan6/crowd.jpg" alt="Real photograph, January 6, 2021: a huge crowd in Trump hats and flags surges over the west side of the US Capitol, climbing the inaugural scaffolding beneath the dome" />
-      <figcaption><b>The west front, January 6, 2021.</b> Thousands stormed the grounds and the building while the electoral count was underway inside. Congress evacuated. The count finished in the early hours of January 7. Photo via Wikimedia Commons.</figcaption>
-    </figure>
-    <div class="j6-nums">
-      <div class="j6-num"><b>140+</b><span>Police officers injured that day</span></div>
-      <div class="j6-num"><b>600+</b><span>Defendants convicted of assaulting or obstructing police</span></div>
-      <div class="j6-num"><b>~170</b><span>Convicted of using a deadly or dangerous weapon</span></div>
-      <div class="j6-num"><b>1,500</b><span>Pardoned on day one, Jan 20, 2025</span></div>
-    </div>
-    <div class="j6-grid">
-      <figure class="rv">
-        <img width="1279" height="715" src="assets/jan6/bearspray.jpg" alt="Real Department of Justice evidence photograph, January 6, 2021: a rioter in a red cap spraying bear spray directly into a line of Metropolitan Police officers in riot helmets behind a barricade" loading="lazy" />
-        <figcaption><b>Bear spray, point blank.</b> A US Department of Justice evidence photograph: Edward Francisco Rodriguez spraying chemical irritant straight into the police line. He was convicted of assaulting officers that day. Photo: US Dept. of Justice, via Wikimedia Commons.</figcaption>
-      </figure>
-      <figure class="rv">
-        <img width="1280" height="720" src="assets/jan6/fanone.jpg" alt="Real photograph, January 6, 2021: Metropolitan Police officer Michael Fanone in his helmet, grabbed and surrounded by rioters, one raising a pole over him as the mob drags him in" loading="lazy" />
-        <figcaption><b>Officer Fanone, dragged into the mob.</b> Metropolitan Police officer Michael Fanone was pulled from the police line into the crowd, beaten and tased repeatedly; he suffered a heart attack and a traumatic brain injury. Several of his attackers were convicted of assaulting him. Photo: Reuters, January 6, 2021.</figcaption>
-      </figure>
-      <figure class="rv">
-        <img width="306" height="321" src="assets/jan6/babbitt.jpg" alt="Real still from a Department of Justice filing, January 6, 2021: Ashli Babbitt, circled at top, climbing through the broken window of the barricaded Speaker's Lobby door, with rioter Zachary Jordan Alam circled in the foreground" loading="lazy" />
-        <figcaption><b>Ashli Babbitt at the Speaker's Lobby door.</b> Still from a US Department of Justice filing: Babbitt, circled at top, climbing through the broken window of the barricaded door to the Speaker's Lobby, rioter Zachary Jordan Alam circled below. A Capitol Police officer shot Babbitt as she climbed through the window; she died of her wounds. The Justice Department investigated and brought no charges against the officer.</figcaption>
-      </figure>
-    </div>
-    <p class="j6-body" style="margin-top:20px">The prosecutions were the largest in Justice Department history. Then came the proclamation: full, unconditional pardons for about 1,500 people, plus commutations for 14 named Oath Keepers and Proud Boys, signed on January 20, 2025. The group pardoned included the 600-plus convicted of assaulting or obstructing police. The International Association of Chiefs of Police and the FBI Agents Association condemned pardons for people who assaulted police. The full ledger, face by face, is on the <a href="#/circle/pardons"><b>Circle &amp; Pardons page</b></a>.</p>
-  </section>
+  
 
   <!-- PLATFORM -->
   <section class="wrap" id="platform" data-view="library" aria-labelledby="platform-h">
@@ -3316,10 +3249,8 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
         <p>That is it. That is the platform. If that sentence sounds radical, the problem was never the sentence. Support it, share it, and hold every public official to it, in 2028 and every year after.</p>
       </article>
     </div>
-  </section>
-
-  <!-- ROAD TO JUSTICE -->
-  <section class="wrap" data-view="record" aria-labelledby="road-h">
+  
+<section class="wrap" data-view="record" aria-labelledby="road-h">
     <div class="section-head"><h2 id="road-h">Road to Jail</h2></div>
     <div class="steps">
       <div class="step">
@@ -3344,7 +3275,10 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       </div>
     </div>
     <div class="stamp-zone"><div class="stamp" aria-hidden="true">Tough!</div></div>
-  </section>
+  </section></section>
+
+  <!-- ROAD TO JUSTICE -->
+  
 
   <!-- IN THEIR OWN WORDS: TERM TWO -->
   <section class="wrap" id="quotes" aria-labelledby="quotes-h">
@@ -3600,7 +3534,93 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
         <p class="bubble-note">The group was the Signal chat about strikes on Yemen. Waltz had added The Atlantic's editor-in-chief to it. He is the only person in this gallery who said the words “full responsibility,” and it cost him the job in 101 days. The people who texted the war plans kept theirs.</p>
       </article>
     </div>
+  
+<section class="wrap" id="featured-quote" aria-labelledby="fq-h">
+    <div class="section-head navy"><h2 id="fq-h">The Quote of the Moment</h2></div>
+    <p class="section-intro">One verified quote at a time. No spin, no paraphrase: their words, dated and sourced. The full gallery of dozens lives on the Quotes page.</p>
+    <div class="fq-stage" id="fq-stage">
+      <div class="fq-card is-on"><img width="550" height="498" class="fq-photo" src="assets/booking.jpg" alt="The real Fulton County booking photo of Donald Trump, scowling, 2023" loading="lazy" />
+        <p class="fq-q">“<b>I don't know.</b> I have to respond by saying, again, I have brilliant lawyers that work for me…”</p>
+        <p class="fq-who"><b>Donald Trump</b> · asked on Meet the Press whether he must uphold the Constitution · May 4, 2025</p>
+      </div>
+      <div class="fq-card"><img width="480" height="430" class="fq-photo" src="assets/faces/noem.jpg" alt="Photo of Kristi Noem" loading="lazy" />
+        <p class="fq-q">“Habeas corpus is <b>a constitutional right that the president has</b> to be able to remove people from this country.”</p>
+        <p class="fq-who"><b>Kristi Noem</b> · Secretary of Homeland Security, defining habeas corpus at a Senate hearing · May 20, 2025 · It is the opposite</p>
+      </div>
+      <div class="fq-card"><img width="960" height="641" class="fq-photo wide" src="assets/faces/hegseth-hearing.jpg" alt="Real hearing photo of Pete Hegseth at a House committee table, nameplate in front of him, staring down the room" loading="lazy" />
+        <p class="fq-q">“<b>Nobody was texting war plans</b>, and that's all I have to say about that.”</p>
+        <p class="fq-who"><b>Pete Hegseth</b> · Secretary of Defense, on arrival in Hawaii · March 24, 2025 · The chat's messages were published two days later</p>
+      </div>
+      <div class="fq-card"><img width="480" height="480" class="fq-photo" src="assets/faces/vance.jpg" alt="Official portrait of JD Vance" loading="lazy" />
+        <p class="fq-q">“…or that <b>he's America's Hitler</b>.”</p>
+        <p class="fq-who"><b>JD Vance</b> · private message, 2016, made public 2022 · He is now the Vice President</p>
+      </div>
+      <div class="fq-card"><img width="550" height="498" class="fq-photo" src="assets/booking.jpg" alt="The real Fulton County booking photo of Donald Trump, scowling, 2023" loading="lazy" />
+        <p class="fq-q">“<b>He who saves his Country does not violate any Law.</b>”</p>
+        <p class="fq-who"><b>Donald Trump</b> · post on Truth Social and X · February 15, 2025 · The line is attributed to Napoleon. It is credited here to the man who posted it</p>
+      </div>
+      <div class="fq-card"><img width="384" height="480" class="fq-photo" src="assets/faces/bondi.jpg" alt="Official portrait of Pam Bondi" loading="lazy" />
+        <p class="fq-q">“<b>It's sitting on my desk right now</b> to review.”</p>
+        <p class="fq-who"><b>Pam Bondi</b> · Attorney General, on Fox News, asked whether DOJ would release the Epstein client list · February 21, 2025 · In July 2025 DOJ said there was no client list</p>
+      </div>
+      <div class="fq-card"><img width="480" height="480" class="fq-photo" src="assets/faces/rfk.jpg" alt="Photo of Robert F. Kennedy Jr." loading="lazy" />
+        <p class="fq-q">“I don't want to seem like I'm being evasive, but <b>I don't think people should be taking medical advice from me</b>.”</p>
+        <p class="fq-who"><b>Robert F. Kennedy Jr.</b> · Secretary of Health and Human Services, House Appropriations hearing · May 14, 2025 · On this one, the campaign agrees with the secretary</p>
+      </div>
+      <div class="fq-card"><img width="433" height="480" class="fq-photo" src="assets/faces/waltz.jpg" alt="Official portrait of Mike Waltz" loading="lazy" />
+        <p class="fq-q">“<b>I take full responsibility. I built the group.</b>”</p>
+        <p class="fq-who"><b>Mike Waltz</b> · National Security Adviser, on the Signal war-plans chat he created · Fox News, March 25, 2025 · The only “full responsibility” in the gallery. It cost him the job in 101 days</p>
+      </div>
+      <div class="fq-card"><img width="367" height="400" class="fq-photo" src="assets/faces/leavitt.jpg" alt="Official portrait of Karoline Leavitt" loading="lazy" />
+        <p class="fq-q">“<b>Your mom did.</b>”</p>
+        <p class="fq-who"><b>Karoline Leavitt</b> · White House Press Secretary, texting a HuffPost reporter who asked who suggested Budapest for a Trump–Putin summit · October 2025 · The official position of the press office, in full</p>
+      </div>
+      <div class="fq-card"><img width="388" height="480" class="fq-photo" src="assets/faces/miller.jpg" alt="Photo of Stephen Miller, 2025" loading="lazy" />
+        <p class="fq-q">“Under Title 10 of the U.S. Code, <b>the president has plenary authority</b>…”</p>
+        <p class="fq-who"><b>Stephen Miller</b> · Deputy Chief of Staff, CNN · October 6, 2025 · “Plenary” means complete and unlimited. He then froze on live television for several seconds</p>
+      </div>
+      <div class="fq-controls">
+        <button class="fq-dot is-on" type="button" aria-label="Show quote 1"></button>
+        <button class="fq-dot" type="button" aria-label="Show quote 2"></button>
+        <button class="fq-dot" type="button" aria-label="Show quote 3"></button>
+        <button class="fq-dot" type="button" aria-label="Show quote 4"></button>
+        <button class="fq-dot" type="button" aria-label="Show quote 5"></button>
+        <button class="fq-dot" type="button" aria-label="Show quote 6"></button>
+        <button class="fq-dot" type="button" aria-label="Show quote 7"></button>
+        <button class="fq-dot" type="button" aria-label="Show quote 8"></button>
+        <button class="fq-dot" type="button" aria-label="Show quote 9"></button>
+        <button class="fq-dot" type="button" aria-label="Show quote 10"></button>
+        <a class="fq-more" href="#/quotes">All the quotes, on the Quotes page →</a>
+      </div>
+    </div>
   </section>
+<section class="wrap" id="verse" aria-labelledby="verse-h">
+    <div class="section-head"><h2 id="verse-h">The Verse vs. The Record</h2></div>
+    <p class="section-intro">Borrowed from the campaign bookshelf, where every plate sets a King James verse beside the public record and lets the two read each other. Scripture is public domain. So, increasingly, is the record. This is the site's edition: four pairings, labels exact.</p>
+    <div class="verse-grid">
+      <article class="verse-card rv">
+        <div class="medallion" aria-hidden="true"></div>
+        <blockquote>“For nothing is secret, that shall not be made manifest.”<cite>Luke 8:17, KJV</cite></blockquote>
+        <div class="v-record"><span class="badge red">Convicted</span><h3>Count 1 of 34</h3><p>Falsifying business records in the first degree. Verdict: guilty, May 30, 2024. Thirty-three more counts stand beside it in the Book of Felonies, one per page.</p></div>
+      </article>
+      <article class="verse-card rv">
+        <div class="medallion" aria-hidden="true"></div>
+        <blockquote>“Pride goeth before destruction, and an haughty spirit before a fall.”<cite>Proverbs 16:18, KJV</cite></blockquote>
+        <div class="v-record"><span class="badge">Found liable</span><h3>The inflated empire</h3><p>A court found persistent fraud in asset values sworn to lenders and insurers. The liability stood on appeal; the half-billion-dollar penalty fell. Both halves are printed, as the verse suggests.</p></div>
+      </article>
+      <article class="verse-card rv">
+        <div class="medallion" aria-hidden="true"></div>
+        <blockquote>“…what doth the LORD require of thee, but to do justly, and to love mercy…?”<cite>Micah 6:8, KJV</cite></blockquote>
+        <div class="v-record"><span class="badge green">Pardoned</span><h3>Mercy, mass-produced</h3><p>About 1,500 January 6 pardons on day one, including men convicted of beating police. Mercy is a virtue. The verse pairs it with doing justly, in that order.</p></div>
+      </article>
+      <article class="verse-card rv">
+        <div class="medallion" aria-hidden="true"></div>
+        <blockquote>“…Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me.”<cite>Matthew 25:40, KJV</cite></blockquote>
+        <div class="v-record"><span class="badge gold">Alleged / Reported</span><h3>249 dead at sea</h3><p>WOLA counted 249 people reported killed in the boat strikes as of November 30, 2026, most never publicly identified. Critics call the strikes unlawful; no court has ruled. The verse needs no commentary.</p></div>
+      </article>
+    </div>
+    <p class="record-note" style="margin-top:24px">The campaign also keeps a Book of Virtues and a Book of Repentance. The first is short. The second, it regrets to report, remains unwritten. This page checks daily.</p>
+  </section></section>
 
   <!-- TRUMP SAYS: VERIFIED QUOTES, DEEP RESEARCH -->
   <section class="wrap" id="trump-says" aria-labelledby="trump-says-h">
@@ -3971,21 +3991,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
 
 
   <!-- ROCK OUT WORK OUT -->
-  <section class="wrap" id="workout" data-view="quotes" aria-labelledby="workout-h">
-    <div class="section-head"><h2 id="workout-h">Rock Out, Work Out</h2></div>
-    <p class="section-intro">In February 2026, HHS released a 90-second video: “Secretary Kennedy and Kid Rock's ROCK OUT WORK OUT.” A shirtless 72-year-old Health Secretary. A rock star. A sauna, a cold plunge taken in jeans, pickleball, and whole milk in a pool. His caption: “GET ACTIVE + EAT REAL FOOD.” Below: real frames only. No caricatures, no re-enactments, no AI. The video is real. So, somehow, are the jeans.</p>
-    <div class="workout-frames">
-      <figure class="wf-card rv-clip">
-        <img width="700" height="739" src="assets/workout-sauna.jpg" alt="Real frame from the official HHS video: Kid Rock shirtless on an exercise bike in a wood sauna while Robert F. Kennedy Jr., shirtless in blue jeans, does push-ups on the sauna bench behind him" loading="lazy" />
-        <figcaption><b>Real frame · The Sauna.</b> Kid Rock pedals. The Secretary push-ups, in jeans, on the bench. This photograph is from the actual video.</figcaption>
-      </figure>
-      <figure class="wf-card rv-clip">
-        <img width="700" height="700" src="assets/workout-plunge.jpg" alt="Real frames from the official HHS video: Robert F. Kennedy Jr. chest-deep in a cold plunge tub in his jeans, and Kid Rock flexing in a blue-lit pool" loading="lazy" />
-        <figcaption><b>Real frames · The Cold Plunge.</b> Left: the Secretary, fully trousered, in the ice. Right: the rock star, flexing. Both documentary.</figcaption>
-      </figure>
-    </div>
-    <p class="record-note" style="margin-top:18px">About these pictures: both are real frames from the official HHS video, a US federal government production posted February 2026 and set to Kid Rock's “Bawitdaba.” Real photos only in this section. The reality needed no help. No medical advice was taken in the making of this section, per the Secretary's own recommendation.</p>
-  </section>
+  
 
   <!-- CLAIMS LEDGER: the full ledger now lives on its own page -->
   <section class="wrap" id="ledger" aria-labelledby="ledger-h">
@@ -3999,75 +4005,10 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
   </section>
 
   <!-- BOOKS TEASER (full shelf lives in the Library) -->
-  <section class="wrap" id="books-teaser" aria-labelledby="bt-h">
-    <div class="section-head navy"><h2 id="bt-h">The Books Behind the Campaign</h2></div>
-    <div class="bt-stack">
-      <article class="bt-card">
-        <div class="k">Book One · The Documented Case · 228 pages</div>
-        <h3>Trump: The Second Coming of Christ, Fully Documented</h3><span class="burst" aria-hidden="true">34 counts · one per page!</span>
-        <p>Every count, verdict and finding, set beside the verse that saw it coming. Includes the Book of Felonies: all 34 counts, one per page.</p>
-        <div class="bt-btns">
-          <a class="btn btn-red" href="https://www.amazon.com/dp/B0HCBJTM49" target="_blank" rel="noopener">Buy on Amazon</a>
-        </div>
-      </article>
-    </div>
-    <div class="snap-strip four" aria-label="A taste of Book One: Trump: The Second Coming of Christ, Fully Documented">
-      <figure class="snap"><img width="901" height="1350" src="assets/books/book1-cover.jpg" alt="Front cover of Trump: The Second Coming of Christ, Fully Documented: the Judgment Edition, gold lettering on dark navy, God Help the USA" loading="lazy" /><figcaption><b>Front cover</b>Book One · the Judgment Edition</figcaption></figure>
-      <figure class="snap"><img width="1200" height="1800" src="assets/books/book1-knee-205.jpg" alt="Engraved plate from Book One, page 204: Trump kneeling before Christ enthroned in heaven, flanked by angels and the tablets of the Beatitudes and the Commandments, captioned Every Knee Shall Bow and, below, The record contains no instance. The prophecy stands" loading="lazy" /><figcaption><b>A taste inside</b>Book One · “Every Knee Shall Bow,” p. 204</figcaption></figure>
-      <figure class="snap"><img width="1200" height="1800" src="assets/books/book1-humility-187.jpg" alt="Engraved plate from Book One, page 186: an enormous ornate gilt frame hanging on a wall, completely empty, captioned Portrait of Humility" loading="lazy" /><figcaption><b>A taste inside</b>Book One · “Portrait of Humility,” p. 186. The frame is empty</figcaption></figure>
-      <figure class="snap"><img width="900" height="1350" src="assets/books/book1-back.jpg" alt="Back cover of Book One: Every eye shall see him, Revelation 1:7, with the book's description in gold on dark navy" loading="lazy" /><figcaption><b>Back cover</b>Book One · “Every eye shall see him”</figcaption></figure>
-    </div>
-    <p class="taste-note">That is the free taste: a cover, two engraved plates, and the back. The other 224 pages, all 34 counts, the Pardons, the Disciples and the Index of Sins, are in the book.<br><a class="btn btn-red" href="https://www.amazon.com/dp/B0HCBJTM49" target="_blank" rel="noopener">Get Book One on Amazon</a></p>
-    <div class="bt-stack" style="margin-top:34px">
-      <article class="bt-card">
-        <div class="k">Book Two · The Coloring Book · 100 pages</div>
-        <h3>THE SECOND COLORING</h3><span class="burst" aria-hidden="true">47 scenes to color!</span>
-        <p>47 full-page scenes and 47 stained-glass medallions to color, each facing its King James verse. The Temple tables are flipped. The Golden Calf poses for selfies.</p>
-        <div class="bt-btns">
-          <a class="btn btn-red" href="https://www.amazon.com/dp/B0HD64VLRS" target="_blank" rel="noopener">Buy on Amazon</a>
-        </div>
-      </article>
-    </div>
-    <div class="snap-strip four" aria-label="A taste of Book Two: THE SECOND COLORING">
-      <figure class="snap"><img width="900" height="1165" src="assets/books/book2-cover.jpg" alt="Front cover of THE SECOND COLORING: Trump descending a golden escalator in a gold oval frame, A Trump Coloring Book of Biblical Proportions, by J. C. Risen" loading="lazy" /><figcaption><b>Front cover</b>Book Two · the golden escalator</figcaption></figure>
-      <figure class="snap"><img width="2657" height="3438" src="assets/books/book2-statue-038.jpg" alt="Coloring page 38 from THE SECOND COLORING: a giant statue of Trump with raised hand above rows of bowing crowds, three men standing with arms crossed beside a boardroom table, captioned The furnace has been renovated into a boardroom. Bowing is strongly encouraged" loading="lazy" /><figcaption><b>A taste inside</b>Book Two · the golden statue, p. 38</figcaption></figure>
-      <figure class="snap"><img width="2657" height="3438" src="assets/books/book2-bathroom-040.jpg" alt="Coloring page 40 from THE SECOND COLORING: a chandeliered club bathroom stacked floor to ceiling with boxes of documents, the Ark of the Covenant with its cherubim standing among them beside the toilet" loading="lazy" /><figcaption><b>A taste inside</b>Book Two · the bathroom archive, with the Ark, p. 40</figcaption></figure>
-      <figure class="snap"><img width="900" height="1165" src="assets/books/book2-back.jpg" alt="Back cover of THE SECOND COLORING: From a Great Cloud of Witnesses, five stars, with a crowned figure on a parchment plate and two crayons" loading="lazy" /><figcaption><b>Back cover</b>Book Two · crayons sold separately</figcaption></figure>
-    </div>
-    <p class="taste-note">That is the free taste. The Temple Buffet, the golden calf, the Lions’ Den and the prison door are still in the book.<br><a class="btn btn-red" href="https://www.amazon.com/dp/B0HD64VLRS" target="_blank" rel="noopener">Get Book Two on Amazon</a></p>
-    <div class="color-stage" role="img" aria-label="Coloring page from THE SECOND COLORING: a giant golden statue above bowing crowds and a boardroom table. Scroll to watch the page fill with color, the statue turning gold.">
-      <img width="2657" height="3438" class="cs-line" src="assets/books/book2-statue-038.jpg" alt="" loading="lazy" />
-      <img width="1344" height="1728" class="cs-color" src="assets/book2-statue-color.webp" alt="" aria-hidden="true" loading="lazy" />
-      <span class="cs-tag">★ Keep scrolling: it colors itself in ★</span>
-      <span class="cs-pct">0% colored</span>
-    </div>
-    <p class="color-cap"><b>The golden statue, page 38.</b> This is the actual line art from THE SECOND COLORING. The campaign colored this one in so you can watch the statue turn gold. In the book, all 47 scenes arrive uncolored. The gold is up to you and your crayons.</p>
-    <div class="color-stage" role="img" aria-label="Coloring page from THE SECOND COLORING: a chandeliered bathroom stacked with document boxes and the Ark of the Covenant. Scroll to watch the page fill with color.">
-      <img width="2657" height="3438" class="cs-line" src="assets/books/book2-bathroom-040.jpg" alt="" loading="lazy" />
-      <img width="1344" height="1728" class="cs-color" src="assets/book2-bathroom-color.webp" alt="" aria-hidden="true" loading="lazy" />
-      <span class="cs-tag">★ This one colors in too ★</span>
-      <span class="cs-pct">0% colored</span>
-    </div>
-    <p class="color-cap"><b>The bathroom archive, page 40.</b> Same treatment: the campaign colored this one in as well, gold Ark, glowing chandelier and all. In the book it arrives uncolored, like every one of the 47 scenes.</p>
-    <p style="text-align:center;margin:22px 0 0"><a class="btn btn-navy" href="#/library/books">Browse the Books</a></p>
-  </section>
+  
 
   <!-- EXPLORE THE PAGES -->
-  <section class="wrap" id="explore" aria-labelledby="ex-h">
-    <div class="section-head"><h2 id="ex-h">Every Section, One Index</h2></div>
-    <p class="section-intro">Nine pages. One record, one breaking-news desk, and one page that looks forward. The cards below carry the running totals, not the content: pick a door and get the full treatment.</p>
-    <div class="ex-grid">
-      <a class="ex-card s2-frame" href="#/news"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:#fff;background:var(--red);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;border:4px solid #fff">BREAKING ★ NEWS</span><span class="ex-k">New · Updated Dec 6, 2026</span><h3>Breaking News &amp; Memes</h3><p>Every breaking item on one page, newest first: the 63-pardon day, Bolton sentenced, the reported press-secretary pick, the boat-strike count and lawsuit 1,000, plus the meme gallery underneath.</p><span class="ex-meta">★ Latest: Dec 5, 2026 · Pardons, courts &amp; memes</span><span class="ex-go s2-outline-btn">Enter →</span></a>
-      <a class="ex-card s2-frame" href="#/quotes"><img width="960" height="641" class="ex-img" src="assets/faces/hegseth-hearing.jpg" alt="Real hearing photo of Pete Hegseth at a House committee table, nameplate in front of him" loading="lazy" /><span class="ex-k">Page 2</span><h3>In Their Own Words</h3><p>Trump and the administration, verbatim, dated and sourced: the Signal chat denials, the habeas corpus definition, “Your mom did,” all of it in speech bubbles with the speaker's photo. Plus the Do Not Use list of quotes too fake to print.</p><span class="ex-meta">★ Dozens of verified quotes · Latest: Dec 2, 2025</span><span class="ex-go s2-outline-btn">Enter →</span></a>
-      <a class="ex-card s2-frame" href="#/ledger"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:var(--red);border:4px solid var(--red);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;background:rgba(241,238,232,.9)">CHECKED ★ FALSE</span><span class="ex-k">Page 3 · New</span><h3>The Claims Ledger</h3><p>Trump's false claims, checked: every entry carries the verbatim claim, the date, a rating stamp, and what the record shows, with its source. Searchable and filterable by topic. No projections, no invented totals.</p><span class="ex-meta">★ 15 sourced claims · Checked against the record</span><span class="ex-go s2-outline-btn">Enter →</span></a>
-      <a class="ex-card s2-frame" href="#/record"><img width="1280" height="1920" class="ex-img" src="assets/courthouse.webp" alt="Engraved illustration of a courthouse with columns and steps" loading="lazy" /><span class="ex-k">Page 4</span><h3>The Record</h3><p>Every case with its exact legal label: the 34 felony counts, the Carroll verdicts, the fraud finding, the dismissals, and the rap sheet timeline in the order the courts wrote it. Stamp the verdict yourself while you read, on the Rap Sheet page.</p><span class="ex-meta">★ 34 counts convicted · Researched as of Dec 5, 2026</span><span class="ex-go s2-outline-btn">Enter →</span></a>
-      <a class="ex-card s2-frame" href="#/circle"><img width="480" height="347" class="ex-img" src="assets/pardons/tarrio.jpg" alt="Photo of Enrique Tarrio at a rally in a Proud Boys cap and sunglasses" loading="lazy" /><span class="ex-k">Page 5</span><h3>The Circle &amp; Pardons</h3><p>The Trump pardons list, face by face: 22 associates arrested, charged or convicted, and the Pardon Wall, Tarrio, Ulbricht, Santos, Hernández and the rest, with the crime, the connection, and what the pen actually did about it.</p><span class="ex-meta">★ 1,500+ Jan 6 pardons · 486 named recipients</span><span class="ex-go s2-outline-btn">Enter →</span></a>
-      <a class="ex-card s2-frame" href="#/world"><img width="1344" height="1792" class="ex-img" src="assets/watchtower.webp" alt="Engraved illustration of a watchtower with a gavel and scales" loading="lazy" /><span class="ex-k">Page 6</span><h3>Wars &amp; The Law</h3><p>Gaza, Iran, the boat strikes and the Human Cost Ledger, plus the Trump administration lawsuits tracker in plain English: 1,000+ cases filed, tariffs struck down, Guard deployments blocked, the wrongful deportation.</p><span class="ex-meta">★ 249 reported killed at sea · WOLA, Nov 30, 2026</span><span class="ex-go s2-outline-btn">Enter →</span></a>
-      <a class="ex-card s2-frame" href="#/watchlist"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:var(--navy);border:4px solid var(--navy);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;background:rgba(241,238,232,.9)">WHAT COMES NEXT ★ 2027</span><span class="ex-k">New · Forward-looking</span><h3>The Watchlist</h3><p>Democrats won the House and Senate. What does a Congress with subpoena and impeachment power do with this record in 2027? Nine watch items, impeachment to crypto to the boat strikes, each with its documented basis, its trigger, and its status. Predictions, not findings, and labelled that way on every card.</p><span class="ex-meta">★ 9 watch items · 26 impeachment articles already filed</span><span class="ex-go s2-outline-btn">Enter →</span></a>
-      <a class="ex-card s2-frame" href="#/library/books"><img width="1200" height="1800" class="ex-img whole" src="assets/books/book1-knee-205.jpg" alt="Engraved plate from Book One: Trump kneeling before Christ enthroned in heaven, captioned Every Knee Shall Bow, shown whole and uncropped" loading="lazy" /><span class="ex-k">Page 7</span><h3>The Books</h3><p>Both books with a free taste of each: covers, back covers and a few pages inside, then the Amazon buttons for the other 220-plus pages. Plus the Platform, How We Verify, the Index of Sins, FAQ, Press and Contact.</p><span class="ex-meta">★ 2 books · 228 + 100 pages · Teasers only</span><span class="ex-go s2-outline-btn">Enter →</span></a>
-      <a class="ex-card s2-frame" href="/contact-reps/"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:#fff;background:var(--navy);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;border:4px solid #fff">YOUR ★ THREE</span><span class="ex-k">New · Action page</span><h3>Contact Your Reps</h3><p>Your one House member and both Senators, found by ZIP or street address, with a letter written from this record: impeachment, the Epstein files law, the pardons, the boat strikes. One tap copies the letter and opens the official contact form.</p><span class="ex-meta">★ 539 members listed · 4 letters · Nothing stored</span><span class="ex-go s2-outline-btn">Enter →</span></a>
-    </div>
-  </section>
+  
 
   <!-- ART BAND: COURTHOUSE -->
   <div class="artband" data-view="record">
@@ -4084,10 +4025,8 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <p style="text-align:center;margin:20px 0 6px"><a class="btn btn-red" href="/rap-sheet/">Read the Full Rap Sheet →</a></p>
       <p class="src" style="text-align:center">trumpforprison2028.com/rap-sheet · The record, researched December 5, 2026</p>
     </div>
-  </section>
-
-  <!-- THE CIRCLE -->
-  <section class="wrap" id="circle" aria-labelledby="circle-h">
+  
+<section class="wrap" id="circle" aria-labelledby="circle-h">
     <div class="section-head navy"><h2 id="circle-h">The Circle: Arrested, Charged, Convicted</h2></div>
     <p class="section-intro">Campaign chairmen, personal lawyers, chiefs of staff, advisers. A remarkable number of the people closest to him have been arrested, indicted, convicted, or have pleaded guilty. Each card carries the exact outcome, including the one clear acquittal, because the labels are the joke and the point.</p>
     <div class="roster-tools">
@@ -4132,7 +4071,21 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <p><strong>Signalgate.</strong> A Pentagon Inspector General report on December 3, 2025 found that Defense Secretary Pete Hegseth violated Pentagon policy and put personnel and the mission at risk by sharing strike details on Signal from a personal device. It made no finding of improper declassification. Mike Waltz, who had added an <em>Atlantic</em> editor to the chat, was moved to UN ambassador after 102 days as National Security Adviser.</p>
       <p><strong>Prosecuting the critics, and losing the prosecutor.</strong> James Comey was indicted on September 25, 2025 and New York Attorney General Letitia James on October 9, 2025, days after public demands for prosecution and after the sitting US Attorney was pushed out. On November 24, 2025 a judge dismissed both indictments because interim US Attorney Lindsey Halligan's appointment was unlawful. Both dismissals were without prejudice; the Justice Department appealed, with no ruling reported by late November 2026, and grand juries later reportedly refused to re-indict James. Others, including Senator Adam Schiff and former officials John Brennan and James Clapper, were investigated with no charges in the sources found. Investigated is not indicted, and this page keeps them in separate columns.</p>
     </div>
-  </section>
+  
+<section class="wrap" id="cameo" data-view="circle" aria-labelledby="cameo-h">
+    <div class="section-head navy"><h2 id="cameo-h">An Old Friend Drops By</h2></div>
+    <p class="section-intro">Some friendships never end. They just stop returning calls and deny everything at press conferences. Watch the right side of the frame: the photograph slides in, because there was always a camera in the room. On loop, because he always comes back.</p>
+    <div class="cameo-stage" id="cameo-stage">
+      <figure class="cameo-photo">
+        <img width="1440" height="2068" src="assets/epstein-trump-1997.webp" alt="Real photograph, Mar-a-Lago, 1997: Jeffrey Epstein smiling in a checked blazer and jeans beside Donald Trump in a suit and pink tie, Trump's arm around Epstein's shoulder, both men's faces fully visible" />
+        <figcaption>Mar-a-Lago, 1997 · both faces, as photographed · the arm around the shoulder is real</figcaption>
+      </figure>
+    </div>
+    <p class="record-note" style="margin-top:18px">The documented part: the two men moved in the same New York and Palm Beach social circles in the 1990s and 2000s and were photographed together repeatedly. Both later said the friendship ended years before Epstein's arrest in 2019, and Trump has denied any wrongdoing in connection with Epstein. No hug had to be invented: the arm around the shoulder is in the photograph. Photo: Davidoff Studios / Getty Images, Mar-a-Lago, 1997. For what the released files do and do not show, read <a href="/epstein/"><b>Trump and the Epstein Files</b></a>.</p>
+  </section></section></section>
+
+  <!-- THE CIRCLE -->
+  
 
   <!-- ART BAND: WATCHTOWER -->
   <div class="artband" data-view="circle">
@@ -4149,10 +4102,8 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <p style="text-align:center;margin:20px 0 6px"><a class="btn btn-red" href="/pardons/">Read the Full Pardon Ledger →</a></p>
       <p class="src" style="text-align:center">trumpforprison2028.com/pardons · The ledger, updated December 6, 2026</p>
     </div>
-  </section>
-
-  <!-- PARDONS TEASER STRIP -->
-  <section class="wrap" id="pardons-teaser" data-view="circle" aria-labelledby="pt-h">
+  
+<section class="wrap" id="pardons-teaser" data-view="circle" aria-labelledby="pt-h">
     <div class="section-head navy"><h2 id="pt-h">1,500+ Pardons. Day One.</h2></div>
     <div class="pt-strip">
       <figure><img width="480" height="347" src="assets/pardons/tarrio.jpg" alt="Photo of Enrique Tarrio" loading="lazy" /><figcaption><strong>Enrique Tarrio</strong>Seditious conspiracy<span>22 years · FULL PARDON</span></figcaption></figure>
@@ -4165,9 +4116,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       </div>
     </div>
   </section>
-
-  <!-- THE PARDON WALL -->
-  <section class="wrap" id="pardonwall" data-view="circle" aria-labelledby="pwall-h">
+<section class="wrap" id="pardonwall" data-view="circle" aria-labelledby="pwall-h">
     <div class="section-head navy"><h2 id="pwall-h">The Pardon Wall</h2></div>
     <p class="section-intro">The mug-shot gallery of the mercy era. The biggest names from the Ledger, face by face. Every card carries what they were actually convicted of (or not), and exactly what the president actually did about it. A pardon is not innocence, a commutation is not a pardon, and one of these did not work at all. Photographs are news and official photos; nobody here is a caricature, worse luck for them.</p>
     <div class="pwall">
@@ -4196,20 +4145,16 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <p>A Lawfare study counted <strong>97 clemency recipients re-arrested or re-convicted for other crimes as of June 4, 2026</strong>. Mercy is a virtue; a re-arrest rate is a record. Lawfare also restored more than 5,700 January 6 press releases the Justice Department had deleted from its own site. They deleted it. The receipts remain.</p>
       <p class="src">Source: <a href="https://en.wikipedia.org/wiki/List_of_cases_of_the_January_6_United_States_Capitol_attack" target="_blank" rel="noopener">Lawfare re-arrest study and restored DOJ releases, via the January 6 cases list</a></p>
     </div>
-  </section>
+  </section></section>
+
+  <!-- PARDONS TEASER STRIP -->
+  
+
+  <!-- THE PARDON WALL -->
+  
 
 <!-- CAMEO: AN OLD FRIEND DROPS BY -->
-  <section class="wrap" id="cameo" data-view="circle" aria-labelledby="cameo-h">
-    <div class="section-head navy"><h2 id="cameo-h">An Old Friend Drops By</h2></div>
-    <p class="section-intro">Some friendships never end. They just stop returning calls and deny everything at press conferences. Watch the right side of the frame: the photograph slides in, because there was always a camera in the room. On loop, because he always comes back.</p>
-    <div class="cameo-stage" id="cameo-stage">
-      <figure class="cameo-photo">
-        <img width="1440" height="2068" src="assets/epstein-trump-1997.webp" alt="Real photograph, Mar-a-Lago, 1997: Jeffrey Epstein smiling in a checked blazer and jeans beside Donald Trump in a suit and pink tie, Trump's arm around Epstein's shoulder, both men's faces fully visible" />
-        <figcaption>Mar-a-Lago, 1997 · both faces, as photographed · the arm around the shoulder is real</figcaption>
-      </figure>
-    </div>
-    <p class="record-note" style="margin-top:18px">The documented part: the two men moved in the same New York and Palm Beach social circles in the 1990s and 2000s and were photographed together repeatedly. Both later said the friendship ended years before Epstein's arrest in 2019, and Trump has denied any wrongdoing in connection with Epstein. No hug had to be invented: the arm around the shoulder is in the photograph. Photo: Davidoff Studios / Getty Images, Mar-a-Lago, 1997. For what the released files do and do not show, read <a href="/epstein/"><b>Trump and the Epstein Files</b></a>.</p>
-  </section>
+  
 
   <!-- EPSTEIN FILES: the full record now lives on its own page -->
   <section class="wrap" id="epstein-files" data-view="circle" aria-labelledby="epstein-h">
@@ -4257,10 +4202,8 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <p class="src">Sources: <a href="https://www.wola.org/analysis/facts-to-inform-the-debate-about-the-u-s-governments-anti-drug-offensive-in-the-americas/" target="_blank" rel="noopener">WOLA boat-strike tracker</a> · <a href="https://airwars.org/boat-strikes-latin-america" target="_blank" rel="noopener">Airwars</a></p>
       <p style="font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;color:var(--red)">249 dead at sea on suspicion alone: no names, no trials, no evidence shown. Ask questions. Demand receipts.</p>
     </div>
-  </section>
-
-  <!-- HUMAN COST LEDGER: dated entries, WOLA format -->
-  <section class="wrap" id="humancost" aria-labelledby="cost-h">
+  
+<section class="wrap" id="humancost" aria-labelledby="cost-h">
     <div class="section-head"><h2 id="cost-h">The Human Cost Ledger</h2></div>
     <p class="section-intro">Counts are easy to argue with, so this ledger keeps dates. Each entry is dated, carries its label, names its source, and prints the administration's response on the same entry, because a number without its definition and its date is just a slogan.</p>
     <div class="cost-list">
@@ -4325,7 +4268,10 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
         </div>
       </article>
     </div>
-  </section>
+  </section></section>
+
+  <!-- HUMAN COST LEDGER: dated entries, WOLA format -->
+  
 
   <!-- COURTS SAID NO -->
   <section class="wrap" id="courts" aria-labelledby="courts-h">
@@ -4339,10 +4285,8 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <article class="case-card"><div class="date">Supreme Court · Apr 10, 2025</div><h3>The wrongful deportation <span class="badge red">Ruled unlawful removal</span></h3><p>The government conceded an "administrative error" in deporting Kilmar Abrego Garcia to El Salvador despite a 2019 order barring his removal there. The Supreme Court, with no noted dissents, ordered the government to facilitate his release and return and to handle the case as if he had never been improperly removed. He was returned in June 2025 and then indicted in Tennessee on human-smuggling charges, a separate case in which reporting says he pleaded not guilty.</p></article>
       <article class="case-card"><div class="date">Allegations, not findings · 2025 to 2026</div><h3>Crypto, the jet, and the conflicts file <span class="badge gold">Alleged</span></h3><p>Fact, from his own financial disclosure as reported: about $2.2 billion in 2025 income, more than $1.4 billion of it from crypto, including World Liberty Financial and $TRUMP memecoin royalties. Fact: the memecoin launched days before the inauguration, entities affiliated with him held 80 percent of supply, and its top 220 holders were offered dinner with the president. Allegation: senators and ethics experts say the ventures let foreigners and executives pay the president in secret and that policy was shaped to benefit his holdings. PolitiFact found in April 2025 that experts said secret payment was possible but there was no evidence it had happened. The White House says his assets sit in a trust managed by his children. Both sides are printed here, labelled.</p><p>Fact: Qatar gifted a roughly $400 million Boeing 747-8, formally accepted by the Pentagon on May 21, 2025 as an "unconditional donation" for use as Air Force One, with transfer to his presidential library foundation after his term, and a reported retrofit cost of at least $1 billion. Democratic senators and ethics experts call it a textbook Foreign Emoluments Clause violation without congressional consent. The administration says the gift is to the Defence Department, not to him personally. No court has ruled. For context: the first-term emoluments lawsuits were dismissed on standing and mootness grounds. No court has ever held that he violated the Emoluments Clauses.</p></article>
     </div>
-  </section>
-
-  <!-- THE WATCHLIST: WHAT COMES NEXT (forward-looking; predictions, not findings) -->
-  <section class="wrap" id="watchlist" aria-labelledby="watch-h">
+  
+<section class="wrap" id="watchlist" aria-labelledby="watch-h">
     <div class="section-head"><h2 id="watch-h">The Watchlist: What Comes Next</h2></div>
     <div class="watch-banner" role="note" aria-label="How to read this page: predictions, not findings">
       <div class="wb-t">★ Predictions, <em>not</em> findings ★</div>
@@ -4463,11 +4407,66 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <p><strong>Nvidia and the chip exports.</strong> Whether advanced AI chips should be sold to China, and who profited from the policy's turns, is an obvious oversight subject for 2027, and the export licences are exactly the kind of paper a subpoena exists for. Same honest limit: the project's research does not document the specifics, so no numbers, names, or deals are printed here until they can be sourced. <span class="badge gold">Basis: reported</span></p>
       <p style="font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13.5px;color:var(--red)">Nine watch items. Zero findings. Every basis dated, every trigger named, every guess labelled a guess. That is the whole page, and the whole promise.</p>
     </div>
-  </section>
+  </section></section>
+
+  <!-- THE WATCHLIST: WHAT COMES NEXT (forward-looking; predictions, not findings) -->
+  
 
   <!-- BOOKS: the full bookshelf now lives on its own page -->
   <section class="wrap" id="books" aria-labelledby="books-h">
     <div class="section-head"><h2 id="books-h">From the Campaign Bookshelf</h2></div>
+<section class="wrap" id="books-teaser" aria-labelledby="bt-h">
+    <div class="section-head navy"><h2 id="bt-h">The Books Behind the Campaign</h2></div>
+    <div class="bt-stack">
+      <article class="bt-card">
+        <div class="k">Book One · The Documented Case · 228 pages</div>
+        <h3>Trump: The Second Coming of Christ, Fully Documented</h3><span class="burst" aria-hidden="true">34 counts · one per page!</span>
+        <p>Every count, verdict and finding, set beside the verse that saw it coming. Includes the Book of Felonies: all 34 counts, one per page.</p>
+        <div class="bt-btns">
+          <a class="btn btn-red" href="https://www.amazon.com/dp/B0HCBJTM49" target="_blank" rel="noopener">Buy on Amazon</a>
+        </div>
+      </article>
+    </div>
+    <div class="snap-strip four" aria-label="A taste of Book One: Trump: The Second Coming of Christ, Fully Documented">
+      <figure class="snap"><img width="901" height="1350" src="assets/books/book1-cover.jpg" alt="Front cover of Trump: The Second Coming of Christ, Fully Documented: the Judgment Edition, gold lettering on dark navy, God Help the USA" loading="lazy" /><figcaption><b>Front cover</b>Book One · the Judgment Edition</figcaption></figure>
+      <figure class="snap"><img width="1200" height="1800" src="assets/books/book1-knee-205.jpg" alt="Engraved plate from Book One, page 204: Trump kneeling before Christ enthroned in heaven, flanked by angels and the tablets of the Beatitudes and the Commandments, captioned Every Knee Shall Bow and, below, The record contains no instance. The prophecy stands" loading="lazy" /><figcaption><b>A taste inside</b>Book One · “Every Knee Shall Bow,” p. 204</figcaption></figure>
+      <figure class="snap"><img width="1200" height="1800" src="assets/books/book1-humility-187.jpg" alt="Engraved plate from Book One, page 186: an enormous ornate gilt frame hanging on a wall, completely empty, captioned Portrait of Humility" loading="lazy" /><figcaption><b>A taste inside</b>Book One · “Portrait of Humility,” p. 186. The frame is empty</figcaption></figure>
+      <figure class="snap"><img width="900" height="1350" src="assets/books/book1-back.jpg" alt="Back cover of Book One: Every eye shall see him, Revelation 1:7, with the book's description in gold on dark navy" loading="lazy" /><figcaption><b>Back cover</b>Book One · “Every eye shall see him”</figcaption></figure>
+    </div>
+    <p class="taste-note">That is the free taste: a cover, two engraved plates, and the back. The other 224 pages, all 34 counts, the Pardons, the Disciples and the Index of Sins, are in the book.<br><a class="btn btn-red" href="https://www.amazon.com/dp/B0HCBJTM49" target="_blank" rel="noopener">Get Book One on Amazon</a></p>
+    <div class="bt-stack" style="margin-top:34px">
+      <article class="bt-card">
+        <div class="k">Book Two · The Coloring Book · 100 pages</div>
+        <h3>THE SECOND COLORING</h3><span class="burst" aria-hidden="true">47 scenes to color!</span>
+        <p>47 full-page scenes and 47 stained-glass medallions to color, each facing its King James verse. The Temple tables are flipped. The Golden Calf poses for selfies.</p>
+        <div class="bt-btns">
+          <a class="btn btn-red" href="https://www.amazon.com/dp/B0HD64VLRS" target="_blank" rel="noopener">Buy on Amazon</a>
+        </div>
+      </article>
+    </div>
+    <div class="snap-strip four" aria-label="A taste of Book Two: THE SECOND COLORING">
+      <figure class="snap"><img width="900" height="1165" src="assets/books/book2-cover.jpg" alt="Front cover of THE SECOND COLORING: Trump descending a golden escalator in a gold oval frame, A Trump Coloring Book of Biblical Proportions, by J. C. Risen" loading="lazy" /><figcaption><b>Front cover</b>Book Two · the golden escalator</figcaption></figure>
+      <figure class="snap"><img width="2657" height="3438" src="assets/books/book2-statue-038.jpg" alt="Coloring page 38 from THE SECOND COLORING: a giant statue of Trump with raised hand above rows of bowing crowds, three men standing with arms crossed beside a boardroom table, captioned The furnace has been renovated into a boardroom. Bowing is strongly encouraged" loading="lazy" /><figcaption><b>A taste inside</b>Book Two · the golden statue, p. 38</figcaption></figure>
+      <figure class="snap"><img width="2657" height="3438" src="assets/books/book2-bathroom-040.jpg" alt="Coloring page 40 from THE SECOND COLORING: a chandeliered club bathroom stacked floor to ceiling with boxes of documents, the Ark of the Covenant with its cherubim standing among them beside the toilet" loading="lazy" /><figcaption><b>A taste inside</b>Book Two · the bathroom archive, with the Ark, p. 40</figcaption></figure>
+      <figure class="snap"><img width="900" height="1165" src="assets/books/book2-back.jpg" alt="Back cover of THE SECOND COLORING: From a Great Cloud of Witnesses, five stars, with a crowned figure on a parchment plate and two crayons" loading="lazy" /><figcaption><b>Back cover</b>Book Two · crayons sold separately</figcaption></figure>
+    </div>
+    <p class="taste-note">That is the free taste. The Temple Buffet, the golden calf, the Lions’ Den and the prison door are still in the book.<br><a class="btn btn-red" href="https://www.amazon.com/dp/B0HD64VLRS" target="_blank" rel="noopener">Get Book Two on Amazon</a></p>
+    <div class="color-stage" role="img" aria-label="Coloring page from THE SECOND COLORING: a giant golden statue above bowing crowds and a boardroom table. Scroll to watch the page fill with color, the statue turning gold.">
+      <img width="2657" height="3438" class="cs-line" src="assets/books/book2-statue-038.jpg" alt="" loading="lazy" />
+      <img width="1344" height="1728" class="cs-color" src="assets/book2-statue-color.webp" alt="" aria-hidden="true" loading="lazy" />
+      <span class="cs-tag">★ Keep scrolling: it colors itself in ★</span>
+      <span class="cs-pct">0% colored</span>
+    </div>
+    <p class="color-cap"><b>The golden statue, page 38.</b> This is the actual line art from THE SECOND COLORING. The campaign colored this one in so you can watch the statue turn gold. In the book, all 47 scenes arrive uncolored. The gold is up to you and your crayons.</p>
+    <div class="color-stage" role="img" aria-label="Coloring page from THE SECOND COLORING: a chandeliered bathroom stacked with document boxes and the Ark of the Covenant. Scroll to watch the page fill with color.">
+      <img width="2657" height="3438" class="cs-line" src="assets/books/book2-bathroom-040.jpg" alt="" loading="lazy" />
+      <img width="1344" height="1728" class="cs-color" src="assets/book2-bathroom-color.webp" alt="" aria-hidden="true" loading="lazy" />
+      <span class="cs-tag">★ This one colors in too ★</span>
+      <span class="cs-pct">0% colored</span>
+    </div>
+    <p class="color-cap"><b>The bathroom archive, page 40.</b> Same treatment: the campaign colored this one in as well, gold Ark, glowing chandelier and all. In the book it arrives uncolored, like every one of the 47 scenes.</p>
+    <p style="text-align:center;margin:22px 0 0"><a class="btn btn-navy" href="#/library/books">Browse the Books</a></p>
+  </section>
     <p class="section-intro">The short version: two books, one record, zero pages given away free. Book One, Trump: The Second Coming of Christ, Fully Documented, sets every count, verdict and finding beside the King James verse that saw it coming, all 34 counts one per page in the Book of Felonies. Book Two, THE SECOND COLORING, is 47 scenes and 47 stained-glass medallions to color, each facing its verse. The full shelf, covers, backs and pages inside, now lives on its own page.</p>
     <div class="pardon-summary">
       <p>Each book's front cover, back cover and three pages inside, shown whole and uncropped, plus the coloring pages that fill with color as you scroll. Teasers only, there as here: the other 223 pages of Book One and the rest of Book Two are in the books, and only in the books. Amazon is the only buy link, on that page and everywhere on this site; no PDF of either book is offered anywhere on it.</p>
@@ -4477,58 +4476,10 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
   </section>
 
   <!-- VERSE VS RECORD (from the campaign bookshelf) -->
-  <section class="wrap" id="verse" aria-labelledby="verse-h">
-    <div class="section-head"><h2 id="verse-h">The Verse vs. The Record</h2></div>
-    <p class="section-intro">Borrowed from the campaign bookshelf, where every plate sets a King James verse beside the public record and lets the two read each other. Scripture is public domain. So, increasingly, is the record. This is the site's edition: four pairings, labels exact.</p>
-    <div class="verse-grid">
-      <article class="verse-card rv">
-        <div class="medallion" aria-hidden="true"></div>
-        <blockquote>“For nothing is secret, that shall not be made manifest.”<cite>Luke 8:17, KJV</cite></blockquote>
-        <div class="v-record"><span class="badge red">Convicted</span><h3>Count 1 of 34</h3><p>Falsifying business records in the first degree. Verdict: guilty, May 30, 2024. Thirty-three more counts stand beside it in the Book of Felonies, one per page.</p></div>
-      </article>
-      <article class="verse-card rv">
-        <div class="medallion" aria-hidden="true"></div>
-        <blockquote>“Pride goeth before destruction, and an haughty spirit before a fall.”<cite>Proverbs 16:18, KJV</cite></blockquote>
-        <div class="v-record"><span class="badge">Found liable</span><h3>The inflated empire</h3><p>A court found persistent fraud in asset values sworn to lenders and insurers. The liability stood on appeal; the half-billion-dollar penalty fell. Both halves are printed, as the verse suggests.</p></div>
-      </article>
-      <article class="verse-card rv">
-        <div class="medallion" aria-hidden="true"></div>
-        <blockquote>“…what doth the LORD require of thee, but to do justly, and to love mercy…?”<cite>Micah 6:8, KJV</cite></blockquote>
-        <div class="v-record"><span class="badge green">Pardoned</span><h3>Mercy, mass-produced</h3><p>About 1,500 January 6 pardons on day one, including men convicted of beating police. Mercy is a virtue. The verse pairs it with doing justly, in that order.</p></div>
-      </article>
-      <article class="verse-card rv">
-        <div class="medallion" aria-hidden="true"></div>
-        <blockquote>“…Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me.”<cite>Matthew 25:40, KJV</cite></blockquote>
-        <div class="v-record"><span class="badge gold">Alleged / Reported</span><h3>249 dead at sea</h3><p>WOLA counted 249 people reported killed in the boat strikes as of November 30, 2026, most never publicly identified. Critics call the strikes unlawful; no court has ruled. The verse needs no commentary.</p></div>
-      </article>
-    </div>
-    <p class="record-note" style="margin-top:24px">The campaign also keeps a Book of Virtues and a Book of Repentance. The first is short. The second, it regrets to report, remains unwritten. This page checks daily.</p>
-  </section>
+  
 
   <!-- COUNTDOWN -->
-  <div class="countdown-sec" id="countdown">
-    <div class="wrap">
-      <div class="section-head"><h2>The Countdown</h2></div>
-      <p class="section-intro">Two dates circled in red. The campaign counts down to both, because accountability has a schedule.</p>
-      <div class="cd-grid" role="timer" aria-label="Countdown to Election Day, November 7, 2028">
-        <div class="cd-box"><div class="cd-num" id="cd-days">000</div><div class="cd-lab">Days</div></div>
-        <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-lab">Hours</div></div>
-        <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-lab">Minutes</div></div>
-        <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-lab">Seconds</div></div>
-      </div>
-      <div class="cd-dates">
-        <div class="cd-date">
-          <strong>Election Day: Tuesday, November 7, 2028</strong>
-          <span>The big clock above counts down to this one. The day voters get their say.</span>
-        </div>
-        <div class="cd-date">
-          <strong>Term Ends: Saturday, January 20, 2029</strong>
-          <span><span id="cd-term">Counting…</span> until the current term ends at noon Eastern, when no one holds office above the law.</span>
-        </div>
-      </div>
-      <p class="cd-note">Clocks tick in real time on this page. Justice, as usual, takes a little longer.</p>
-    </div>
-  </div>
+  
 
   <!-- SEAL + QUOTES -->
   <div class="seal-sec">
@@ -4622,10 +4573,8 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
         <div class="faq-a">No. In the November 2025 proclamation pardoning 77 people over the 2020 alternate-elector effort, he expressly excluded himself. And a presidential pardon only reaches federal offences in any case. It could not touch the New York conviction, the Georgia guilty pleas by his co-defendants, or a state sentence like Tina Peters's, which is why she remains in a Colorado prison despite being "pardoned" on paper.</div>
       </div>
     </div>
-  </section>
-
-  <!-- PRESS -->
-  <section class="wrap" id="press" aria-labelledby="press-h">
+  
+<section class="wrap" id="press" aria-labelledby="press-h">
     <div class="section-head"><h2 id="press-h">Press</h2></div>
     <p class="section-intro">For journalists, bloggers, and anyone writing about the strangest, most honest campaign of 2028. Everything below may be quoted freely.</p>
     <div class="press-grid">
@@ -4651,44 +4600,28 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <button class="btn btn-red" id="copy-boiler" type="button">Copy boilerplate</button><span class="copy-msg" id="copy-msg" role="status"></span>
     </div>
   </section>
-
-  <!-- CONTACT -->
-  <section class="wrap" id="contact" aria-labelledby="contact-h">
-    <div class="section-head navy"><h2 id="contact-h">Contact</h2></div>
-    <div class="contact-grid">
-      <div class="contact-card">
-        <h3>Write to the campaign</h3>
-        <p>Tips, corrections, poster sightings, and strongly worded letters about typography are all welcome. The campaign reads everything and answers what it can. Press inquiries go to the same inbox, marked PRESS, in the proud tradition of small campaigns everywhere.</p>
-        <a class="btn btn-red" href="mailto:hello@trumpforprison2028.com?subject=Trump%20for%20Prison%202028">Email hello@trumpforprison2028.com</a>
-        <p style="margin-top:16px;font-size:14px;color:#555">This inbox belongs to the campaign at trumpforprison2028.com. No donations are accepted, ever, so please do not try to send money. Send arguments instead.</p>
-      </div>
-      <div class="contact-side">
-        <p class="big">No donations.<br>Just a standard.<br>And <a href="#/library/books" style="color:#fff;text-decoration:underline">two books</a>.</p>
-        <p>Most campaigns ask for your money. This one asks for one thing: hold everyone to the same law, and do not look away when it gets inconvenient.</p>
-      </div>
+<section class="wrap" id="verify" aria-labelledby="verify-h">
+    <div class="section-head navy"><h2 id="verify-h">How We Verify</h2></div>
+    <p class="section-intro">This is the method the whole site runs on, printed where anyone can check it.</p>
+    <div style="text-align:center;margin:0 auto 26px"><span class="updated-stamp">★ Last updated · December 6, 2026 ★</span></div>
+    <div class="verify-box">
+      <h3>The stamps mean one thing each</h3>
+      <p>Every case, pardon, and claim on this site carries a label, and the label never stretches. The full explainer lives at the top of The Record page: <strong>Convicted</strong> means a jury or judge found guilt in a criminal case. <strong>Found liable</strong> is a civil ruling. <strong>Dismissed</strong> means charges ended without a trial verdict, which is not an acquittal. <strong>Alleged</strong> means a named source claims it and no court has ruled. A pardon is not innocence, a commutation is not a pardon, and a federal pardon cannot touch a state conviction. <a href="#/record"><b>Read the stamp explainer on The Record →</b></a></p>
+      <h3>Quotes are verbatim or they are not here</h3>
+      <p>A line appears inside quote marks only where its exact wording was read in a cited source: an official transcript, a court filing, or named wire and network reporting. Where a famous line failed that test, it goes on the <a href="#/quotes"><b>Do Not Use list</b></a> on the Quotes page, with the reason printed: the fake 1998 People magazine quote, the “drink bleach” paraphrase, the truncated Charlottesville line, and the rest. The list of what this site refuses to print is part of the record too.</p>
+      <h3>Claims are never printed without their record</h3>
+      <p>A false claim is shown only with what the record shows attached to the same card, in the <a href="#/ledger"><b>Lies Ledger</b></a> and in Boast vs. Record on the Quotes page. Where an official figure and a verified figure both exist, both are printed, in the Claimed vs. Verified columns, each dated. Where sources disagree, as with deportation counts, the definition is printed beside the number instead of a winner being picked.</p>
+      <h3>No invented totals</h3>
+      <ul>
+        <li>No projected or estimated lie counter. The Washington Post counted 30,573 false or misleading claims in the first term and stopped; this site aggregates only claims named fact-checkers have already checked, and says so.</li>
+        <li>Every scoreboard number carries its source and its date, on the board itself.</li>
+        <li>Allegations are attributed to whoever alleges them, and the administration's response is printed on the same entry wherever one exists.</li>
+        <li>Open questions are marked as open questions, in the open, on the Quotes page, rather than quietly upgraded to facts.</li>
+      </ul>
+      <p style="margin-top:16px">Found an error? The standard cuts both ways: <a href="mailto:hello@trumpforprison2028.com?subject=Correction"><b>email the campaign</b></a> with the source, and a wrong label gets fixed with the same prominence it was printed with.</p>
     </div>
   </section>
-
-  <!-- INDEX OF SINS -->
-  <section class="wrap" id="index" data-view="library" aria-labelledby="index-h">
-    <div class="section-head navy"><h2 id="index-h">Index of Sins</h2></div>
-    <p class="section-intro">Every documented life deserves an index. From the back of the campaign's big book, adapted for the web: look up the sin, find the page. Page numbers are approximate. The entries are not.</p>
-    <div class="sins">
-      <a class="sin" href="#/record"><span class="sin-name">False Witness</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Record</span></a>
-      <a class="sin" href="#/record"><span class="sin-name">Pride</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Record</span></a>
-      <a class="sin" href="#/world/courts"><span class="sin-name">Avarice</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Courts Said No</span></a>
-      <a class="sin" href="#/circle"><span class="sin-name">Contempt</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Circle</span></a>
-      <a class="sin" href="#/circle"><span class="sin-name">Disciples, Wayward</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Circle</span></a>
-      <a class="sin" href="#/circle/pardons"><span class="sin-name">Mercy, Misapplied</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Pardon Ledger</span></a>
-      <a class="sin" href="#/world"><span class="sin-name">Wrath</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">Wars &amp; The Law</span></a>
-      <a class="sin" href="#/library/books"><span class="sin-name">Golden Calf, Selfies With</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Bookshelf</span></a>
-      <a class="sin" href="#/record/verse"><span class="sin-name">Humility</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">Not found</span></a>
-      <a class="sin" href="#/record/verse"><span class="sin-name">Repentance</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">See: Humility</span></a>
-    </div>
-  </section>
-
-  <!-- SOURCES -->
-  <section class="wrap" id="sources" aria-labelledby="sources-h">
+<section class="wrap" id="sources" aria-labelledby="sources-h">
     <div class="section-head navy"><h2 id="sources-h">Sources</h2></div>
     <p class="section-intro">The record sections were researched as of December 5, 2026, preferring court records, the Justice Department, official pardon lists, and wire reporting. Statuses marked pending were pending at that date.</p>
     <ul class="sources">
@@ -4744,45 +4677,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
       <li>USA Today, December 3, 2026 Nobel post reporting (Trump quoting Machado, hedge in text): <a href="https://www.usatoday.com/story/news/politics/2026/12/03/trump-norway-nobel-peace-prize-committee-chair-ouster/93066068007/" target="_blank" rel="noopener">usatoday.com</a></li>
     </ul>
   </section>
-
-  <!-- HOW WE VERIFY -->
-  <section class="wrap" id="verify" aria-labelledby="verify-h">
-    <div class="section-head navy"><h2 id="verify-h">How We Verify</h2></div>
-    <p class="section-intro">This is the method the whole site runs on, printed where anyone can check it.</p>
-    <div style="text-align:center;margin:0 auto 26px"><span class="updated-stamp">★ Last updated · December 6, 2026 ★</span></div>
-    <div class="verify-box">
-      <h3>The stamps mean one thing each</h3>
-      <p>Every case, pardon, and claim on this site carries a label, and the label never stretches. The full explainer lives at the top of The Record page: <strong>Convicted</strong> means a jury or judge found guilt in a criminal case. <strong>Found liable</strong> is a civil ruling. <strong>Dismissed</strong> means charges ended without a trial verdict, which is not an acquittal. <strong>Alleged</strong> means a named source claims it and no court has ruled. A pardon is not innocence, a commutation is not a pardon, and a federal pardon cannot touch a state conviction. <a href="#/record"><b>Read the stamp explainer on The Record →</b></a></p>
-      <h3>Quotes are verbatim or they are not here</h3>
-      <p>A line appears inside quote marks only where its exact wording was read in a cited source: an official transcript, a court filing, or named wire and network reporting. Where a famous line failed that test, it goes on the <a href="#/quotes"><b>Do Not Use list</b></a> on the Quotes page, with the reason printed: the fake 1998 People magazine quote, the “drink bleach” paraphrase, the truncated Charlottesville line, and the rest. The list of what this site refuses to print is part of the record too.</p>
-      <h3>Claims are never printed without their record</h3>
-      <p>A false claim is shown only with what the record shows attached to the same card, in the <a href="#/ledger"><b>Lies Ledger</b></a> and in Boast vs. Record on the Quotes page. Where an official figure and a verified figure both exist, both are printed, in the Claimed vs. Verified columns, each dated. Where sources disagree, as with deportation counts, the definition is printed beside the number instead of a winner being picked.</p>
-      <h3>No invented totals</h3>
-      <ul>
-        <li>No projected or estimated lie counter. The Washington Post counted 30,573 false or misleading claims in the first term and stopped; this site aggregates only claims named fact-checkers have already checked, and says so.</li>
-        <li>Every scoreboard number carries its source and its date, on the board itself.</li>
-        <li>Allegations are attributed to whoever alleges them, and the administration's response is printed on the same entry wherever one exists.</li>
-        <li>Open questions are marked as open questions, in the open, on the Quotes page, rather than quietly upgraded to facts.</li>
-      </ul>
-      <p style="margin-top:16px">Found an error? The standard cuts both ways: <a href="mailto:hello@trumpforprison2028.com?subject=Correction"><b>email the campaign</b></a> with the source, and a wrong label gets fixed with the same prominence it was printed with.</p>
-    </div>
-  </section>
-
-  <!-- FINE PRINT -->
-
-  <!-- WI RETHEME: end band, walk-in frame 6, end action -->
-  <div class="wi-band wi-band-last" style="height:380px">
-    <img class="plx" src="assets-walkin/walk6-cell.webp" width="1280" height="720" alt="Editorial cartoon illustration of the end of the road: a cell, in the campaign illustration style" loading="lazy">
-    <div class="wi-shade"></div>
-    <div class="wi-cap">
-      <div class="wi-kicker">End of the Road</div>
-      <div class="wi-head">Home, at last</div>
-      <p class="wi-sub">Orange is the new everything. The record that gets him here is one page over.</p>
-      <a class="wi-cta" href="rap-sheet/">Read the Rap Sheet</a>
-    </div>
-  </div>
-
-  <div class="fineprint" id="legal">
+<div class="fineprint" id="legal">
     <div class="wrap">
       <h2>★ Read the Fine Print ★</h2>
       <div class="fine-cols">
@@ -4800,8 +4695,78 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
         </div>
       </div>
     </div>
+  </div></section>
+
+  <!-- PRESS -->
+  
+
+  <!-- CONTACT -->
+  
+
+  <!-- INDEX OF SINS -->
+  <section class="wrap" id="index" data-view="library" aria-labelledby="index-h">
+    <div class="section-head navy"><h2 id="index-h">Index of Sins</h2></div>
+    <p class="section-intro">Every documented life deserves an index. From the back of the campaign's big book, adapted for the web: look up the sin, find the page. Page numbers are approximate. The entries are not.</p>
+    <div class="sins">
+      <a class="sin" href="#/record"><span class="sin-name">False Witness</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Record</span></a>
+      <a class="sin" href="#/record"><span class="sin-name">Pride</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Record</span></a>
+      <a class="sin" href="#/world/courts"><span class="sin-name">Avarice</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Courts Said No</span></a>
+      <a class="sin" href="#/circle"><span class="sin-name">Contempt</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Circle</span></a>
+      <a class="sin" href="#/circle"><span class="sin-name">Disciples, Wayward</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Circle</span></a>
+      <a class="sin" href="#/circle/pardons"><span class="sin-name">Mercy, Misapplied</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Pardon Ledger</span></a>
+      <a class="sin" href="#/world"><span class="sin-name">Wrath</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">Wars &amp; The Law</span></a>
+      <a class="sin" href="#/library/books"><span class="sin-name">Golden Calf, Selfies With</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">The Bookshelf</span></a>
+      <a class="sin" href="#/record/verse"><span class="sin-name">Humility</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">Not found</span></a>
+      <a class="sin" href="#/record/verse"><span class="sin-name">Repentance</span><span class="sin-dots" aria-hidden="true"></span><span class="sin-page">See: Humility</span></a>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  
+
+  <!-- HOW WE VERIFY -->
+  
+
+  <!-- FINE PRINT -->
+
+  <!-- WI RETHEME: end band, walk-in frame 6, end action -->
+  <div class="wi-band wi-band-last" style="height:380px">
+    <img class="plx" src="assets-walkin/walk6-cell.webp" width="1280" height="720" alt="Editorial cartoon illustration of the end of the road: a cell, in the campaign illustration style" loading="lazy">
+    <div class="wi-shade"></div>
+    <div class="wi-cap">
+      <div class="wi-kicker">End of the Road</div>
+      <div class="wi-head">Home, at last</div>
+      <p class="wi-sub">Orange is the new everything. The record that gets him here is one page over.</p>
+      <a class="wi-cta" href="rap-sheet/">Read the Rap Sheet</a>
+    </div>
   </div>
 
+  
+
+<section class="wrap" id="nx-pages" aria-label="All pages on this site">
+    <div class="nx-sitemap">
+      <div class="nx-sitemap-head">
+        <h2>Everything on this site, <span>right here</span></h2>
+        <p>Every page on one index, no hidden tabs, and the Road to Jail feature on this page. Tap any box.</p>
+      </div>
+      <div class="nx-sitemap-grid" id="sitemapGrid"></div>
+    </div>
+  
+<section class="wrap" id="explore" aria-labelledby="ex-h">
+    <div class="section-head"><h2 id="ex-h">Every Section, One Index</h2></div>
+    <p class="section-intro">Nine pages. One record, one breaking-news desk, and one page that looks forward. The cards below carry the running totals, not the content: pick a door and get the full treatment.</p>
+    <div class="ex-grid">
+      <a class="ex-card s2-frame" href="#/news"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:#fff;background:var(--red);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;border:4px solid #fff">BREAKING ★ NEWS</span><span class="ex-k">New · Updated Dec 6, 2026</span><h3>Breaking News &amp; Memes</h3><p>Every breaking item on one page, newest first: the 63-pardon day, Bolton sentenced, the reported press-secretary pick, the boat-strike count and lawsuit 1,000, plus the meme gallery underneath.</p><span class="ex-meta">★ Latest: Dec 5, 2026 · Pardons, courts &amp; memes</span><span class="ex-go s2-outline-btn">Enter →</span></a>
+      <a class="ex-card s2-frame" href="#/quotes"><img width="960" height="641" class="ex-img" src="assets/faces/hegseth-hearing.jpg" alt="Real hearing photo of Pete Hegseth at a House committee table, nameplate in front of him" loading="lazy" /><span class="ex-k">Page 2</span><h3>In Their Own Words</h3><p>Trump and the administration, verbatim, dated and sourced: the Signal chat denials, the habeas corpus definition, “Your mom did,” all of it in speech bubbles with the speaker's photo. Plus the Do Not Use list of quotes too fake to print.</p><span class="ex-meta">★ Dozens of verified quotes · Latest: Dec 2, 2025</span><span class="ex-go s2-outline-btn">Enter →</span></a>
+      <a class="ex-card s2-frame" href="#/ledger"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:var(--red);border:4px solid var(--red);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;background:rgba(241,238,232,.9)">CHECKED ★ FALSE</span><span class="ex-k">Page 3 · New</span><h3>The Claims Ledger</h3><p>Trump's false claims, checked: every entry carries the verbatim claim, the date, a rating stamp, and what the record shows, with its source. Searchable and filterable by topic. No projections, no invented totals.</p><span class="ex-meta">★ 15 sourced claims · Checked against the record</span><span class="ex-go s2-outline-btn">Enter →</span></a>
+      <a class="ex-card s2-frame" href="#/record"><img width="1280" height="1920" class="ex-img" src="assets/courthouse.webp" alt="Engraved illustration of a courthouse with columns and steps" loading="lazy" /><span class="ex-k">Page 4</span><h3>The Record</h3><p>Every case with its exact legal label: the 34 felony counts, the Carroll verdicts, the fraud finding, the dismissals, and the rap sheet timeline in the order the courts wrote it. Stamp the verdict yourself while you read, on the Rap Sheet page.</p><span class="ex-meta">★ 34 counts convicted · Researched as of Dec 5, 2026</span><span class="ex-go s2-outline-btn">Enter →</span></a>
+      <a class="ex-card s2-frame" href="#/circle"><img width="480" height="347" class="ex-img" src="assets/pardons/tarrio.jpg" alt="Photo of Enrique Tarrio at a rally in a Proud Boys cap and sunglasses" loading="lazy" /><span class="ex-k">Page 5</span><h3>The Circle &amp; Pardons</h3><p>The Trump pardons list, face by face: 22 associates arrested, charged or convicted, and the Pardon Wall, Tarrio, Ulbricht, Santos, Hernández and the rest, with the crime, the connection, and what the pen actually did about it.</p><span class="ex-meta">★ 1,500+ Jan 6 pardons · 486 named recipients</span><span class="ex-go s2-outline-btn">Enter →</span></a>
+      <a class="ex-card s2-frame" href="#/world"><img width="1344" height="1792" class="ex-img" src="assets/watchtower.webp" alt="Engraved illustration of a watchtower with a gavel and scales" loading="lazy" /><span class="ex-k">Page 6</span><h3>Wars &amp; The Law</h3><p>Gaza, Iran, the boat strikes and the Human Cost Ledger, plus the Trump administration lawsuits tracker in plain English: 1,000+ cases filed, tariffs struck down, Guard deployments blocked, the wrongful deportation.</p><span class="ex-meta">★ 249 reported killed at sea · WOLA, Nov 30, 2026</span><span class="ex-go s2-outline-btn">Enter →</span></a>
+      <a class="ex-card s2-frame" href="#/watchlist"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:var(--navy);border:4px solid var(--navy);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;background:rgba(241,238,232,.9)">WHAT COMES NEXT ★ 2027</span><span class="ex-k">New · Forward-looking</span><h3>The Watchlist</h3><p>Democrats won the House and Senate. What does a Congress with subpoena and impeachment power do with this record in 2027? Nine watch items, impeachment to crypto to the boat strikes, each with its documented basis, its trigger, and its status. Predictions, not findings, and labelled that way on every card.</p><span class="ex-meta">★ 9 watch items · 26 impeachment articles already filed</span><span class="ex-go s2-outline-btn">Enter →</span></a>
+      <a class="ex-card s2-frame" href="#/library/books"><img width="1200" height="1800" class="ex-img whole" src="assets/books/book1-knee-205.jpg" alt="Engraved plate from Book One: Trump kneeling before Christ enthroned in heaven, captioned Every Knee Shall Bow, shown whole and uncropped" loading="lazy" /><span class="ex-k">Page 7</span><h3>The Books</h3><p>Both books with a free taste of each: covers, back covers and a few pages inside, then the Amazon buttons for the other 220-plus pages. Plus the Platform, How We Verify, the Index of Sins, FAQ, Press and Contact.</p><span class="ex-meta">★ 2 books · 228 + 100 pages · Teasers only</span><span class="ex-go s2-outline-btn">Enter →</span></a>
+      <a class="ex-card s2-frame" href="/contact-reps/"><span aria-hidden="true" style="display:block;font-family:'Alfa Slab One',serif;color:#fff;background:var(--navy);text-align:center;padding:20px 8px;font-size:27px;letter-spacing:.03em;transform:rotate(-2deg);margin-bottom:8px;border:4px solid #fff">YOUR ★ THREE</span><span class="ex-k">New · Action page</span><h3>Contact Your Reps</h3><p>Your one House member and both Senators, found by ZIP or street address, with a letter written from this record: impeachment, the Epstein files law, the pardons, the boat strikes. One tap copies the letter and opens the official contact form.</p><span class="ex-meta">★ 539 members listed · 4 letters · Nothing stored</span><span class="ex-go s2-outline-btn">Enter →</span></a>
+    </div>
+  </section></section>
 </main>
 
 
@@ -4817,6 +4782,15 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
     <p><strong>TrumpForPrison2028.com</strong> &#9733; Make Accountability Great Again<br>Equal application of the law, due process, and consequences, for everyone.</p>
   </div>
 </footer>
+<div class="rw-newsline" style="border-bottom:1px solid rgba(201,162,39,.4);padding:14px 16px 16px;text-align:center">
+    <form id="newsForm" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:720px;margin:0 auto">
+      <label for="newsEmail" style="font-family:Oswald,sans-serif;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#f1eee8">The Morning Edition, by email &#183; not open yet, collects nothing</label>
+      <input type="email" id="newsEmail" name="email" placeholder="you@example.com" autocomplete="email" required style="font-family:Lora,serif;font-size:15px;padding:9px 12px;flex:1 1 200px;max-width:300px;border:2px solid #c9a227;background:#f4efe4;color:#16301f">
+      <button type="submit" style="font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.12em;font-size:13px;background:#b3271e;color:#f4efe4;border:2px solid #c9a227;padding:10px 16px;cursor:pointer">Sign Up</button>
+      <p class="nx-note" id="newsNote" role="status" style="flex-basis:100%;margin:2px 0 0"></p>
+    </form>
+  </div>
+
 
 <style>
   /* THE SHOP in the termbar: the strongest element in the bar, full size at
@@ -4838,7 +4812,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
     #termbar .tb-clock i{font-size:7.5px;letter-spacing:.1em}
   }
 </style>
-<div id="termbar" role="region" aria-label="Live countdown to the end of the term, January 20, 2029">
+<div id="termbar" role="region" aria-label="Live countdown to the end of the term, January 20, 2029"><span id="countdown" aria-hidden="true"></span>
   <button id="toTop" type="button" aria-label="Back to the top of the page">TOP ★</button>
   <button id="tb-song" type="button" aria-pressed="false" aria-label="Play the theme song, Pokazhi Cheki"><span class="tb-notes" aria-hidden="true">&#9733;&#9834;&#9835;</span><span class="tb-song-txt">Theme Song</span></button>
   <a id="tb-dl" href="assets/pokazhi-cheki.mp3" download="Pokazhi-Cheki-Show-Me-The-Receipts.mp3" aria-label="Download the theme song, Pokazhi Cheki"><span aria-hidden="true">&#8681;</span><span class="tb-dl-txt">MP3</span></a>
@@ -4872,10 +4846,10 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
   function tick(){
     var now=Date.now();
     var b=breakdown(ELECTION-now);
-    dEl.textContent=pad(b.d,3); hEl.textContent=pad(b.h); mEl.textContent=pad(b.m); sEl.textContent=pad(b.s);
+    if(dEl){ dEl.textContent=pad(b.d,3); hEl.textContent=pad(b.h); mEl.textContent=pad(b.m); sEl.textContent=pad(b.s); }
     var tb=breakdown(TERM-now);
     var tDesc=describe(tb);
-    if(tEl.textContent!==tDesc) tEl.textContent=tDesc;
+    if(tEl && tEl.textContent!==tDesc) tEl.textContent=tDesc;
     if(tbD){
       var dv=pad(tb.d,3), hv=pad(tb.h), mv=pad(tb.m), sv=pad(tb.s);
       if(tbD.textContent!==dv) tbD.textContent=dv;
@@ -4967,21 +4941,21 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
      in a sandboxed preview iframe history.pushState can throw, and a
      thrown error there was killing the click before the page switched.
      The router therefore navigates FIRST and treats the URL as a bonus. */
-  var VIEW_OF_ID = {news:"news", "news-latest":"news", memes:"news", quotes:"quotes", "trump-says":"quotes", cameo:"circle", "epstein-files":"circle", workout:"quotes", "pardons-teaser":"circle", "headline-cases":"record", "this-week":"home",
+  var VIEW_OF_ID = {news:"news", "news-latest":"news", memes:"news", quotes:"quotes", "trump-says":"quotes", cameo:"record", "epstein-files":"circle", workout:"quotes", "pardons-teaser":"circle", "headline-cases":"record", "this-week":"home", "featured-quote":"quotes", "jan6":"record", "books-teaser":"library",
                     ledger:"ledger",
-                    record:"record", verse:"record",
-                    circle:"circle", pardons:"circle", pardonwall:"circle",
+                    record:"record", verse:"quotes",
+                    circle:"record", pardons:"circle", pardonwall:"circle",
                     wars:"world", courts:"world", humancost:"world",
-                    watchlist:"watchlist",
+                    watchlist:"world",
                     books:"library", platform:"library", faq:"library", press:"library",
                     contact:"library", sources:"library", legal:"library", index:"library", verify:"library",
                     countdown:"home"};
-  var ORDER = ["home","news","quotes","ledger","record","circle","world","watchlist","library"];
-  var LABEL = {home:"Campaign HQ", news:"Breaking News & Memes · The Daily Desk", quotes:"Page 2 · In Their Own Words", ledger:"Page 3 · The Claims Ledger", record:"Page 4 · The Record", circle:"Page 5 · The Circle & The Pardons",
+  var ORDER = ["home","news","quotes","ledger","record","circle","world","library"];
+  var LABEL = {home:"Campaign HQ", news:"Breaking News · The Daily Desk", quotes:"Page 2 · In Their Own Words", ledger:"Page 3 · The Claims Ledger", record:"Page 4 · The Record", circle:"Page 5 · The Circle & The Pardons",
                world:"Page 6 · Wars, Strikes & The Law", watchlist:"The Watchlist · What Comes Next: Predictions, Not Findings", library:"Page 7 · The Library: Books, Platform, FAQ, Press & The Fine Print"};
   var TITLES = {
     home: "Trump for Prison 2028 | Make Accountability Great Again",
-    news: "Breaking News & Memes | Trump for Prison 2028",
+    news: "Breaking News | Trump for Prison 2028",
     quotes: "In Their Own Words: Trump Quotes, Verbatim & Sourced | Trump for Prison 2028",
     ledger: "The Claims Ledger | Trump for Prison 2028",
     record: "Trump Convicted: 34 Felony Counts & The Full Legal Record | Trump for Prison 2028",
@@ -4992,7 +4966,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
   };
   var DESCS = {
     home: "Trump for Prison 2028. Make Accountability Great Again. The documented record with exact legal labels: 34 felony counts convicted, the Trump pardons list, Trump's false claims checked, January 6 pardons, administration lawsuits, and a live countdown to when Trump's term ends, January 20, 2029.",
-    news: "Breaking news and memes from Trump for Prison 2028, updated December 6, 2026: the December 3 batch of 63 pardons, Billie Holiday and Joe Louis added to the DOJ list, John Bolton sentenced, the reported press secretary pick, boat strikes and lawsuit 1,000, plus the meme gallery.",
+    news: "Breaking news from Trump for Prison 2028, updated December 6, 2026: the December 3 batch of 63 pardons, Billie Holiday and Joe Louis added to the DOJ list, John Bolton sentenced, the reported press secretary pick, boat strikes and lawsuit 1,000.",
     quotes: "Donald Trump and his administration, in their own words: verbatim quotes, dated and sourced, including What Did Trump Say About Iran, from the Signal chat denials to 'Your mom did,' plus Boast vs. Record and the Do Not Use list of quotes too fake to print.",
     ledger: "Trump's false claims, checked one by one: the verbatim claim, the date, a rating stamp, and what the record shows, with sources. Searchable by topic. No projected lie totals, only claims named fact-checkers have verified.",
     record: "Is Trump a convicted felon? Yes: 34 felony counts in New York, explained with exact labels, plus the Carroll verdicts, the fraud finding, the dismissed federal and Georgia cases, two impeachments, how old Trump is, and what Forbes estimates his net worth at.",
@@ -5041,6 +5015,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
     if(!hash || hash === "#" || hash === "#/") return {view:"home", anchor:null};
     if(hash.indexOf("#/") === 0){
       var parts = hash.slice(2).split("/");
+      if(parts[0] === "watchlist") return {view:"world", anchor:parts[1] || "watchlist"};
       var v = ORDER.indexOf(parts[0]) > -1 ? parts[0] : "home";
       return {view:v, anchor:parts[1] || null};
     }
@@ -6157,6 +6132,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
   var cover = document.getElementById("magCover");
   var walk = document.getElementById("courthouse-walk");
   var stacked = document.getElementById("cw-stacked");
+  var np = document.getElementById("rwNameplate");
   if(!cover && !walk) return;
   function sync(){
     var home = document.getElementById("view-home");
@@ -6164,6 +6140,7 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
     if(cover) cover.hidden = !show;
     if(walk) walk.hidden = !show;
     if(stacked) stacked.hidden = !show;
+    if(np) np.hidden = !show;
   }
   sync();
   if(window.MutationObserver){
@@ -6173,6 +6150,36 @@ body.cw-hdr-hidden .cw-stage{top:0;height:100vh;height:100dvh}
     });
   }
   window.addEventListener("hashchange", sync);
+})();
+</script>
+
+<script>
+/* REWORK: the nameplate headline band mirrors #daily-update, so the
+   nightly Daily Update swap keeps the band current with no extra edit. */
+(function(){
+  var du = document.getElementById("daily-update"); if(!du) return;
+  var ps = du.querySelectorAll("p"); if(!ps.length) return;
+  var kick = ps[0].textContent || "";
+  var date = kick.split("\u00b7").slice(1).join("\u00b7").trim();
+  var nd = document.getElementById("np-date"); if(nd && date) nd.textContent = date;
+  var ed = document.getElementById("np-ed-date");
+  if(ed && date) ed.textContent = date.replace(/^[A-Za-z]+,\s*/, "").toUpperCase();
+  var h = du.querySelector("h2");
+  var nh = document.getElementById("np-h"); if(nh && h) nh.textContent = h.textContent;
+  var stand = document.getElementById("np-stand");
+  if(stand && ps.length > 1){
+    var body = (ps[1].textContent || "").replace(/\s+/g, " ").trim();
+    var first = body.split(/(?<=[a-z0-9,])\.\s+(?=[A-Z"\u201c])/)[0] || body;
+    var src = "";
+    for(var i = 0; i < ps.length; i++){
+      if(/^\s*Sources:/.test(ps[i].textContent || "")){
+        src = ps[i].textContent.replace(/^\s*Sources:\s*/, "").split("\u00b7")[0].trim(); break;
+      }
+    }
+    stand.textContent = "";
+    stand.appendChild(document.createTextNode(first + " "));
+    if(src){ var b = document.createElement("b"); b.textContent = src; stand.appendChild(b); }
+  }
 })();
 </script>
 </body>
