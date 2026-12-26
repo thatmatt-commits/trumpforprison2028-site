@@ -714,23 +714,38 @@ html,body{overflow-x:clip}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style id="rw-style">
+/* ============ REWORK (Dec 25, owner approved "as shown"): slim bar + one title band ============ */
+header.nx-header .rd-medallion{width:34px !important;height:34px !important}
+header.nx-header .nx-wordmark b{font-family:"Cinzel",Georgia,serif !important;font-weight:700;font-size:14.5px !important;letter-spacing:.07em}
+header.nx-header .nx-wordmark small{display:none !important}
+header.nx-header .nx-header-in{padding-top:6px;padding-bottom:6px}
+.rw-band{background:#16301f;border-bottom:6px double #c9a227;padding:10px 16px 9px;text-align:center}
+.rw-band-kick{display:flex;align-items:center;justify-content:center;gap:12px;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.15em;font-size:10.5px;text-transform:uppercase;color:#e8b33c;margin:0 0 7px}
+.rw-band-kick::before,.rw-band-kick::after{content:"";flex:0 1 52px;height:1.5px;background:#c9a227;opacity:.75}
+.rw-band-title{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:clamp(30px,8.8vw,62px);line-height:1.02;letter-spacing:.015em;text-transform:uppercase;color:#f1eee8;margin:0;text-shadow:0 1px 0 rgba(232,179,60,.55),2px 2px 0 rgba(0,0,0,.5),0 12px 26px rgba(0,0,0,.45)}
+.rw-band-sub{font-style:italic;font-family:"Lora",Georgia,serif;font-size:clamp(14.5px,4.2vw,18px);color:#e7e1d3;margin:5px 0 0}
+.rw-tabs{display:flex;background:#f1eee8;border-bottom:2px solid #c9a227}
+.rw-tabs a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:34px;padding:6px 2px;font-family:"Oswald",sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#16301f;text-align:center;text-decoration:none}
+.rw-tabs a + a{border-left:1px solid rgba(201,162,39,.5)}
+.rw-tdate{flex:0 0 auto;display:flex;align-items:center;background:#16301f;color:#e8b33c;font-family:"Oswald",sans-serif;font-weight:700;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:0 9px;white-space:nowrap}
+@media (max-width:560px){.rw-tabs{flex-wrap:wrap}.rw-tabs a{font-size:10px;letter-spacing:.07em}.rw-tdate{flex:1 1 100%;justify-content:center;font-size:8.5px;padding:4px 6px}}
+body .ledger-head h2,body .qa-head,body .receipts h2,body .brands h2,body .brand-card .bname,body .books h2,body .book h3,body .xlink .t,body .song-sec h2,body .song-panel .big,body .shelf .book h3,body .lc-stamp,body .entry .t-date,body .member-card .m-name,body .verdict-stamp,body .shop-card h3,body #drawer h3,body .feat-head,body .shop-toolbar .shop-wordmark{font-family:"Cinzel",Georgia,serif !important}
+</style>
 </head>
   <body>
 <div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
 
 <div class="nx-progress" aria-hidden="true"><i id="nxProgressBar"></i></div>
+<div class="xmas-garland" aria-hidden="true"></div>
 <header class="nx-header" id="nxHeader">
   <div class="nx-header-in">
     <a class="nx-brand" href="/" aria-label="Trump for Prison 2028, home"><img class="rd-medallion" src="/emblem-eagle.webp" width="46" height="46" style="border-radius:50%" alt="Eagle seal emblem: an eagle over a barred shield, handcuffs and a receipt scroll"><span class="nx-wordmark"><b>Trump <span>for Prison</span> 2028</b><small>The Morning Edition</small></span></a>
-    <nav class="nx-top-links" aria-label="Top sections">
-      <a href="/#/record">The Record</a>
-      <a href="/pardons/">Pardons</a>
-      <a href="/rap-sheet/">Rap Sheet</a>
-      <a href="/epstein/">Epstein Files</a>       <a href="/claims/">Claims Ledger</a>       <a href="/books/">Books</a>
-    </nav>
+    
     <div class="nx-spacer"></div>
     <a class="nx-shop" href="/shop/" aria-label="The Shop: wear the receipts"><span aria-hidden="true">&#9733;</span> SHOP</a>
-    <a class="nx-cta" href="/contact-reps/">Contact Your Reps &#8594;</a>
+    
     <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navPanel"><span class="nx-bars" aria-hidden="true">&#9776;</span> Sections</button>
   </div>
   <nav id="navPanel" aria-label="All pages">
@@ -741,8 +756,8 @@ html,body{overflow-x:clip}
     </div>
   </nav>
 </header>
-<div class="xmas-garland" aria-hidden="true"></div>
-<a class="xmas-ribbon" href="/#christmas-special">&#9733; THE CHRISTMAS SPECIAL &#9733; <b id="xmasRibbonB">PREMIERES TODAY AT 1 PM</b> ON THE FRONT PAGE</a>
+
+
 
 
 
@@ -750,24 +765,12 @@ html,body{overflow-x:clip}
 
       <!-- MASTHEAD -->
       
-      <header class="masthead">
-        <div class="mast-stripes" aria-hidden="true"></div>
-        <p class="mast-kicker">★ The only campaign that ends with a booking photo ★</p>
-        <p class="mast-brand"><a href="/">TRUMP <em>FOR</em> PRISON <span class="yr">2028</span></a></p>
-        <p class="mast-slogan">Make Accountability Great Again</p>
-        <div class="mast-rule" aria-hidden="true"></div>
-        <div class="page-plate">
-          <p class="page-kicker">The Library · Two Books, Every Receipt.</p>
-          <h1 class="page-title">The Books</h1>
-          <p class="page-sub">Both campaign books. Teasers here, the books on Amazon.</p>
-        </div>
-        <nav class="mast-nav" aria-label="Sections of this page">
-          <a href="#shelf">The Shelf</a>
-          <a href="#faq">Questions</a>
-          <a href="#receipts">Receipts</a>
-          <a href="#theme-song">Song</a>
-        </nav>
-      </header>
+      <div class="rw-band">
+  <p class="rw-band-kick">&#9733; The Library · Two Books, Every Receipt &#9733;</p>
+  <h1 class="rw-band-title">The Books</h1>
+  <p class="rw-band-sub">Both campaign books. Teasers here, the books on Amazon.</p>
+</div>
+<nav class="rw-tabs" aria-label="Sections of this page"><a href="#shelf">The Shelf</a><a href="#faq">Questions</a><a href="#receipts">Receipts</a><a href="#theme-song">Song</a><span class="rw-tdate">The campaign bookshelf · December 16, 2026</span></nav>
 
   <!-- RECEIPTS WIRE: redesign ticker, same six items as the homepage -->
   
@@ -777,7 +780,7 @@ html,body{overflow-x:clip}
 
         <!-- DATED LEAD -->
         <section class="lead" aria-label="Lead">
-          <p class="lead-date">The campaign bookshelf · December 16, 2026</p>
+          
           <p class="body">Two books carry the whole campaign in print. <b>Book One documents the record</b>; <b>Book Two hands you the crayons</b>. This page is the shelf: both books with their front covers, their back covers, and a taste inside each, shown whole and uncropped.</p>
           <p class="body">Teasers only, here as everywhere on this site. The full books are print, they are sold on Amazon, and <b>Amazon is the only buy link this site carries</b>. No PDF of either book is offered here, or anywhere on this site.</p>
           <p class="method">The fine print, printed with the shelf: prices and listings were checked on Amazon on December 5, 2026, and Amazon listings change. The page counts, ISBNs, and publication dates below are the books' own.</p>
