@@ -10,13 +10,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Trump for Prison 2028" />
     <meta property="og:title" content="The Shop: Wear the Receipts | Trump for Prison 2028" />
-    <meta property="og:description" content="Keep the gift receipt. Wear the evidence. Tees, hats, mugs and fleece from the Christmas issue, printed to order." />
+    <meta property="og:description" content="The Trump for Prison 2028 shop: tees, hats, mugs, sweatshirts and hoodies. Every design comes off these pages. Printed to order." />
     <meta property="og:url" content="https://trumpforprison2028.com/shop/" />
-    <meta property="og:image" content="https://trumpforprison2028.com/hero-a-lights.webp" />
+    <meta property="og:image" content="https://trumpforprison2028.com/assets/og-card.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The Shop: Wear the Receipts | Trump for Prison 2028" />
-    <meta name="twitter:description" content="Keep the gift receipt. Wear the evidence. Tees, hats, mugs and fleece from the Christmas issue, printed to order." />
-    <meta name="twitter:image" content="https://trumpforprison2028.com/hero-a-lights.webp" />
+    <meta name="twitter:description" content="The Trump for Prison 2028 shop: tees, hats, mugs, sweatshirts and hoodies. Every design comes off these pages. Printed to order." />
+    <meta name="twitter:image" content="https://trumpforprison2028.com/assets/og-card.jpg" />
     <link rel="icon" href="data:," />
     <title>The Shop | Trump for Prison 2028</title>
     <script type="application/ld+json">
@@ -666,7 +666,7 @@ html,body{overflow-x:clip}
 <style>
   /* ---------- THE SHOP v2: featured band + product marquee (permanent) ---------- */
   .feat-band{margin:28px 0 4px}
-  .feat-kicker{font-family:Oswald,sans-serif;font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#7c1a12;margin:0 0 4px}
+  .feat-kicker{font-family:Oswald,sans-serif;font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8f3a12;margin:0 0 4px}
   .feat-head{font-family:"Alfa Slab One",serif;font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0 0 16px;color:var(--ink,#141821)}
   .feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   @media (max-width:640px){.feat-grid{grid-template-columns:1fr}}
@@ -681,26 +681,7 @@ html,body{overflow-x:clip}
   @media (prefers-reduced-motion: reduce){.mq-track{transform:none !important}}
 </style>
 
-<style>
-  /* ================= HOLIDAY LAYER =================
-     Christmas run only. This block, the markup between the HOLIDAY
-     comment markers, and the snow script marked HOLIDAY are the whole
-     holiday dressing on this page. Strip all of them at the Dec 28
-     restore; the base shop page needs no other change.
-     Palette: pine ink #16301f, deep pine #0d2115, holly #b3271e
-     (via ../wi-theme.css), cream and gold unchanged. */
-  .xmas-garland{height:34px;background:url(../assets/garland-photo.webp) center/cover no-repeat;animation:xmasTwinkle 1.6s ease-in-out infinite alternate}
-  @keyframes xmasTwinkle{from{filter:brightness(.82)}to{filter:brightness(1.25)}}
-  .xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:70}
-  .xmas-snow i{position:absolute;top:-12px;border-radius:50%;background:#f4efe4;opacity:.7;animation:xmasFall linear infinite}
-  @keyframes xmasFall{to{transform:translateY(110vh)}}
-  /* holly red takes over the shop accents the base block hardcodes in rust */
-  #cartBtn,.shop-buy,#checkout{background:#b3271e}
-  .shop-add:active{background:#b3271e}
-  .shop-rm{color:#b3271e}
-  @media (prefers-reduced-motion: reduce){.xmas-garland{animation:none}.xmas-snow{display:none}}
-  /* ================= /HOLIDAY LAYER ================= */
-</style>
+
 
 <style>
   /* ================= ELEVATION =================
@@ -711,7 +692,7 @@ html,body{overflow-x:clip}
      One delimited block: tune or strip it without touching the base
      shop styles, the product data, or the HOLIDAY layer above it.
      Nothing in this block animates, so reduced-motion is unaffected. */
-  :root{--elev-pine:#0d2115;--elev-gold:#c98d54;--elev-gold-b:#e8b33c;--elev-holly:#b3271e}
+  :root{--elev-pine:#0d1017;--elev-gold:#c98d54;--elev-gold-b:#e8b33c;--elev-holly:#c2521e}
 
   /* engraved display type: Cinzel takes the big headlines and section titles */
   .page-title,.feat-head,.ledger-head h2,.qa-head,.receipts h2,.brands h2,.shop-toolbar .shop-wordmark{font-family:"Cinzel",Georgia,serif}
@@ -719,7 +700,7 @@ html,body{overflow-x:clip}
      these two overrides live here so the Cinzel treatment stays shop-only and strippable */
   .page-title,.ledger-head h2{font-family:"Cinzel",Georgia,serif !important}
   .page-title{font-weight:900 !important;letter-spacing:.03em;text-shadow:2px 2px 0 var(--elev-pine),4px 4px 0 rgba(0,0,0,.30),-1px 0 0 rgba(232,179,60,.55),1px 0 0 rgba(232,179,60,.30),0 10px 24px rgba(0,0,0,.45)}
-  .feat-head{font-weight:900;letter-spacing:.01em;color:#16301f;text-shadow:2px 2px 0 rgba(22,48,31,.20),-1px 0 0 rgba(201,141,84,.50),0 3px 0 rgba(201,141,84,.16)}
+  .feat-head{font-weight:900;letter-spacing:.01em;color:#141821;text-shadow:2px 2px 0 rgba(22,48,31,.20),-1px 0 0 rgba(201,141,84,.50),0 3px 0 rgba(201,141,84,.16)}
   .ledger-head h2,.qa-head,.receipts h2,.brands h2{font-weight:700}
   .shop-toolbar .shop-wordmark{font-weight:900;letter-spacing:.05em}
   .feat-card h3{font-family:"Cinzel",Georgia,serif;font-weight:700}
@@ -740,13 +721,13 @@ html,body{overflow-x:clip}
   .feat-card{position:relative}
 
   /* card depth: stacked soft shadows, a gold keyline inside the frame, paper grain */
-  .shop-card{position:relative;box-shadow:0 1px 2px rgba(13,33,21,.16),0 10px 22px rgba(13,33,21,.15),0 24px 40px rgba(13,33,21,.09)}
+  .shop-card{position:relative;box-shadow:0 1px 2px rgba(20,24,33,.16),0 10px 22px rgba(20,24,33,.15),0 24px 40px rgba(20,24,33,.09)}
   .shop-card::before{content:"";position:absolute;inset:4px;border:1px solid rgba(201,141,84,.55);pointer-events:none;z-index:3}
   .shop-body{background-color:#fff;background-image:repeating-linear-gradient(0deg,rgba(22,48,31,.016) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(22,48,31,.016) 0 1px,transparent 1px 3px)}
 
   /* featured stage: a lit backdrop, the render set into it with a floor shadow */
   .feat-card{background:radial-gradient(130% 62% at 50% -4%,#fffdf6 0%,#f5f0e1 58%,#eae1c9 100%);padding:12px 12px 0}
-  .feat-card img{border:2.5px solid var(--ink,#141821);filter:drop-shadow(0 13px 11px rgba(13,33,21,.38))}
+  .feat-card img{border:2.5px solid var(--ink,#141821);filter:drop-shadow(0 13px 11px rgba(20,24,33,.38))}
   .feat-card .shop-body{background-color:transparent;padding:14px 2px 15px}
 
   /* marquee chips lift off the band */
@@ -766,14 +747,14 @@ html,body{overflow-x:clip}
   .shop-find{margin:22px 0 2px;background:var(--navy-deep,#0d1017);border:2.5px solid var(--ink,#141821);padding:12px 12px 13px}
   .chip-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:11px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .chip-row::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 13px;background:#16301f;color:var(--paper,#f1eee8);border:1.5px solid rgba(201,141,84,.8);font-family:Oswald,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+  .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 13px;background:#141821;color:var(--paper,#f1eee8);border:1.5px solid rgba(201,141,84,.8);font-family:Oswald,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
   .chip .n{color:var(--gold,#d98a3a);font-weight:700;letter-spacing:.05em}
-  .chip:active{background:#b3271e}
-  .chip.active{background:#b3271e;border-color:#b3271e;color:#f8f3e6}
+  .chip:active{background:#c2521e}
+  .chip.active{background:#c2521e;border-color:#c2521e;color:#f8f3e6}
   .chip.active .n{color:#f8f3e6;opacity:.85}
-  .shop-search input{width:100%;box-sizing:border-box;min-height:48px;padding:12px 13px;background:var(--paper,#f1eee8);color:#16301f;border:1.5px solid rgba(201,141,84,.8);border-radius:0;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.04em}
+  .shop-search input{width:100%;box-sizing:border-box;min-height:48px;padding:12px 13px;background:var(--paper,#f1eee8);color:#141821;border:1.5px solid rgba(201,141,84,.8);border-radius:0;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.04em}
   .shop-search input::placeholder{color:#7a7568}
-  .shop-search input:focus{outline:2px solid #b3271e;outline-offset:1px}
+  .shop-search input:focus{outline:2px solid #c2521e;outline-offset:1px}
   .shop-results{font-family:Oswald,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold,#d98a3a);margin:11px 2px 0}
   .shop-grid.find-instant .shop-card{transition:none}
   .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -788,15 +769,15 @@ header.nx-header .rd-medallion{width:34px !important;height:34px !important}
 header.nx-header .nx-wordmark b{font-family:"Cinzel",Georgia,serif !important;font-weight:700;font-size:14.5px !important;letter-spacing:.07em}
 header.nx-header .nx-wordmark small{display:none !important}
 header.nx-header .nx-header-in{padding-top:6px;padding-bottom:6px}
-.rw-band{background:#16301f;border-bottom:6px double #c9a227;padding:10px 16px 9px;text-align:center}
+.rw-band{background:#141821;border-bottom:6px double #c9a227;padding:10px 16px 9px;text-align:center}
 .rw-band-kick{display:flex;align-items:center;justify-content:center;gap:12px;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.15em;font-size:10.5px;text-transform:uppercase;color:#e8b33c;margin:0 0 7px}
 .rw-band-kick::before,.rw-band-kick::after{content:"";flex:0 1 52px;height:1.5px;background:#c9a227;opacity:.75}
 .rw-band-title{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:clamp(30px,8.8vw,62px);line-height:1.02;letter-spacing:.015em;text-transform:uppercase;color:#f1eee8;margin:0;text-shadow:0 1px 0 rgba(232,179,60,.55),2px 2px 0 rgba(0,0,0,.5),0 12px 26px rgba(0,0,0,.45)}
 .rw-band-sub{font-style:italic;font-family:"Lora",Georgia,serif;font-size:clamp(14.5px,4.2vw,18px);color:#e7e1d3;margin:5px 0 0}
 .rw-tabs{display:flex;background:#f1eee8;border-bottom:2px solid #c9a227}
-.rw-tabs a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:34px;padding:6px 2px;font-family:"Oswald",sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#16301f;text-align:center;text-decoration:none}
+.rw-tabs a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:34px;padding:6px 2px;font-family:"Oswald",sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#141821;text-align:center;text-decoration:none}
 .rw-tabs a + a{border-left:1px solid rgba(201,162,39,.5)}
-.rw-tdate{flex:0 0 auto;display:flex;align-items:center;background:#16301f;color:#e8b33c;font-family:"Oswald",sans-serif;font-weight:700;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:0 9px;white-space:nowrap}
+.rw-tdate{flex:0 0 auto;display:flex;align-items:center;background:#141821;color:#e8b33c;font-family:"Oswald",sans-serif;font-weight:700;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:0 9px;white-space:nowrap}
 @media (max-width:560px){.rw-tabs{flex-wrap:wrap}.rw-tabs a{font-size:10px;letter-spacing:.07em}.rw-tdate{flex:1 1 100%;justify-content:center;font-size:8.5px;padding:4px 6px}}
 body .ledger-head h2,body .qa-head,body .receipts h2,body .brands h2,body .brand-card .bname,body .books h2,body .book h3,body .xlink .t,body .song-sec h2,body .song-panel .big,body .shelf .book h3,body .lc-stamp,body .entry .t-date,body .member-card .m-name,body .verdict-stamp,body .shop-card h3,body #drawer h3,body .feat-head,body .shop-toolbar .shop-wordmark{font-family:"Cinzel",Georgia,serif !important}
 
@@ -818,7 +799,6 @@ body .feat-card img{height:188px;object-fit:cover}
 </head>
   <body>
 <div class="nx-progress" aria-hidden="true"><i id="nxProgressBar"></i></div>
-<div class="xmas-garland" aria-hidden="true"></div>
 <header class="nx-header" id="nxHeader">
   <div class="nx-header-in">
     <a class="nx-brand" href="/" aria-label="Trump for Prison 2028, home"><img class="rd-medallion" src="/emblem-eagle.webp" width="46" height="46" style="border-radius:50%" alt="Eagle seal emblem: an eagle over a barred shield, handcuffs and a receipt scroll"><span class="nx-wordmark"><b>Trump <span>for Prison</span> 2028</b><small>The Morning Edition</small></span></a>
@@ -837,10 +817,7 @@ body .feat-card img{height:188px;object-fit:cover}
   </nav>
 </header>
 
-<!-- HOLIDAY -->
 
-<div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
-<!-- /HOLIDAY -->
 
     <div class="page">
 
@@ -907,9 +884,7 @@ body .feat-card img{height:188px;object-fit:cover}
     <nav id="footerIndex" aria-label="Site index"></nav>
   </div>
   <div class="nx-fine">
-    <!-- HOLIDAY -->
-    <p style="font-family:Oswald,sans-serif;font-size:12.5px;letter-spacing:.08em;color:#b3271e;margin:0 0 10px">&#9733; THE CHRISTMAS SPECIAL &#9733; He said he would come back. Nobody said anything about a merch store and a mugshot. <a href="/#christmas-special" style="color:#b3271e;text-decoration:underline">Pokazhi Cheki, front page through Sunday.</a></p>
-    <!-- /HOLIDAY -->
+    
     <p class="nx-f-links"><a href="https://trumpforprison2028.com/#/library/legal">Legal</a><span aria-hidden="true">|</span><a href="https://trumpforprison2028.com/#/library/legal">Privacy</a><span aria-hidden="true">|</span><a href="https://trumpforprison2028.com/#/library/legal">Terms</a><span aria-hidden="true">|</span><a href="https://trumpforprison2028.com/#/library/legal">Accessibility</a></p>
     <p><strong>TrumpForPrison2028.com</strong> &#9733; Make Accountability Great Again<br>Equal application of the law, due process, and consequences, for everyone.</p>
   </div>
@@ -1496,16 +1471,7 @@ renderCart();
   }
 })();
 </script>
-<script>
-/* HOLIDAY: light snowfall, mirrored from the Christmas pages. Strip at the Dec 28 restore. */
-(function(){
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var w = document.getElementById('xmasSnow');
-  if (!w) return;
-  for (var i = 0; i < 22; i++) { var f = document.createElement('i'); var sz = 2 + Math.random() * 4; f.style.width = f.style.height = sz + 'px'; f.style.left = (Math.random() * 100) + '%'; f.style.animationDuration = (8 + Math.random() * 8) + 's'; f.style.animationDelay = (-Math.random() * 10) + 's'; w.appendChild(f); }
-  document.addEventListener('visibilitychange', function(){ w.style.display = document.hidden ? 'none' : ''; });
-})();
-</script>
+
 
 
 
