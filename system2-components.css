@@ -648,9 +648,6 @@
   border-top:3px solid var(--s2-gold);border-bottom:3px solid var(--s2-gold);
   box-shadow:0 12px 20px rgba(13,33,21,.35),inset 0 -16px 20px rgba(0,0,0,.5),inset 0 10px 16px rgba(0,0,0,.35);
 }
-/* HOLIDAY */
-.s2-join--garland{background:url(/christmas-assets/garland-photo.webp) center/cover no-repeat,var(--s2-pine-deep)}
-/* /HOLIDAY */
 .s2-join + *{margin-top:0}
 .s2-fade-to-paper{             /* soft variant when no shelf fits */
   height:56px;background:linear-gradient(180deg,var(--s2-vault),var(--s2-pine-deep) 45%,var(--s2-paper));
