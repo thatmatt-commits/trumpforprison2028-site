@@ -53,6 +53,14 @@
     },
     {
       "@type": "Question",
+      "name": "Where is the presidential pardon list for 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This page is that list, kept as a ledger and updated December 25, 2026: every name in the ledger below, with the crime, the exact legal label, and a receipt for each entry. The newest count on the page is nearly 1,800 clemency grants in the second term so far, per Reuters, Dec 24, 2026."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Did Trump pardon Billie Holiday?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -1018,6 +1026,7 @@ body .ledger-head h2,body .qa-head,body .receipts h2,body .brands h2,body .brand
           <h2 class="qa-head">Pardon Questions, Answered</h2>
           <div class="qa" aria-label="Pardon questions people search for">
             <div class="q"><h3>How many pardons has Trump given in his second term?</h3><p>Nearly 1,800 clemency grants so far, per Reuters, Dec 24, 2026, including about 1,500 January 6 pardons on day one, Jan 20, 2025. Reuters reported 96 percent of the recipients would not have met longstanding Justice Department guidelines.</p></div>
+            <div class="q"><h3>Where is the presidential pardon list for 2026?</h3><p>This page is that list, kept as a ledger and updated December 25, 2026: every name in the ledger below, with the crime, the exact legal label, and a receipt for each entry. The newest count on the page is nearly 1,800 clemency grants in the second term so far, per Reuters, Dec 24, 2026.</p></div>
             <div class="q"><h3>Did Trump pardon Billie Holiday?</h3><p>Yes, posthumously: the DOJ list posted December 4, 2026, for her 1947 narcotics-possession conviction (a year and a day).</p></div>
             <div class="q"><h3>Did Trump pardon Pete Rose?</h3><p>Yes, posthumously: recorded November 20, 2026, for false federal tax returns in 1985 and 1987.</p></div>
             <div class="q"><h3>Did Trump pardon Joe Louis?</h3><p>Yes, posthumously: the DOJ list posted December 4, 2026, for tax offences.</p></div>
@@ -1685,6 +1694,40 @@ body .ledger-head h2,body .qa-head,body .receipts h2,body .brands h2,body .brand
 </script>
 
 <script src="../wi-anim.js" defer></script>
+
+<script>
+/* Stream 4 animation upgrade, 2027-01-01 (website-growth-loop): the
+   Pardon Questions FAQ cards (.qa .q) were the one major section on
+   this page with no scroll motion; the shared wi-anim.js reveal list
+   does not cover them. This page-local pass tags them with the site's
+   own wi-rv reveal classes (motion defined in wi-theme.css, including
+   its prefers-reduced-motion block, which keeps every card at its
+   final state with no movement), staggers siblings in groups of five
+   at 60ms like wi-anim.js does, and reveals each card as it enters.
+   It runs on DOMContentLoaded, after the deferred wi-anim.js pass,
+   so its one-level-per-section cleanup cannot strip these classes. */
+(function () {
+  "use strict";
+  function init() {
+    var cards = document.querySelectorAll(".qa .q");
+    if (!cards.length) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    cards.forEach(function (el, i) {
+      el.classList.add("wi-rv");
+      el.style.transitionDelay = ((i % 5) * 60) + "ms";
+    });
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("wi-in"); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    cards.forEach(function (el) { io.observe(el); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 
 </body>
 </html>
